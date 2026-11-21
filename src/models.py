@@ -2,7 +2,7 @@
 
 import torch
 from torch import nn
-from torchvision.models import ResNet18_Weights, ResNet50_Weights, resnet18, resnet50
+from torchvision.models import ConvNeXt_Tiny_Weights, convnext_tiny, ResNet18_Weights, ResNet50_Weights, resnet18, resnet50
 
 WEIGHT_NAME = 'ResNet50_Weights.IMAGENET1K_V2'
 
@@ -13,12 +13,28 @@ def baseline_weights(name):
     return ResNet50_Weights.IMAGENET1K_V2
 
 
+def encoder_weights(architecture, name):
+    if architecture == 'convnext_tiny' and name == 'ConvNeXt_Tiny_Weights.IMAGENET1K_V1':
+        return ConvNeXt_Tiny_Weights.IMAGENET1K_V1
+    if architecture == 'resnet50':
+        return baseline_weights(name)
+    raise ValueError('Unsupported encoder and pretrained weight combination')
+
+
 class SceneClassifier(nn.Module):
-    def __init__(self, num_classes, pretrained=False):
+    def __init__(self, num_classes, pretrained=False, architecture='resnet50'):
         super().__init__()
-        self.encoder = resnet50(weights=baseline_weights(WEIGHT_NAME) if pretrained else None)
-        dimensions = self.encoder.fc.in_features
-        self.encoder.fc = nn.Identity()
+        if architecture == 'convnext_tiny':
+            weights = ConvNeXt_Tiny_Weights.IMAGENET1K_V1 if pretrained else None
+            self.encoder = convnext_tiny(weights=weights)
+            dimensions = self.encoder.classifier[-1].in_features
+            self.encoder.classifier[-1] = nn.Identity()
+        elif architecture == 'resnet50':
+            self.encoder = resnet50(weights=baseline_weights(WEIGHT_NAME) if pretrained else None)
+            dimensions = self.encoder.fc.in_features
+            self.encoder.fc = nn.Identity()
+        else:
+            raise ValueError('Unsupported encoder')
         self.head = nn.Linear(dimensions, num_classes)
 
     def forward(self, images):
@@ -50,13 +66,14 @@ def load_checkpoint(path, device):
                       'pretrained_weights': 'ResNet18_Weights.IMAGENET1K_V1'}
         model.to(device).eval()
         return model, transform, checkpoint
-    if architecture != 'resnet50':
+    if architecture not in ('resnet50', 'convnext_tiny'):
         raise ValueError('Unsupported checkpoint architecture')
     classes = checkpoint['classes']
     if len(classes) != len(set(classes)):
         raise ValueError('Checkpoint has duplicate class labels')
-    model = SceneClassifier(len(classes), pretrained=False)
+    encoder_weights(architecture, checkpoint['pretrained_weights'])
+    model = SceneClassifier(len(classes), architecture=architecture)
     model.load_state_dict(checkpoint['state_dict'])
     model.to(device).eval()
-    transform = baseline_weights(checkpoint['pretrained_weights']).transforms()
+    transform = baseline_weights(WEIGHT_NAME).transforms()
     return model, transform, checkpoint

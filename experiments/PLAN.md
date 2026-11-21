@@ -91,3 +91,7 @@ and selection rule.
 
 E009 outcome: no candidate exceeded E001; retain the baseline and proceed to
 validation-error review and controlled context experiments.
+
+## E003 execution protocol, 2026-11-21
+
+Compare frozen ConvNeXt-Tiny directly with frozen E001. E002 changes training, so it is a secondary historical reference. The original queue above describes initial intentions. E002, E004 and E007/E008 have since run on the team experiment branches. See the [pre-run E003 protocol](notes/E003-convnext-s42.md) for the fixed recipe, references, shared-error analysis and decision rule.

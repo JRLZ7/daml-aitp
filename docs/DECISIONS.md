@@ -329,3 +329,7 @@ append a dated update when a choice changes.
   the repository notebook-source check. Keep that unrelated content outside this
   submission-preparation change.
 - This is the local 68.1989% model, not the unavailable E001 77.7674% checkpoint.
+
+## D-E003 — Frozen alternative encoder (planned 2026-11-21)
+
+Repeated ResNet head experiments and overlapping E001/E004 errors motivate a change of representation. Use the official ImageNet-1K-only ConvNeXt-Tiny V1 weights with E001's input and head recipe. The native short-side resize is 236. Matching E001 at 232 costs some potential native-preset performance and isolates the change in pretrained representation. Architecture and pretraining recipe still vary together. Keep the split and class mapping fixed, with no test inputs. Revisit standalone selection and ensemble membership after paired validation and independent confirmation. See the [protocol](../experiments/notes/E003-convnext-s42.md) and [weight documentation](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.convnext_tiny.html).

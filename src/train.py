@@ -1,4 +1,4 @@
-"""E001: extract frozen ResNet-50 features, then train a linear scene head."""
+"""Extract frozen ImageNet features, then train a linear scene head."""
 
 import argparse
 import copy
@@ -25,7 +25,7 @@ from .common import (ROOT, choose_device, git_state, load_config, repo_path,
                      seed_everything, sha256, write_json)
 from .dataset import SceneDataset, load_training_records
 from .evaluate import save_validation
-from .models import SceneClassifier, baseline_weights
+from .models import SceneClassifier, baseline_weights, encoder_weights, WEIGHT_NAME
 
 
 @torch.no_grad()
@@ -55,9 +55,11 @@ def run(config, output, provenance, device):
     training = config['training']
     seed_everything(seed)
     torch.set_num_threads(training['cpu_threads'])
-    if (config['model']['architecture'] != 'resnet50' or
+    architecture = config['model']['architecture']
+    preprocessing = {'resnet50': 'pretrained_weights_transforms', 'convnext_tiny': 'e001_center_crop'}
+    if (architecture not in preprocessing or
         config['model']['freeze_encoder'] is not True or
-        config['model']['preprocessing'] != 'pretrained_weights_transforms' or
+        config['model']['preprocessing'] != preprocessing[architecture] or
         training['optimizer'] != 'AdamW' or training['loss'] != 'cross_entropy' or
         training['selection_metric'] != 'validation_accuracy'):
         raise ValueError('This trainer supports only the documented frozen baseline recipe')
@@ -68,14 +70,15 @@ def run(config, output, provenance, device):
     fit, val, classes, metadata = load_training_records(data_dir, split_dir)
     write_json(output / 'class_order.json', classes)
     write_json(output / 'split_metadata.json', metadata)
-    weights = baseline_weights(config['model']['pretrained_weights'])
-    model = SceneClassifier(len(classes), pretrained=True)
+    weights = encoder_weights(architecture, config['model']['pretrained_weights'])
+    transform = baseline_weights(WEIGHT_NAME).transforms()
+    model = SceneClassifier(len(classes), pretrained=True, architecture=architecture)
     model.encoder.requires_grad_(False).eval().to(device)
     source = {
         'identifier': config['model']['pretrained_weights'], 'url': weights.url,
         'training_dataset': 'ImageNet-1K', 'recipe': weights.meta['recipe'],
-        'documentation': 'https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html',
-        'transforms': repr(weights.transforms()),
+        'documentation': f'https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.{architecture}.html',
+        'transforms': repr(transform),
     }
     downloaded = Path(torch.hub.get_dir()) / 'checkpoints' / Path(weights.url).name
     source['sha256'] = sha256(downloaded)
@@ -83,7 +86,7 @@ def run(config, output, provenance, device):
     batches = {}
     extraction_start = time.perf_counter()
     for name, records in (('train', fit), ('validation', val)):
-        dataset = SceneDataset(records, data_dir / 'images', classes, weights.transforms())
+        dataset = SceneDataset(records, data_dir / 'images', classes, transform)
         loader = DataLoader(dataset, batch_size=config['data']['batch_size'],
                             shuffle=False, num_workers=config['data']['num_workers'])
         batches[name] = extract_features(model.encoder, loader, device, f'Extracting {name}')
@@ -134,7 +137,7 @@ def run(config, output, provenance, device):
         probabilities = model.head(x_val).softmax(1).numpy()
     metrics = save_validation(output, val_ids, y_val.numpy(), probabilities, classes)
     checkpoint = {
-        'format_version': 1, 'architecture': 'resnet50', 'classes': classes,
+        'format_version': 1, 'architecture': architecture, 'classes': classes,
         'pretrained_weights': config['model']['pretrained_weights'],
         'state_dict': model.state_dict(), 'config': config, 'split_metadata': metadata,
         'pretrained_source': source, 'best_epoch': best_epoch, 'provenance': provenance,
@@ -195,6 +198,9 @@ def main():
         'val_accuracy': '', 'val_examples': '', 'train_minutes': '',
         'artifacts_path': f'outputs/{args.run_id}', 'notes_path': str(note.relative_to(ROOT)),
     }
+    if config['model']['architecture'] == 'convnext_tiny':
+        row.update(decision_id='D-E003', hypothesis='Frozen ConvNeXt features recover shared ResNet errors',
+                   reference_run='E001-windows-20261121-152744;E004-windows-whole-image')
     started = time.perf_counter()
     try:
         device = choose_device(config['training']['device'])
