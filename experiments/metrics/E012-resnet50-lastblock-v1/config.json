@@ -1,0 +1,27 @@
+{
+  "data": {
+    "directory": "data/raw",
+    "split_directory": "splits"
+  },
+  "experiment": {
+    "note": "experiments/notes/E012-resnet50-lastblock-v1.md",
+    "reference_predictions": "outputs/E001-seed42-v1/val_predictions.csv",
+    "reference_run": "E001-seed42-v1",
+    "source_checkpoint": "outputs/E001-seed42-v1/best.pt",
+    "source_checkpoint_sha256": "19e1c80a91397432a868aaf8d280f9dfdf61424ef936c6a51f69e899f02ed707",
+    "suite_id": "E012-resnet50-lastblock-v1"
+  },
+  "training": {
+    "augmentation": "none",
+    "batch_size": 16,
+    "batchnorm_running_statistics": "frozen",
+    "cpu_threads": 4,
+    "device": "auto",
+    "epochs": 5,
+    "head_lr": 0.0001,
+    "layer4_lr": 1e-05,
+    "optimizer": "AdamW",
+    "seed": 42,
+    "weight_decay": 0.0001
+  }
+}

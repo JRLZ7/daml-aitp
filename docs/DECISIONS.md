@@ -418,3 +418,24 @@ remain cleared. This sync does not train or submit a new model.
   fitting accuracy. All tests and compact results must be recorded.
 - No test inference or Kaggle upload in this experiment. Small selected gains
   require confirmation; record failed/negative results without overwriting history.
+
+## 2026-11-30 outcome update — D-E012 / matched ResNet50 comparison
+
+- Completed both predeclared five-epoch conditions. Head-only selected epoch 4:
+  832/1,066 (78.0488%), NLL 0.7892. Layer4 selected epoch 2: 829/1,066 (77.7674%),
+  NLL 1.0275. E001 remains 829/1,066; no settings were changed mid-experiment.
+- Do not adopt this layer4 recipe. It corrected 33 control errors but regressed
+  on 36. Head-only corrected five E001 errors and regressed on two: keep it as a
+  provisional highest point-estimate candidate, not a proven generalization gain.
+- Evidence: equal image-ID order hashes for all five epochs; independent E001
+  warm starts; frozen parameters and BN buffers unchanged; intended layer4/head
+  tensors updated; both full-image checkpoint reloads reproduce all predictions.
+  22 unit/source checks passed. Details and hashes are retained in the E012 note.
+- Interpretation: fitting reached 100% with higher validation NLL/incorrect-label
+  confidence, consistent with overfitting/overconfidence for this recipe. This
+  does not rule out different fine-tuning or augmentation choices.
+- Future confirmation on another split must rebuild the warm-start head using
+  only that split's fitting IDs; do not reuse a parent trained on its validation
+  examples. New split confirmation is not an untouched final test after selection.
+- No test inference, Kaggle upload, hyperparameter expansion, or final all-data
+  retraining in this task. Preserve E001 and both new candidates with provenance.

@@ -1,0 +1,57 @@
+{
+  "conditions": [
+    {
+      "all_1066_reloaded_labels_match": true,
+      "changed_trainable_tensors": [
+        "head.weight",
+        "head.bias"
+      ],
+      "frozen_tensors_checked": 318,
+      "max_reloaded_probability_difference": 0.0,
+      "run_id": "E012-resnet50-lastblock-v1-head-control"
+    },
+    {
+      "all_1066_reloaded_labels_match": true,
+      "changed_trainable_tensors": [
+        "encoder.layer4.0.conv1.weight",
+        "encoder.layer4.0.bn1.weight",
+        "encoder.layer4.0.bn1.bias",
+        "encoder.layer4.0.conv2.weight",
+        "encoder.layer4.0.bn2.weight",
+        "encoder.layer4.0.bn2.bias",
+        "encoder.layer4.0.conv3.weight",
+        "encoder.layer4.0.bn3.weight",
+        "encoder.layer4.0.bn3.bias",
+        "encoder.layer4.0.downsample.0.weight",
+        "encoder.layer4.0.downsample.1.weight",
+        "encoder.layer4.0.downsample.1.bias",
+        "encoder.layer4.1.conv1.weight",
+        "encoder.layer4.1.bn1.weight",
+        "encoder.layer4.1.bn1.bias",
+        "encoder.layer4.1.conv2.weight",
+        "encoder.layer4.1.bn2.weight",
+        "encoder.layer4.1.bn2.bias",
+        "encoder.layer4.1.conv3.weight",
+        "encoder.layer4.1.bn3.weight",
+        "encoder.layer4.1.bn3.bias",
+        "encoder.layer4.2.conv1.weight",
+        "encoder.layer4.2.bn1.weight",
+        "encoder.layer4.2.bn1.bias",
+        "encoder.layer4.2.conv2.weight",
+        "encoder.layer4.2.bn2.weight",
+        "encoder.layer4.2.bn2.bias",
+        "encoder.layer4.2.conv3.weight",
+        "encoder.layer4.2.bn3.weight",
+        "encoder.layer4.2.bn3.bias",
+        "head.weight",
+        "head.bias"
+      ],
+      "frozen_tensors_checked": 288,
+      "max_reloaded_probability_difference": 0.0,
+      "run_id": "E012-resnet50-lastblock-v1-layer4"
+    }
+  ],
+  "identical_training_order_all_five_epochs": true,
+  "source_checkpoint_sha256": "19e1c80a91397432a868aaf8d280f9dfdf61424ef936c6a51f69e899f02ed707",
+  "unit_tests_passed": 22
+}

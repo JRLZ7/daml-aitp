@@ -1,0 +1,3 @@
+mode,wrong_predictions,mean_wrong_prediction_confidence
+head-control,234,0.5438582465384616
+layer4,237,0.740191962278481
