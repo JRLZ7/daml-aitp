@@ -1,0 +1,2 @@
+model,accuracy,macro_f1,seed,train_images,val_images,classes,split_sha256,learning_rate,epochs_run,selected_epoch,source_checkpoint_sha256
+resnet18_low_lr,0.6819887429643527,0.6800690429750933,42,4261,1066,67,60f3857ae32576a0d3b68a641774a60518efeded82d050307a16a97a11583b37,1e-05,5,5,aaad4e21fa3459eb0090a555890316e774c980a9fa8946c8d12ccbcc9fc8531d

@@ -1,0 +1,15 @@
+{
+  "best_epoch": 16,
+  "checkpoint_sha256": "7e4aa3def3661724bd91be450210970ab3f911422fb08e0db7c03c81d02c385c",
+  "correct": 818,
+  "epochs": 30,
+  "feature_device": "cpu",
+  "feature_extraction_seconds": 357.3911312999553,
+  "head_device": "cpu",
+  "head_training_seconds": 2.0930260000168346,
+  "pretrained_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+  "pretrained_source": "https://download.pytorch.org/models/resnet50-11ad3fa6.pth",
+  "train_minutes": 6.001506939999914,
+  "val_accuracy": 0.7673545966228893,
+  "val_examples": 1066
+}

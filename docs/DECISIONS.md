@@ -292,3 +292,29 @@ append a dated update when a choice changes.
   rerun is claimed. Codex performed the relocation and source/path checks.
 - Revisit if these historical experiments are adapted to the shared pipeline;
   record any rerun under a new run ID rather than replacing the archived scores.
+
+## Windows verification of the shared split and notebook integration (D012, E011/E012)
+
+Git's Windows checkout conversion changed the bytes of the split CSVs and JSON, which broke the recorded checksums. Pin these generated files to LF in Git. Restoring their committed bytes preserves the original split assignments and lets the existing byte-level validation keep detecting changed inputs. Revisit this rule if the serialization format changes. On Windows, preparation decoded all 6,667 images and reproduced the committed split files exactly.
+
+Use the shared loader and classes.csv order for notebooks 03 and 04. Give each repeat a new output directory with separate transfer and fine-tuning stages. A rerun of notebook 03 supplies the source checkpoint to notebook 04. This makes their dependency explicit and preserves historical experiment files. Revisit the two-stage interface if these recipes move into a common trainer.
+
+At base commit 719d3f8a1958759fd9f7fe20c3f25b4b42365491, Codex verified Jason's Windows ResNet-50 checkpoint (SHA-256 c47c5147165633bd63ddb519389e5bf3b13ece30bc0d77a7c35e5909827e7209). CPU inference regenerated all 1,340 unique test IDs in sample order. Both the original E001-windows-20261121-152744.csv and the regenerated main-recheck.csv had SHA-256 28a0480a01c689fc8341c3cd3c995d17bdee5e4083a5f5a48014f98e8e56692c and compared equal byte for byte.
+
+## D007 E004 Windows framing comparison
+
+Compare E001 center cropping with a bilinear aspect-preserving fit inside 224 by 224 pixels and centered padding filled with rounded ImageNet RGB means. Apply the same policy in feature extraction and checkpoint inference. Wider room edges may help scene recognition, while shrinking content may hide details. Retain the frozen V2 encoder and E001 training recipe. Use validation accuracy and paired corrections/regressions for the decision. Revisit a positive result on a separately declared split before promoting it.
+
+E004 outcome: 818 versus 829 correct on shared validation, with 57 corrected and 68 regressed. Retain E001 center cropping. The frozen encoder and split matched and checkpoint reload reproduced all candidate labels. See experiments/notes/E004-windows-whole-image.md.
+
+## D013 ResNet-50 final-block adaptation after E004
+
+Use the original center crop and E001 initialization to isolate encoder adaptation from the E004 framing change. Compare one low-rate epoch against the unchanged parent and a matched head-only continuation. One epoch limits Windows CPU cost and validation-driven selection. A longer run could yield different results. The pre-run note and experiment plan define the repeat and selection rule. Revisit duration or unfreezing depth only as a new experiment.
+
+E002 outcome: primary final-block accuracy 77.30% (-5 correct versus E001). Retain E001 as the submission fallback. Seed 43 was conditional on a primary gain and was not triggered. See experiments/notes/E002-windows-layer4.md.
+
+## D014 Fixed-weight ensemble confirmation (E007/E008)
+
+After E002, the 50/50 E001/E004 combination corrected 34 development errors and regressed on 18. Check the direction and uncertainty on a stratified holdout disjoint from that validation set. Draw exclusively from previous fitting IDs to avoid reusing the validation examples that motivated the ensemble. Refit both heads from scratch with the development-selected epochs fixed. A new random split of the entire manifest would allow overlapping validation examples. The frozen per-image feature cache saves CPU time; verify each refitted checkpoint against full-image inference. See the E007/E008 pre-run note for the selection rule. Revisit the ensemble decision after this paired comparison.
+
+Center crop 819/1,066, whole image 828/1,066, equal average 846/1,066. The ensemble corrected 37 and regressed on 10 versus center crop (+2.53 percentage points; descriptive 95% interval +1.31 to +3.85). The fixed ensemble met the promotion rule and is the preferred recipe for final submission preparation.

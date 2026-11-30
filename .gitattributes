@@ -1,0 +1,3 @@
+/splits/*.csv text eol=lf
+/splits/*.json text eol=lf
+/experiments/metrics/E007-E008-confirm-s2027/split/*.csv text eol=lf

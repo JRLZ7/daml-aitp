@@ -1,0 +1,10 @@
+{
+  "batch_size": 32,
+  "batchnorm": "fixed running statistics",
+  "device": "cpu",
+  "epochs": 1,
+  "lr": 1e-05,
+  "parent_sha256": "c47c5147165633bd63ddb519389e5bf3b13ece30bc0d77a7c35e5909827e7209",
+  "seed": 42,
+  "weight_decay": 0.0001
+}

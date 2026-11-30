@@ -1,0 +1,36 @@
+{
+  "center": {
+    "checkpoint_sha256": "edea9de3cfc330cd04062cce3e49cd0a1e4e36d7770d44fb18184f593f09831e",
+    "correct": 819,
+    "epochs": 30,
+    "source_run": "E001-windows-20261121-152744",
+    "val_accuracy": 0.7682926829268293,
+    "val_examples": 1066
+  },
+  "development_validation_overlap": 0,
+  "ensemble": {
+    "correct": 846,
+    "val_accuracy": 0.7936210131332082,
+    "val_examples": 1066
+  },
+  "versus_center": {
+    "accuracy_difference": 0.025328330206378986,
+    "corrected": 37,
+    "descriptive_paired_bootstrap_95pct": [
+      0.013133208255159476,
+      0.038461538461538464
+    ],
+    "net_correct": 27,
+    "prediction_disagreements": 68,
+    "regressed": 10,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "whole": {
+    "checkpoint_sha256": "3f46d31f470820da9c5a4e684630e95d69adeee52e511ecfe776ea285668197c",
+    "correct": 828,
+    "epochs": 16,
+    "source_run": "E004-windows-whole-image",
+    "val_accuracy": 0.776735459662289,
+    "val_examples": 1066
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "accuracy_difference": -0.010318949343339587,
+  "baseline_correct": 829,
+  "candidate_correct": 818,
+  "checkpoint_reload_matching_predictions": 1066,
+  "corrected": 57,
+  "descriptive_paired_bootstrap_95pct": [
+    -0.03095684803001876,
+    0.009380863039399626
+  ],
+  "examples": 1066,
+  "matching_encoder_tensors": 318,
+  "net_correct": -11,
+  "outcomes": {
+    "both_correct": 761,
+    "both_wrong": 180,
+    "corrected": 57,
+    "regressed": 68
+  },
+  "prediction_disagreements": 182,
+  "regressed": 68,
+  "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+}

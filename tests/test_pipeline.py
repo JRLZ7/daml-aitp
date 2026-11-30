@@ -14,11 +14,22 @@ from torchvision.transforms import ToTensor
 from src.common import sha256
 from src.dataset import SceneDataset, load_training_records
 from src.train import extract_features, append_result
-from src.models import SceneClassifier, WEIGHT_NAME
+from src.models import SceneClassifier, WEIGHT_NAME, baseline_weights, scene_transform
 from src.predict import main as predict_main
 
 
 class PipelineTests(unittest.TestCase):
+    def test_whole_image_transform_preserves_edges_and_mean_pads(self):
+        image = Image.new('RGB', (448, 224), 'white')
+        image.paste('red', (0, 0, 30, 224))
+        image.paste('blue', (418, 0, 448, 224))
+        transform = scene_transform(baseline_weights(WEIGHT_NAME), 'whole_image_pad')
+        frame = transform(image)
+        self.assertEqual(tuple(frame.shape), (3, 224, 224))
+        self.assertLess(frame[:, 0, :].abs().max().item(), 0.02)
+        self.assertGreater(frame[0, 112, 2].item(), 2)
+        self.assertGreater(frame[2, 112, 221].item(), 2)
+
     def test_result_register_preserves_rows_and_rejects_duplicate_ids(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

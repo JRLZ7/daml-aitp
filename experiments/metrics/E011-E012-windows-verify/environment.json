@@ -1,0 +1,15 @@
+{
+  "python": "3.11.16 (main, Sep 24 2026, 17:55:08) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "device": "cpu",
+  "base_commit": "719d3f8a1958759fd9f7fe20c3f25b4b42365491",
+  "dirty_tree": true,
+  "source_sha256": {
+    "03_transfer_learning.ipynb": "ef0f72fdafe447e4c2e2b02b2c622cae2f9d064ae7bd7e4d4e0cb17bf74bf848",
+    "04_finetuning_experiment.ipynb": "05621d2c0ed7ac2206f2b7c27b605976de48296c668ba8ed4e8518841592eab3"
+  },
+  "pretrained_source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "pretrained_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+}

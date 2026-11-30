@@ -25,7 +25,7 @@ from .common import (ROOT, choose_device, git_state, load_config, repo_path,
                      seed_everything, sha256, write_json)
 from .dataset import SceneDataset, load_training_records
 from .evaluate import save_validation
-from .models import SceneClassifier, baseline_weights
+from .models import SceneClassifier, baseline_weights, scene_transform
 
 
 @torch.no_grad()
@@ -57,7 +57,6 @@ def run(config, output, provenance, device):
     torch.set_num_threads(training['cpu_threads'])
     if (config['model']['architecture'] != 'resnet50' or
         config['model']['freeze_encoder'] is not True or
-        config['model']['preprocessing'] != 'pretrained_weights_transforms' or
         training['optimizer'] != 'AdamW' or training['loss'] != 'cross_entropy' or
         training['selection_metric'] != 'validation_accuracy'):
         raise ValueError('This trainer supports only the documented frozen baseline recipe')
@@ -69,13 +68,15 @@ def run(config, output, provenance, device):
     write_json(output / 'class_order.json', classes)
     write_json(output / 'split_metadata.json', metadata)
     weights = baseline_weights(config['model']['pretrained_weights'])
+    policy = config['model']['preprocessing']
+    transform = scene_transform(weights, policy)
     model = SceneClassifier(len(classes), pretrained=True)
     model.encoder.requires_grad_(False).eval().to(device)
     source = {
         'identifier': config['model']['pretrained_weights'], 'url': weights.url,
         'training_dataset': 'ImageNet-1K', 'recipe': weights.meta['recipe'],
         'documentation': 'https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html',
-        'transforms': repr(weights.transforms()),
+        'transforms': repr(weights.transforms()), 'applied_preprocessing': policy,
     }
     downloaded = Path(torch.hub.get_dir()) / 'checkpoints' / Path(weights.url).name
     source['sha256'] = sha256(downloaded)
@@ -83,7 +84,7 @@ def run(config, output, provenance, device):
     batches = {}
     extraction_start = time.perf_counter()
     for name, records in (('train', fit), ('validation', val)):
-        dataset = SceneDataset(records, data_dir / 'images', classes, weights.transforms())
+        dataset = SceneDataset(records, data_dir / 'images', classes, transform)
         loader = DataLoader(dataset, batch_size=config['data']['batch_size'],
                             shuffle=False, num_workers=config['data']['num_workers'])
         batches[name] = extract_features(model.encoder, loader, device, f'Extracting {name}')
@@ -182,11 +183,12 @@ def main():
         'torchvision': str(torchvision.__version__), 'command': sys.argv,
         'determinism': 'Seeded; deterministic algorithms warn on unsupported kernels; hardware may vary',
     })
+    experiment = config.get('experiment', {})
     row = {
         'run_id': args.run_id, 'date': date, 'owner': args.owner,
-        'decision_id': 'D005;D006;D009',
-        'hypothesis': 'Frozen ImageNet ResNet-50 features support indoor scene classification',
-        'reference_run': '', 'status': 'failed', 'code_commit': provenance['commit'],
+        'decision_id': experiment.get('decision_id', 'D005;D006;D009'),
+        'hypothesis': experiment.get('hypothesis', 'Frozen ImageNet ResNet-50 features support indoor scene classification'),
+        'reference_run': experiment.get('reference_run', ''), 'status': 'failed', 'code_commit': provenance['commit'],
         'dirty_worktree': provenance['dirty'],
         'config_path': f'outputs/{args.run_id}/config.json',
         'split_metadata_path': 'splits/metadata.json', 'seed': config['project']['seed'],

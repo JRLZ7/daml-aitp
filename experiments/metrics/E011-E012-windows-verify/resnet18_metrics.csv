@@ -1,0 +1,2 @@
+model,accuracy,macro_f1,seed,train_images,val_images,classes,split_sha256
+resnet18_transfer,0.6538461538461539,0.6505770039483688,42,4261,1066,67,60f3857ae32576a0d3b68a641774a60518efeded82d050307a16a97a11583b37

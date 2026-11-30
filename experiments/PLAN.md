@@ -1,9 +1,42 @@
 # Experiment plan
 
-This plan was drafted before the first model run. E001 and E009 are completed:
-see the [baseline](notes/E001-seed42-v1.md) and
-[regularization](notes/E009-regularization-v1.md) notes for measured results.
-Other proposed improvements remain hypotheses until separately tested.
+## Execution order and current decision
+
+Experiment IDs identify questions. The ResNet-50 experiments followed this sequence:
+
+| Order | Experiment | Evidence and decision |
+| --- | --- | --- |
+| 1 | [E001 frozen baseline](notes/E001-seed42-v1.md) | 829/1,066 (77.77%). Verified submission fallback. |
+| 2 | [E009 head regularization](notes/E009-regularization-v1.md) | Best candidate 827/1,066. Retained E001. |
+| 3 | [E004 whole-image framing](notes/E004-windows-whole-image.md) | 818/1,066. Retained E001 center cropping. |
+| 4 | [E002 final-block adaptation](notes/E002-windows-layer4.md) | Completed after E004. Primary layer4 824/1,066 versus E001 829/1,066. Retain E001 as the submission fallback. Seed 43 was conditional on a primary gain and was not triggered. |
+
+E010 reproduced the classical SVM (8.35%). E011/E012 reproduced the separate
+ResNet-18 transfer and fine-tuning notebooks (65.38% and 68.20%); these runs
+preceded E004. Their checkpoints are independent of the ResNet-50 series.
+
+## E002 protocol
+
+Start from the verified E001 Windows checkpoint. Apply its deterministic center
+crop to the committed fitting and validation IDs. Run one fixed epoch of AdamW
+at 1e-5, weight decay 1e-4, batch size 32, seed 42. Train layer4 and the head;
+freeze earlier layers and all BatchNorm running statistics. Fit a matched
+head-only continuation with identical minibatches and starting weights. Evaluate
+both final states, report paired corrections and regressions against E001, and
+compare them to each other. One epoch fixes the adaptation budget in advance
+and avoids selecting an epoch on the validation set.
+
+For any gain over 829, rerun both arms from E001 with shuffle seed 43. Keep E001
+as the fallback unless the adapted model beats both comparators for both seeds
+and the paired 95% bootstrap interval versus E001 excludes zero in both runs.
+A repeat checks training-order sensitivity on the shared validation images.
+A narrow or inconclusive difference requires additional split confirmation
+before final model selection. Do not tune on competition test images.
+
+## Open questions
+
+E003 compares a new ImageNet backbone. E005 tests resolution. E006 explores
+global and local features if errors justify the added cost. E007/E008 now cover the fixed-weight ensemble confirmation recorded below.
 
 ## Where we can earn an advantage
 
@@ -29,29 +62,6 @@ AI can help generate code; the team must choose questions and assess evidence.
    or a small cross-validation comparison using provided labeled data only.
    A different training seed tests optimizer variability; a different split
    also tests sensitivity to validation examples. Record both separately.
-
-## Initial experiment queue
-
-Experiment IDs describe planned comparisons. E001 and E009 are completed;
-E002–E008 remain planned. Fix exact configs and checkpoint sources
-before running. Keep the baseline, architecture, and preprocessing comparisons
-separate where possible.
-
-| ID | Question | Main change | Evidence to retain |
-| --- | --- | --- | --- |
-| E001 | How useful are frozen ImageNet features? | ResNet-50 + trained linear head | Accuracy, timing, predictions, source/checksum |
-| E002 | Does adapting the encoder help? | Fine-tune E001 encoder | Same split; compare with E001 |
-| E003 | Does another backbone help? | ImageNet ConvNeXt-Tiny, matched input policy | Compare with E002; log training recipe differences |
-| E004 | Are crops removing needed scene context? | Change crop/context policy on selected model | Accuracy plus per-class and paired-error differences |
-| E005 | Is fine detail limiting recognition? | Increase resolution on same model | Accuracy gain versus memory/runtime |
-| E006 | Do global and local views complement each other? | Whole-image + pooled local features | Ablate global-only/local-only/combined; cost |
-| E007 | Do two trained models complement each other? | Equal-weight probability ensemble | Accuracy, corrections, regressions, inference cost |
-| E008 | Do finalist gains persist? | Predeclared confirmation split/seeds | Same frozen choices on additional comparisons |
-| E009 | Does head regularization help? | Four fixed L2 strengths on cached E001 features | Convergence, loss, paired errors, exported checkpoint |
-
-E006 is optional: proceed only if error analysis and compute justify it. When
-testing changes together, describe the result as a combined recipe rather than
-attributing all gains to one component. No target accuracy is promised.
 
 ## Evidence and stopping rules
 
@@ -85,9 +95,8 @@ record the exact training data and identifier of every pretrained checkpoint.
 - [A ConvNet for the 2020s](https://openaccess.thecvf.com/content/CVPR2022/html/Liu_A_ConvNet_for_the_2020s_CVPR_2022_paper.html): ConvNeXt architecture reference.
 - [Multi-scale Orderless Pooling of Deep Convolutional Activation Features](https://arxiv.org/abs/1403.1840): motivation for testing complementary global/local representations. Our proposed simple pooling experiment is not a reproduction of that method.
 
-E009 is executed before encoder/preprocessing changes as an inexpensive diagnostic.
-See [the predeclared suite note](notes/E009-regularization-v1.md) for its fixed grid
-and selection rule.
+## E007/E008 fixed-weight ensemble confirmation
 
-E009 outcome: no candidate exceeded E001; retain the baseline and proceed to
-validation-error review and controlled context experiments.
+Following E002, the development split gave 845/1,066 for a 50/50 mean of the E001 and E004 probabilities. The [predeclared protocol](notes/E007-E008-ensemble-confirmation.md) fixes split seed 2027, training seed 42, the two head-training budgets and the decision rule before execution.
+
+Center crop 819/1,066, whole image 828/1,066, equal average 846/1,066. The ensemble corrected 37 and regressed on 10 versus center crop (+2.53 percentage points; descriptive 95% interval +1.31 to +3.85). The fixed ensemble met the promotion rule and is the preferred recipe for final submission preparation.

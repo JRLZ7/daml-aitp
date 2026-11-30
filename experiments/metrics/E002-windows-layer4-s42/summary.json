@@ -1,0 +1,53 @@
+{
+  "elapsed_seconds": 426.45358510001097,
+  "head_only": {
+    "changed_tensors": 2,
+    "checkpoint_sha256": "ef3bb91c9eba01b117cfa046474bcbd31a0addf8437b7ca7df6dbb9bd644fa77",
+    "correct": 829,
+    "val_accuracy": 0.7776735459662288,
+    "val_examples": 1066,
+    "versus_parent": {
+      "accuracy_difference": 0.0,
+      "corrected": 0,
+      "descriptive_paired_bootstrap_95pct": [
+        0.0,
+        0.0
+      ],
+      "net_correct": 0,
+      "prediction_disagreements": 0,
+      "regressed": 0,
+      "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+    }
+  },
+  "layer4": {
+    "changed_tensors": 32,
+    "checkpoint_sha256": "ee0a7f23b676c5df7f17957b7822d375cd64e015a8f67fb6e6eac967e4fa457c",
+    "correct": 824,
+    "val_accuracy": 0.7729831144465291,
+    "val_examples": 1066,
+    "versus_parent": {
+      "accuracy_difference": -0.004690431519699813,
+      "corrected": 27,
+      "descriptive_paired_bootstrap_95pct": [
+        -0.01876172607879925,
+        0.009380863039399626
+      ],
+      "net_correct": -5,
+      "prediction_disagreements": 89,
+      "regressed": 32,
+      "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+    }
+  },
+  "layer4_versus_head_only": {
+    "accuracy_difference": -0.004690431519699813,
+    "corrected": 27,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.01876172607879925,
+      0.009380863039399626
+    ],
+    "net_correct": -5,
+    "prediction_disagreements": 89,
+    "regressed": 32,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  }
+}

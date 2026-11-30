@@ -160,6 +160,30 @@ Run all cells on your local course data, then clear outputs before committing:
 python scripts/clear_notebook_outputs.py notebooks/01_data_exploration.ipynb notebooks/02_baseline.ipynb
 ```
 
+### Run the ResNet-18 notebooks on Windows
+
+Set a fresh run name in PowerShell before starting Jupyter from the project root.
+Run notebook 03 from top to bottom, then run notebook 04 in its own kernel with
+the same run name. Both use the shared split and class order.
+
+```powershell
+$env:INDOOR18_RUN_ID = "resnet18-$(Get-Date -Format yyyyMMdd-HHmmss)"
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+Notebook 03 downloads the official ResNet18 ImageNet-1K V1 weights and writes
+its selected checkpoint and validation records under
+`outputs/<run name>/transfer/`. Notebook 04 loads that checkpoint, verifies
+the split, class mapping and starting score, and writes its five-epoch experiment
+under `outputs/<run name>/finetune/`. To regenerate a missing source checkpoint,
+run 03 under a fresh run name. Each stage requires a fresh stage directory.
+Historical scores remain in `experiments/metrics/spencer-original/`.
+Clear outputs from every executed notebook before committing:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/clear_notebook_outputs.py notebooks/03_transfer_learning.ipynb notebooks/04_finetuning_experiment.ipynb
+```
+
 ## Run the classical baseline
 
 Spencer's RGB-thumbnail/histogram + SVM method is shared by the CLI and notebook:
@@ -248,6 +272,31 @@ separate from the first baseline training/validation run.
 
 Next: inspect validation errors, compare fine-tuning and context/resolution
 changes, and confirm finalists. Fine-tuning is not implemented in this trainer.
+
+## E002 ResNet-50 fine-tuning
+
+The [experiment plan](experiments/PLAN.md) records the execution order and
+confirmation rule. The Windows comparison starts from the verified E001 checkpoint
+and its matching training-feature cache in `outputs/E001-windows-20261121-152744/`.
+For a repeat with those assets, choose a fresh output directory and run:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.finetune --seed 42 --output outputs/E002-repeat-s42
+```
+
+Both arms use the same shuffled fitting IDs, center crops, and low-rate AdamW
+step schedule. The layer4 arm adapts the last residual block and classifier.
+The head-only control updates the classifier using the cached frozen features.
+Both final checkpoints are reloaded and evaluated on the shared validation set.
+
+## E004 whole-image framing experiment
+
+The E004 recipe fits the entire image into a 224 by 224 canvas with centered
+ImageNet-mean padding. It uses the same frozen ResNet-50 and classifier training
+settings as E001. To repeat, create a fresh run note and run
+`python -m src.train --config configs/e004.yaml --run-id YOUR_RUN_ID --device cpu --owner "YOUR NAME"`.
+The existing evaluation and prediction commands read the framing policy from the
+checkpoint. See [the fixed sample and run notes](experiments/notes/E004-windows-whole-image.md).
 
 ## Run the regularization experiment
 
