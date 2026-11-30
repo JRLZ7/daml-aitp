@@ -1,0 +1,9 @@
+{
+  "documentation": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.convnext_tiny.html",
+  "identifier": "ConvNeXt_Tiny_Weights.IMAGENET1K_V1",
+  "recipe": "https://github.com/pytorch/vision/tree/main/references/classification#convnext",
+  "sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+  "training_dataset": "ImageNet-1K",
+  "transforms": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "url": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth"
+}

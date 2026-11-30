@@ -1,0 +1,23 @@
+# E003 confirmation on the archived E007/E008 split.
+project:
+  seed: 42
+data:
+  directory: data/raw
+  split_directory: outputs/E007-E008-confirm-s2027/split
+  batch_size: 32
+  num_workers: 0
+model:
+  architecture: convnext_tiny
+  pretrained_weights: ConvNeXt_Tiny_Weights.IMAGENET1K_V1
+  freeze_encoder: true
+  preprocessing: e001_center_crop
+training:
+  device: cpu
+  cpu_threads: 4
+  head_batch_size: 128
+  epochs: 17
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: AdamW
+  loss: cross_entropy
+  selection_metric: fixed_final_epoch

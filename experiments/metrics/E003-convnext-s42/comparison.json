@@ -1,0 +1,42 @@
+{
+  "correct": {
+    "center": 829,
+    "convnext": 874,
+    "resnet18": 727,
+    "whole": 818
+  },
+  "input_sha256": {
+    "center": "5fefab1b77e7232790dca662ef2fa339244f8b1be0ecdfc26a867874d27bb60d",
+    "convnext": "1a725006d49752e75c59e3e70430e7301192949b3e3d119a7082d9ebaaeab9b2",
+    "reload": "1f56d3ce8df9bd7bef37c9fb0a40d50aa39bb4de71e251a8ba11dfc997c03318",
+    "resnet18": "6e3308f0156c26d4a41d4dff5a0d3687d1f2b030244bd26bf3025b41ce5f3508",
+    "whole": "e820455fde6649116416ad45b28916463ca86b6bc1f88449731feeab1f26107b"
+  },
+  "matched_reload_predictions": 1066,
+  "paired_vs_convnext": {
+    "center": {
+      "fixes": 102,
+      "losses": 57
+    },
+    "resnet18": {
+      "fixes": 184,
+      "losses": 37
+    },
+    "whole": {
+      "fixes": 110,
+      "losses": 54
+    }
+  },
+  "shared_errors_with_center": {
+    "resnet18": {
+      "both_wrong": 183,
+      "recovered": 63
+    },
+    "whole": {
+      "both_wrong": 180,
+      "recovered": 62
+    }
+  },
+  "validation_examples": 1066,
+  "verified_encoder_tensors": 180
+}

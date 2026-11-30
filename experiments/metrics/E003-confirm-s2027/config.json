@@ -1,0 +1,28 @@
+{
+  "data": {
+    "batch_size": 32,
+    "directory": "data/raw",
+    "num_workers": 0,
+    "split_directory": "outputs/E007-E008-confirm-s2027/split"
+  },
+  "model": {
+    "architecture": "convnext_tiny",
+    "freeze_encoder": true,
+    "preprocessing": "e001_center_crop",
+    "pretrained_weights": "ConvNeXt_Tiny_Weights.IMAGENET1K_V1"
+  },
+  "project": {
+    "seed": 42
+  },
+  "training": {
+    "cpu_threads": 4,
+    "device": "cpu",
+    "epochs": 17,
+    "head_batch_size": 128,
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "optimizer": "AdamW",
+    "selection_metric": "fixed_final_epoch",
+    "weight_decay": 0.0001
+  }
+}

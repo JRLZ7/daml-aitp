@@ -1,0 +1,18 @@
+{
+  "command": [
+    "C:\\Users\\Jason\\Documents\\DAML\\daml-aitp\\src\\train.py",
+    "--config",
+    "configs/e003.yaml",
+    "--run-id",
+    "E003-convnext-s42",
+    "--owner",
+    "Codex",
+    "--device",
+    "cpu"
+  ],
+  "determinism": "Seeded; deterministic algorithms warn on unsupported kernels; hardware may vary",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.16 (main, Sep 24 2026, 17:55:08) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu"
+}

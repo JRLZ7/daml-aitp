@@ -333,3 +333,41 @@ append a dated update when a choice changes.
 ## D-E003 — Frozen alternative encoder (planned 2026-11-21)
 
 Repeated ResNet head experiments and overlapping E001/E004 errors motivate a change of representation. Use the official ImageNet-1K-only ConvNeXt-Tiny V1 weights with E001's input and head recipe. The native short-side resize is 236. Matching E001 at 232 costs some potential native-preset performance and isolates the change in pretrained representation. Architecture and pretraining recipe still vary together. Keep the split and class mapping fixed, with no test inputs. Revisit standalone selection and ensemble membership after paired validation and independent confirmation. See the [protocol](../experiments/notes/E003-convnext-s42.md) and [weight documentation](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.convnext_tiny.html).
+
+### D-E003 measured outcome, 2026-11-21
+
+ConvNeXt-Tiny reached 874/1,066 versus 829 for matched E001 and recovered 62/180 errors shared by E001 and E004. Promote epoch 17 to confirmation on the existing E007/E008 resplit. Retain the confirmed ensemble for submission pending that comparison. All retained encoder tensors and all replayed validation labels passed verification. See the [E003 run record](../experiments/notes/E003-convnext-s42.md).
+
+### D-E003 confirmation protocol, 2026-11-30
+
+Run E003-confirm-s2027 against the existing E007/E008 ensemble, which scored
+846/1,066 on these IDs. Reuse the recorded confirmation split and E003's model,
+weights, framing, and optimizer. Fit a fresh head for 17 epochs, the development
+choice, and use the final head. The original development IDs may enter fitting
+here, while confirmation IDs stay out. Some confirmation IDs were in the
+original E003 fitting set. This paired resplit measures repeatability within the
+course training data. Retain the prepared ResNet submission if ConvNeXt ties
+or the paired 95% bootstrap interval does not clear zero. See the
+[run protocol](../experiments/notes/E003-confirm-s2027.md).
+
+Prepare the ResNet submission with the saved confirmation center and whole
+checkpoints. Average their softmax probabilities equally using each checkpoint's
+recorded framing and the shared class order. Verify the CSV against the
+competition sample and preserve its checksum.
+
+### D-E003 confirmation outcome, 2026-11-30
+
+The fixed ConvNeXt recipe scored 864/1,066 versus 846/1,066 for the ensemble.
+The paired 95% interval was -0.56 to +3.94 percentage points. Retain the
+ResNet ensemble CSV under the predeclared rule. Both ResNet test inference
+passes reproduced the prepared CSV, and ConvNeXt replay reproduced every
+validation label. See the [confirmation record](../experiments/notes/E003-confirm-s2027.md).
+
+### ResNet submission handoff under D-E003
+
+The requested ResNet replay is indexed as S002. Its run record
+preserves the exact checkpoint and CSV checksums, verification, and
+contributions. Use the team copy of the submission CSV. Public review
+branches carry code, aggregate evidence, and run records, with per-image
+model outputs kept in the local team artifacts. See the
+[S002 record](../experiments/notes/S002-resnet50-ensemble-submission-v1.md).

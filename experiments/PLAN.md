@@ -1,8 +1,8 @@
 # Experiment plan
 
-This plan was drafted before the first model run. E001 and E009 are completed:
+The queue below records the original design. For the measured E001 and E009 results,
 see the [baseline](notes/E001-seed42-v1.md) and
-[regularization](notes/E009-regularization-v1.md) notes for measured results.
+[regularization](notes/E009-regularization-v1.md) notes.
 Other proposed improvements remain hypotheses until separately tested.
 
 ## Where we can earn an advantage
@@ -32,16 +32,14 @@ AI can help generate code; the team must choose questions and assess evidence.
 
 ## Initial experiment queue
 
-Experiment IDs describe planned comparisons. E001 and E009 are completed;
-E002–E008 remain planned. Fix exact configs and checkpoint sources
-before running. Keep the baseline, architecture, and preprocessing comparisons
+Experiment IDs identify comparisons independently of execution order. See the dated E003 protocol below for subsequent runs on the task branches. Keep the baseline, architecture, and preprocessing comparisons
 separate where possible.
 
 | ID | Question | Main change | Evidence to retain |
 | --- | --- | --- | --- |
 | E001 | How useful are frozen ImageNet features? | ResNet-50 + trained linear head | Accuracy, timing, predictions, source/checksum |
 | E002 | Does adapting the encoder help? | Fine-tune E001 encoder | Same split; compare with E001 |
-| E003 | Does another backbone help? | ImageNet ConvNeXt-Tiny, matched input policy | Compare with E002; log training recipe differences |
+| E003 | Does another backbone help? | ImageNet ConvNeXt-Tiny, matched input policy | Compare with frozen E001 and inspect shared ResNet errors |
 | E004 | Are crops removing needed scene context? | Change crop/context policy on selected model | Accuracy plus per-class and paired-error differences |
 | E005 | Is fine detail limiting recognition? | Increase resolution on same model | Accuracy gain versus memory/runtime |
 | E006 | Do global and local views complement each other? | Whole-image + pooled local features | Ablate global-only/local-only/combined; cost |
@@ -85,7 +83,7 @@ record the exact training data and identifier of every pretrained checkpoint.
 - [A ConvNet for the 2020s](https://openaccess.thecvf.com/content/CVPR2022/html/Liu_A_ConvNet_for_the_2020s_CVPR_2022_paper.html): ConvNeXt architecture reference.
 - [Multi-scale Orderless Pooling of Deep Convolutional Activation Features](https://arxiv.org/abs/1403.1840): motivation for testing complementary global/local representations. Our proposed simple pooling experiment is not a reproduction of that method.
 
-E009 is executed before encoder/preprocessing changes as an inexpensive diagnostic.
+E009 was executed before the E003 encoder change as an inexpensive diagnostic.
 See [the predeclared suite note](notes/E009-regularization-v1.md) for its fixed grid
 and selection rule.
 
@@ -95,3 +93,9 @@ validation-error review and controlled context experiments.
 ## E003 execution protocol, 2026-11-21
 
 Compare frozen ConvNeXt-Tiny directly with frozen E001. E002 changes training, so it is a secondary historical reference. The original queue above describes initial intentions. E002, E004 and E007/E008 have since run on the team experiment branches. See the [pre-run E003 protocol](notes/E003-convnext-s42.md) for the fixed recipe, references, shared-error analysis and decision rule.
+
+E003 reached 81.99% on the shared development set. The fixed epoch-17
+confirmation reached 81.05% versus 79.36% for the two-view ensemble. The
+paired interval crossed zero, so the ResNet ensemble remains the submission
+choice under the predeclared rule. See the [development run](notes/E003-convnext-s42.md)
+and [confirmation run](notes/E003-confirm-s2027.md).

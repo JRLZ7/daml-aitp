@@ -57,11 +57,12 @@ def run(config, output, provenance, device):
     torch.set_num_threads(training['cpu_threads'])
     architecture = config['model']['architecture']
     preprocessing = {'resnet50': 'pretrained_weights_transforms', 'convnext_tiny': 'e001_center_crop'}
+    fixed_epoch = training['selection_metric'] == 'fixed_final_epoch'
     if (architecture not in preprocessing or
         config['model']['freeze_encoder'] is not True or
         config['model']['preprocessing'] != preprocessing[architecture] or
         training['optimizer'] != 'AdamW' or training['loss'] != 'cross_entropy' or
-        training['selection_metric'] != 'validation_accuracy'):
+        training['selection_metric'] not in ('validation_accuracy', 'fixed_final_epoch')):
         raise ValueError('This trainer supports only the documented frozen baseline recipe')
     if training['epochs'] < 1 or training['head_batch_size'] < 1:
         raise ValueError('Epoch and head batch counts must be positive')
@@ -116,20 +117,27 @@ def run(config, output, provenance, device):
             optimizer.step()
         model.head.eval()
         with torch.no_grad():
-            train_logits, val_logits = model.head(x_train), model.head(x_val)
-            accuracy = float((val_logits.argmax(1) == y_val).float().mean())
+            train_logits = model.head(x_train)
             record = {
                 'epoch': epoch, 'train_loss': float(criterion(train_logits, y_train)),
                 'train_accuracy': float((train_logits.argmax(1) == y_train).float().mean()),
-                'val_loss': float(criterion(val_logits, y_val)), 'val_accuracy': accuracy,
             }
+            if not fixed_epoch:
+                val_logits = model.head(x_val)
+                accuracy = float((val_logits.argmax(1) == y_val).float().mean())
+                record.update(val_loss=float(criterion(val_logits, y_val)), val_accuracy=accuracy)
+                # Ties keep the earlier checkpoint.
+                if accuracy > best_accuracy:
+                    best_accuracy, best_epoch = accuracy, epoch
+                    best_state = copy.deepcopy(model.head.state_dict())
         history.append(record)
-        # Ties keep the earlier checkpoint; epoch count was specified before the run.
-        if accuracy > best_accuracy:
-            best_accuracy, best_epoch = accuracy, epoch
-            best_state = copy.deepcopy(model.head.state_dict())
-        print(f"Epoch {epoch:02d}/{training['epochs']}: "
-              f"train={record['train_accuracy']:.4f}, val={accuracy:.4f}", flush=True)
+        progress = f"Epoch {epoch:02d}/{training['epochs']}: train={record['train_accuracy']:.4f}"
+        if not fixed_epoch:
+            progress += f", val={accuracy:.4f}"
+        print(progress, flush=True)
+    if fixed_epoch:
+        best_epoch = training['epochs']
+        best_state = model.head.state_dict()
     head_seconds = time.perf_counter() - head_start
     model.head.load_state_dict(best_state)
     model.eval()
@@ -192,7 +200,7 @@ def main():
         'reference_run': '', 'status': 'failed', 'code_commit': provenance['commit'],
         'dirty_worktree': provenance['dirty'],
         'config_path': f'outputs/{args.run_id}/config.json',
-        'split_metadata_path': 'splits/metadata.json', 'seed': config['project']['seed'],
+        'split_metadata_path': (Path(config['data']['split_directory']) / 'metadata.json').as_posix(), 'seed': config['project']['seed'],
         'architecture': config['model']['architecture'],
         'pretrained_source': config['model']['pretrained_weights'],
         'val_accuracy': '', 'val_examples': '', 'train_minutes': '',
@@ -201,6 +209,9 @@ def main():
     if config['model']['architecture'] == 'convnext_tiny':
         row.update(decision_id='D-E003', hypothesis='Frozen ConvNeXt features recover shared ResNet errors',
                    reference_run='E001-windows-20261121-152744;E004-windows-whole-image')
+    if args.run_id == 'E003-confirm-s2027':
+        row.update(hypothesis='The frozen ConvNeXt gain repeats on confirmation IDs',
+                   reference_run='E007-E008-confirm-s2027')
     started = time.perf_counter()
     try:
         device = choose_device(config['training']['device'])

@@ -1,0 +1,15 @@
+{
+  "best_epoch": 17,
+  "checkpoint_sha256": "15a508bada5dc2bb654cfe2d4c0128ff5e528bb9a33db0171f0109831a155d9c",
+  "correct": 864,
+  "epochs": 17,
+  "feature_device": "cpu",
+  "feature_extraction_seconds": 450.7663724999984,
+  "head_device": "cpu",
+  "head_training_seconds": 0.864603400001215,
+  "pretrained_sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+  "pretrained_source": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth",
+  "train_minutes": 7.541783575000014,
+  "val_accuracy": 0.8105065666041276,
+  "val_examples": 1066
+}
