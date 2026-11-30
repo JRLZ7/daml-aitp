@@ -449,3 +449,18 @@ remain cleared. This sync does not train or submit a new model.
 - Run notes and experiments/metrics/E013-backbones-v1 hold exact source hashes,
   environments, timing, paired comparisons and verification. Full weights and
   probabilities remain ignored locally; share within the team when needed.
+
+
+## D-S002 — Archive the selected ConvNeXt submission candidate
+
+- Date: 2026-11-30. Jason chose E013 ConvNeXt for Kaggle submission and requested
+  a GitHub push. Generate predictions from the verified existing checkpoint,
+  without retraining or choosing settings from test images.
+- Preserve the generated CSV byte-for-byte under submissions/final/ with its
+  source commit, weights/CSV checksums, exact inference command and manifest
+  hashes. Keep previous submissions and training records unchanged.
+- S002 is an inference artifact, not another training experiment or a new
+  accuracy measurement. Kaggle upload ID/timestamp/score remain unknown until
+  supplied; archive location does not imply final leaderboard selection.
+- Weights remain ignored locally; the final code package still needs an
+  instructor-accessible copy/link. See the S002 note and metadata for provenance.

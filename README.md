@@ -300,6 +300,16 @@ Both backbones use the existing `src.predict`
 interface when final inference is separately requested. Run notes under
 `experiments/notes/E013-*-frozen-v1.md` document settings and measured outcomes.
 
+### ConvNeXt submission candidate
+
+The exact generated CSV is archived at
+[`submissions/final/convnext_E013_S002.csv`](submissions/final/convnext_E013_S002.csv).
+It contains 1,340 validated predictions from the E013 ConvNeXt checkpoint.
+See [the S002 record](experiments/notes/S002-convnext-submission-v1.md) for the
+inference command, checksums, and local weight path. Upload this CSV to Kaggle,
+then retain the actual submission ID/timestamp and score. Upload and final
+submission selection have not been verified. Trained weights remain local.
+
 ## Compare center cropping with whole-image padding
 
 E011 keeps ResNet-50 frozen and repeats the E001 head recipe. It compares the
