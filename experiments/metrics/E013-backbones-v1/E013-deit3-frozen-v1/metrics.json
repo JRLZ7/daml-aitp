@@ -1,0 +1,46 @@
+{
+  "best_epoch": 18,
+  "checkpoint_sha256": "7f2a4cfc497882e08cfa2a4e493f21891ff600bae7c10effe3cc4e15c139cd03",
+  "correct": 924,
+  "encoder_verification": {
+    "final_sha256": "2ac602cd59bd324d58a48928a1ab38840d7f83b93d8abca18f7cd37365a61965",
+    "initial_sha256": "2ac602cd59bd324d58a48928a1ab38840d7f83b93d8abca18f7cd37365a61965",
+    "unchanged": true
+  },
+  "epochs": 30,
+  "feature_device": "mps",
+  "feature_extraction_seconds": 417.85281441698316,
+  "head_device": "cpu",
+  "head_training_seconds": 0.6574412080226466,
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "center",
+      "crop_pct": 1.0,
+      "input_size": [
+        3,
+        384,
+        384
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "pretrained_sha256": "444b5280ba1c6f844474b5ed48fc4d1868571eeccb71bbde40d3932010155a48",
+  "pretrained_source": "https://huggingface.co/timm/deit3_base_patch16_384.fb_in22k_ft_in1k/blob/fbeda0e6c195155f112433b11c7374d91e25d695/model.safetensors",
+  "train_accuracy": 0.9962450265884399,
+  "train_minutes": 7.0476370652827125,
+  "val_accuracy": 0.8667917448405253,
+  "val_examples": 1066,
+  "val_loss": 0.45922791957855225
+}

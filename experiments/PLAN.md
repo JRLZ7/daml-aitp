@@ -112,3 +112,10 @@ existing shared split with the E001 head recipe. See D-E013 and the two E013 not
 This supersedes the initial E003 tiny-backbone proposal for this task; compare
 complete pretrained setups including their published evaluation transforms.
 No fine-tuning or ensemble is bundled into the screen. Preserve E012's separate PR.
+
+
+E013 completed on 2026-11-30: ConvNeXt 88.84% (947/1066), DeiT 86.68% (924/1066),
+versus frozen ResNet50 77.77%. Both pass saved-checkpoint and unchanged-encoder
+verification. Keep ConvNeXt; a separately predeclared equal-weight ensemble
+and fresh-split confirmation are sensible next questions. No ensemble, extra
+resolution sweep, fine-tuning, test inference or leaderboard upload ran here.

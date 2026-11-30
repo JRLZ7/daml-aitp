@@ -423,10 +423,29 @@ remain cleared. This sync does not train or submit a new model.
 
 ### D-E013 interim result — ConvNeXt
 
-- ConvNeXt completed at 947/1066 (88.84%), epoch9, versus E001829/1066.
-  Corrected158/regressed40; keep as a strong candidate and finish planned DeiT.
+- ConvNeXt completed at 947/1066 (88.84%), epoch 9, versus E001 829/1066.
+  Corrected 158/regressed 40; keep as a strong candidate and finish planned DeiT.
 - Unchanged encoder digest and full-image saved-checkpoint validation verified.
   See the run note/compact evidence. This does not establish Kaggle accuracy.
-- Add positive --batch-size options to shared evaluate/predict (default32) so
+- Add positive --batch-size options to shared evaluate/predict (default 32) so
   larger 384-pixel backbones can use smaller batches without changing the model.
   No test inference is bundled into this experiment.
+
+
+### D-E013 completed screen — 2026-11-30
+
+- ConvNeXt: 947/1066 (88.84%), best epoch 9; DeiT: 924/1066 (86.68%), best epoch 18.
+  Both used the fixed E001 head recipe and committed split. Keep ConvNeXt as the
+  strongest measured single model; no hyperparameter/epoch extension was made.
+- Both encoders remain unchanged; each standalone checkpoint reproduces all 1,066
+  validation labels after full-image reload. Unit/source suite: 21 passing tests
+  on this branch (E012 remains a separate PR with its additional tests).
+- DeiT corrects 46 ConvNeXt errors but regresses 69. Test an equal-weight ensemble
+  only in a new declared experiment; differing errors alone do not guarantee gain.
+- Compare complete pretrained setups, not isolated architecture effects. Shared
+  validation has been reused for selection; confirm finalists with fresh heads
+  fitted only on the confirmation split's fitting IDs. This is not independent
+  final-test evaluation. No test inference/Kaggle upload was performed.
+- Run notes and experiments/metrics/E013-backbones-v1 hold exact source hashes,
+  environments, timing, paired comparisons and verification. Full weights and
+  probabilities remain ignored locally; share within the team when needed.

@@ -1,0 +1,33 @@
+{
+  "data": {
+    "batch_size": 8,
+    "directory": "data/raw",
+    "num_workers": 0,
+    "split_directory": "splits"
+  },
+  "experiment": {
+    "decision_id": "D-E013",
+    "hypothesis": "Stronger ImageNet-pretrained representations improve frozen-feature scene classification",
+    "reference_run": "E001-seed42-v1"
+  },
+  "model": {
+    "architecture": "deit3_base_patch16_384",
+    "freeze_encoder": true,
+    "preprocessing": "timm_published_eval",
+    "pretrained_weights": "deit3_base_patch16_384.fb_in22k_ft_in1k"
+  },
+  "project": {
+    "seed": 42
+  },
+  "training": {
+    "cpu_threads": 4,
+    "device": "mps",
+    "epochs": 30,
+    "head_batch_size": 128,
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "optimizer": "AdamW",
+    "selection_metric": "validation_accuracy",
+    "weight_decay": 0.0001
+  }
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "E012_note": "Separate PR3; local outputs used read-only, source commit 1ca7252a02c20889b8003b5ef7316cea1a8cd98f",
+    "best_epoch": 9,
+    "checkpoint_sha256": "ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7",
+    "correct": 947,
+    "encoder_verification": {
+      "final_sha256": "48e91f21b1d6d78c134650d84c32de67667c4b32b41bf09bf7e51aa9c867c442",
+      "initial_sha256": "48e91f21b1d6d78c134650d84c32de67667c4b32b41bf09bf7e51aa9c867c442",
+      "unchanged": true
+    },
+    "epochs": 30,
+    "feature_device": "mps",
+    "feature_extraction_seconds": 244.91118237492628,
+    "head_device": "cpu",
+    "head_training_seconds": 0.772321000113152,
+    "paired_vs_E001": {
+      "accuracy_difference": 0.11069418386491557,
+      "corrected": 158,
+      "descriptive_paired_bootstrap_95pct": [
+        0.08630393996247655,
+        0.13696060037523453
+      ],
+      "net_correct": 118,
+      "prediction_disagreements": 235,
+      "regressed": 40,
+      "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+    },
+    "paired_vs_E012_head_control": {
+      "accuracy_difference": 0.10787992495309569,
+      "corrected": 155,
+      "descriptive_paired_bootstrap_95pct": [
+        0.08346622889305816,
+        0.13414634146341464
+      ],
+      "net_correct": 115,
+      "prediction_disagreements": 232,
+      "regressed": 40,
+      "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+    },
+    "preprocessing": {
+      "data_config": {
+        "crop_mode": "center",
+        "crop_pct": 1.0,
+        "input_size": [
+          3,
+          288,
+          288
+        ],
+        "interpolation": "bicubic",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "policy": "timm_published_eval",
+      "timm_version": "1.0.22"
+    },
+    "pretrained_sha256": "4853efc8d5dd3ed9b0f888a9c601d7556373599f944f9ac79af8b8ec81aa7381",
+    "pretrained_source": "https://huggingface.co/timm/convnext_base.fb_in22k_ft_in1k/blob/67758fcbcf9f007ec7630bf8636b74a8f24e52a0/model.safetensors",
+    "provenance": {
+      "commit": "e243491a5bb268f9e41d4ba47ce0fad001f4101a",
+      "diff": "",
+      "dirty": false,
+      "status": ""
+    },
+    "run_id": "E013-convnext-frozen-v1",
+    "train_accuracy": 0.9953062534332275,
+    "train_minutes": 4.696411674298967,
+    "val_accuracy": 0.8883677298311444,
+    "val_examples": 1066,
+    "val_loss": 0.37971508502960205,
+    "verification": {
+      "cached_head_max_difference": 2.9712676985482744e-08,
+      "checkpoint_sha256": "ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7",
+      "class_order_and_split_match": true,
+      "encoder_unchanged": true,
+      "full_image_labels_match": true,
+      "max_probability_difference": 9.000000000258801e-07,
+      "recheck_path": "outputs/E013-convnext-frozen-v1-recheck",
+      "validation_examples": 1066
+    }
+  },
+  {
+    "E012_note": "Separate PR3; local outputs used read-only, source commit 1ca7252a02c20889b8003b5ef7316cea1a8cd98f",
+    "best_epoch": 18,
+    "checkpoint_sha256": "7f2a4cfc497882e08cfa2a4e493f21891ff600bae7c10effe3cc4e15c139cd03",
+    "correct": 924,
+    "encoder_verification": {
+      "final_sha256": "2ac602cd59bd324d58a48928a1ab38840d7f83b93d8abca18f7cd37365a61965",
+      "initial_sha256": "2ac602cd59bd324d58a48928a1ab38840d7f83b93d8abca18f7cd37365a61965",
+      "unchanged": true
+    },
+    "epochs": 30,
+    "feature_device": "mps",
+    "feature_extraction_seconds": 417.85281441698316,
+    "head_device": "cpu",
+    "head_training_seconds": 0.6574412080226466,
+    "paired_vs_E001": {
+      "accuracy_difference": 0.08911819887429644,
+      "corrected": 146,
+      "descriptive_paired_bootstrap_95pct": [
+        0.06378986866791744,
+        0.11538461538461539
+      ],
+      "net_correct": 95,
+      "prediction_disagreements": 248,
+      "regressed": 51,
+      "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+    },
+    "paired_vs_E012_head_control": {
+      "accuracy_difference": 0.08630393996247655,
+      "corrected": 145,
+      "descriptive_paired_bootstrap_95pct": [
+        0.06191369606003752,
+        0.1125703564727955
+      ],
+      "net_correct": 92,
+      "prediction_disagreements": 248,
+      "regressed": 53,
+      "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+    },
+    "preprocessing": {
+      "data_config": {
+        "crop_mode": "center",
+        "crop_pct": 1.0,
+        "input_size": [
+          3,
+          384,
+          384
+        ],
+        "interpolation": "bicubic",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "policy": "timm_published_eval",
+      "timm_version": "1.0.22"
+    },
+    "pretrained_sha256": "444b5280ba1c6f844474b5ed48fc4d1868571eeccb71bbde40d3932010155a48",
+    "pretrained_source": "https://huggingface.co/timm/deit3_base_patch16_384.fb_in22k_ft_in1k/blob/fbeda0e6c195155f112433b11c7374d91e25d695/model.safetensors",
+    "provenance": {
+      "commit": "a7c2d452b0cdebfd3c316cdd69482fc20dbdff68",
+      "diff": "",
+      "dirty": false,
+      "status": ""
+    },
+    "run_id": "E013-deit3-frozen-v1",
+    "train_accuracy": 0.9962450265884399,
+    "train_minutes": 7.0476370652827125,
+    "val_accuracy": 0.8667917448405253,
+    "val_examples": 1066,
+    "val_loss": 0.45922791957855225,
+    "verification": {
+      "cached_head_max_difference": 2.9767608600295148e-08,
+      "checkpoint_sha256": "7f2a4cfc497882e08cfa2a4e493f21891ff600bae7c10effe3cc4e15c139cd03",
+      "class_order_and_split_match": true,
+      "encoder_unchanged": true,
+      "full_image_labels_match": true,
+      "max_probability_difference": 4.3999999999599915e-06,
+      "recheck_path": "outputs/E013-deit3-frozen-v1-recheck",
+      "validation_examples": 1066
+    }
+  }
+]

@@ -32,21 +32,21 @@ ensembling, or confirmation are separate experiments.
 
 ## Measured outcome — 2026-11-30
 
-Completed all 30 epochs; selected epoch9 by predeclared rule: **947/1066 =
-88.8368%**, validation CE0.379715, fitting99.5306%. Total4.6964minutes including
-checkpoint setup/download; feature extraction244.91s and head fitting0.77s.
+Completed all 30 epochs; selected epoch 9 by predeclared rule: **947/1066 =
+88.8368%**, validation CE0.379715, fitting 99.5306%. Total 4.6964minutes including
+checkpoint setup/download; feature extraction 244.91s and head fitting 0.77s.
 Source commit e243491; clean worktree at launch. The verification helper was
 added in b0686d0 while extraction ran; training source/config remained unchanged.
 
-Versus E001: corrected158 errors, regressed40, net+118 (+11.0694percentage points).
+Versus E001: corrected 158 errors, regressed 40, net+118 (+11.0694percentage points).
 235 predicted-label disagreements. Descriptive paired bootstrap95% delta
 [+8.6304,+13.6961]percentage points; not corrected for validation reuse/selection.
 Architecture, ImageNet pretraining, and input policy all differ from E001.
 Do not attribute this whole gain to architecture alone or promise a Kaggle score.
 
 All encoder parameters/buffers have the same initial/final SHA256 digest.
-Independent full-image saved-checkpoint evaluation (batch32 versus extraction16)
-reproduced all1066 labels; max probability difference
+Independent full-image saved-checkpoint evaluation (batch 32 versus extraction 16)
+reproduced all 1,066 labels; max probability difference
 9e-07. Saved checkpoint SHA256:
 `ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7`.
 Local model: `outputs/E013-convnext-frozen-v1/best.pt`; compact tracked evidence under

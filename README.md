@@ -276,14 +276,26 @@ python -m src.evaluate --checkpoint outputs/E013-convnext-frozen-v1/best.pt --ou
 ```
 
 Use a fresh recheck output directory. For larger backbones, `src.evaluate` and
-`src.predict` accept `--batch-size 8` (default32). Verify a completed run with:
+`src.predict` accept `--batch-size 8` (default 32). Verify a completed run with:
 
 ```bash
 python scripts/verify_backbone.py --run-dir outputs/E013-convnext-frozen-v1 --recheck-dir outputs/E013-convnext-frozen-v1-recheck
 ```
 
-**Measured ConvNeXt result:** 88.84% (947/1066), epoch9, with frozen-encoder and
-full-image checkpoint verification. The separately planned DeiT run follows.
+**Measured E013 results on the same 1,066 validation images:**
+
+| Frozen encoder | Correct | Accuracy | Selected epoch |
+| --- | ---: | ---: | ---: |
+| ResNet50 E001 reference | 829 | 77.77% | 30 |
+| ConvNeXt-Base | 947 | **88.84%** | 9 |
+| DeiT-III Base | 924 | 86.68% | 18 |
+
+Both new checkpoints pass frozen-encoder and full-image reload verification.
+Keep ConvNeXt as the strongest measured single model. These are local validation
+scores, not Kaggle scores. Architecture, pretraining and preprocessing differ.
+See [the comparison](experiments/metrics/E013-backbones-v1/comparison.csv) and
+[paired results](experiments/metrics/E013-backbones-v1/summary.json).
+An ensemble and confirmation split are future experiments, not measured gains.
 Both backbones use the existing `src.predict`
 interface when final inference is separately requested. Run notes under
 `experiments/notes/E013-*-frozen-v1.md` document settings and measured outcomes.
