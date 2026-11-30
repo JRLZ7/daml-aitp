@@ -29,3 +29,30 @@ The paired screen also includes the other predeclared E013 backbone; both run
 regardless of the first model's accuracy. A failed run retains a failure record;
 resource-only adjustments need a new note/config/ID. Future fine-tuning,
 ensembling, or confirmation are separate experiments.
+
+## Measured outcome — 2026-11-30
+
+Completed all 30 epochs; selected epoch9 by predeclared rule: **947/1066 =
+88.8368%**, validation CE0.379715, fitting99.5306%. Total4.6964minutes including
+checkpoint setup/download; feature extraction244.91s and head fitting0.77s.
+Source commit e243491; clean worktree at launch. The verification helper was
+added in b0686d0 while extraction ran; training source/config remained unchanged.
+
+Versus E001: corrected158 errors, regressed40, net+118 (+11.0694percentage points).
+235 predicted-label disagreements. Descriptive paired bootstrap95% delta
+[+8.6304,+13.6961]percentage points; not corrected for validation reuse/selection.
+Architecture, ImageNet pretraining, and input policy all differ from E001.
+Do not attribute this whole gain to architecture alone or promise a Kaggle score.
+
+All encoder parameters/buffers have the same initial/final SHA256 digest.
+Independent full-image saved-checkpoint evaluation (batch32 versus extraction16)
+reproduced all1066 labels; max probability difference
+9e-07. Saved checkpoint SHA256:
+`ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7`.
+Local model: `outputs/E013-convnext-frozen-v1/best.pt`; compact tracked evidence under
+`experiments/metrics/E013-backbones-v1/E013-convnext-frozen-v1/`.
+
+Keep this as the strongest measured candidate so far; finish the already-planned
+DeiT screen before choosing the next experiment. No test inference/Kaggle upload.
+Codex wrote/executed this code and analysis under Jason's direction; teammates
+must review/understand the implementation and retain AI disclosure.

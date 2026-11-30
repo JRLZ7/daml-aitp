@@ -419,3 +419,14 @@ remain cleared. This sync does not train or submit a new model.
   must fit a fresh head using only that split's fitting IDs. Revisit after both runs.
 - Branch scope: start from reviewed origin/main; E012 remains on its separate PR
   and local ignored outputs. Do not silently merge that independent PR here.
+
+
+### D-E013 interim result — ConvNeXt
+
+- ConvNeXt completed at 947/1066 (88.84%), epoch9, versus E001829/1066.
+  Corrected158/regressed40; keep as a strong candidate and finish planned DeiT.
+- Unchanged encoder digest and full-image saved-checkpoint validation verified.
+  See the run note/compact evidence. This does not establish Kaggle accuracy.
+- Add positive --batch-size options to shared evaluate/predict (default32) so
+  larger 384-pixel backbones can use smaller batches without changing the model.
+  No test inference is bundled into this experiment.

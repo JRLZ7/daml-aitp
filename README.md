@@ -275,7 +275,16 @@ Re-evaluate a saved model without downloading pretrained weights:
 python -m src.evaluate --checkpoint outputs/E013-convnext-frozen-v1/best.pt --output-dir outputs/E013-convnext-frozen-v1-recheck
 ```
 
-Use a fresh recheck output directory. Both backbones use the existing `src.predict`
+Use a fresh recheck output directory. For larger backbones, `src.evaluate` and
+`src.predict` accept `--batch-size 8` (default32). Verify a completed run with:
+
+```bash
+python scripts/verify_backbone.py --run-dir outputs/E013-convnext-frozen-v1 --recheck-dir outputs/E013-convnext-frozen-v1-recheck
+```
+
+**Measured ConvNeXt result:** 88.84% (947/1066), epoch9, with frozen-encoder and
+full-image checkpoint verification. The separately planned DeiT run follows.
+Both backbones use the existing `src.predict`
 interface when final inference is separately requested. Run notes under
 `experiments/notes/E013-*-frozen-v1.md` document settings and measured outcomes.
 

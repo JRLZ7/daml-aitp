@@ -57,7 +57,11 @@ def main():
     parser.add_argument('--split-dir', type=Path, default=repo_path('splits'))
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--device', choices=('auto', 'cpu', 'mps', 'cuda'), default='auto')
+    parser.add_argument('--batch-size', type=int, default=32,
+                        help='Image batch size; reduce for larger backbones or limited memory')
     args = parser.parse_args()
+    if args.batch_size < 1:
+        parser.error('--batch-size must be positive')
     device = choose_device(args.device)
     torch.set_num_threads(4)
     model, transform, checkpoint = load_checkpoint(args.checkpoint, device)
@@ -65,7 +69,7 @@ def main():
     if classes != checkpoint['classes'] or metadata != checkpoint['split_metadata']:
         raise ValueError('Checkpoint class order or split metadata mismatch')
     dataset = SceneDataset(val, args.data_dir / 'images', classes, transform)
-    loader = DataLoader(dataset, batch_size=32, shuffle=False, num_workers=0)
+    loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False, num_workers=0)
     args.output_dir.mkdir(parents=True, exist_ok=False)
     ids, targets, probabilities = predict_probabilities(model, loader, device)
     metrics = save_validation(args.output_dir, ids, targets, probabilities, classes)
