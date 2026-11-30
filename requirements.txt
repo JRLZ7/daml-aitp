@@ -10,3 +10,4 @@ tqdm
 kagglehub
 threadpoolctl
 joblib
+timm==1.0.22

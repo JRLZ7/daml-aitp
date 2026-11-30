@@ -1,0 +1,27 @@
+# E013: frozen ImageNet-22k -> 1k backbone screening; published evaluation transforms.
+project:
+  seed: 42
+data:
+  directory: data/raw
+  split_directory: splits
+  batch_size: 8
+  num_workers: 0
+model:
+  architecture: deit3_base_patch16_384
+  pretrained_weights: deit3_base_patch16_384.fb_in22k_ft_in1k
+  freeze_encoder: true
+  preprocessing: timm_published_eval
+training:
+  device: auto
+  cpu_threads: 4
+  head_batch_size: 128
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: AdamW
+  loss: cross_entropy
+  selection_metric: validation_accuracy
+experiment:
+  decision_id: D-E013
+  reference_run: E001-seed42-v1
+  hypothesis: Stronger ImageNet-pretrained representations improve frozen-feature scene classification

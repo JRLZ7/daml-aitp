@@ -249,6 +249,36 @@ separate from the first baseline training/validation run.
 Next: inspect validation errors, compare fine-tuning and context/resolution
 changes, and confirm finalists. Fine-tuning is not implemented in this trainer.
 
+## Screen stronger frozen ImageNet backbones
+
+Install the updated requirements (includes pinned `timm==1.0.22`), then run:
+
+```bash
+python -m pip install -r requirements.txt
+python -m src.train --config configs/convnext_frozen.yaml --run-id E013-convnext-frozen-v1 --owner "YOUR NAME"
+python -m src.train --config configs/deit3_frozen.yaml --run-id E013-deit3-frozen-v1 --owner "YOUR NAME"
+```
+
+These reserved IDs require their committed pre-run notes and cannot be reused.
+For another execution, create a fresh note and ID. Each command downloads an
+immutable ImageNet-22k -> ImageNet-1k checkpoint, extracts frozen features using
+its published test transforms, and trains the same 30-epoch linear-head recipe.
+This compares full pretrained setups, including their different preprocessing.
+Weights/caches remain ignored under `outputs/RUN_ID/`; summaries and source hashes
+are saved there. No test predictions or Kaggle uploads occur during training.
+The baseline Mac lock file predates timm; use each run's environment.txt for exact
+backbone-screen dependency versions.
+
+Re-evaluate a saved model without downloading pretrained weights:
+
+```bash
+python -m src.evaluate --checkpoint outputs/E013-convnext-frozen-v1/best.pt --output-dir outputs/E013-convnext-frozen-v1-recheck
+```
+
+Use a fresh recheck output directory. Both backbones use the existing `src.predict`
+interface when final inference is separately requested. Run notes under
+`experiments/notes/E013-*-frozen-v1.md` document settings and measured outcomes.
+
 ## Compare center cropping with whole-image padding
 
 E011 keeps ResNet-50 frozen and repeats the E001 head recipe. It compares the
@@ -405,8 +435,7 @@ day and up to two selected final submissions.
 OpenAI Codex assisted with repository ignore rules, environment setup, the
 competition download and validation utilities, shared split generation, and
 setup documentation, decision records, experiment planning, and baseline
-training/evaluation/inference code and checks, regularization experiments, and
-branch integration. Spencer authored the original exploration and classical
+training/evaluation/inference code and checks, regularization experiments, branch integration, and the stronger ImageNet backbone screen. Spencer authored the original exploration and classical
 feature/SVM method; Codex adapted it to the shared loader and reusable module.
 See the integration review and run notes for actual execution/contribution records. Team members should
 review and understand the code and update this disclosure as work continues.

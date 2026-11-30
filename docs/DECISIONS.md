@@ -392,3 +392,30 @@ and original notes. The ResNet50 route additionally uses the saved preprocessing
 specification. Historical ResNet18 input handling remains unchanged. Notebook
 03/04 retain the latest main's CSV-path edits and source cells; generated outputs
 remain cleared. This sync does not train or submit a new model.
+
+
+## D-E013 — Screen stronger ImageNet-only frozen backbones
+
+- Date: 2026-11-30. Status: proposed/predeclared; E013-convnext-frozen-v1 and
+  E013-deit3-frozen-v1. Jason authorized this screen after the strategy discussion.
+- Pin ConvNeXt-Base `convnext_base.fb_in22k_ft_in1k` and DeiT-III Base
+  `deit3_base_patch16_384.fb_in22k_ft_in1k` to immutable Hugging Face revisions
+  in src/timm_models.py. Published author checkpoints document ImageNet-22k
+  pretraining and ImageNet-1k adaptation. No scene-trained checkpoints/data.
+- Use timm==1.0.22; hash downloaded safetensors/config/model-card files. Store
+  original model config and resolved deterministic evaluation transforms in the
+  saved checkpoint. Reload must work without external downloads and reject
+  source/transform mismatch. Preserve all existing ResNet18/50 interfaces.
+- Fully freeze encoders; use the existing E001 30-epoch AdamW linear-head recipe,
+  committed split, seed42, and class order. Use published test transforms via
+  use_test_size=True. This tests complete pretrained setups, including different
+  pretraining and resolution, not isolated architecture causality. No gain promised.
+- Why: feature quality is a larger unanswered question than additional head tuning.
+  Alternatives: larger ConvNeXt, full fine-tuning, augmentation, resolution sweep,
+  ensemble. Defer until this bounded pair is measured. Start ConvNeXt then DeiT;
+  do not skip the second because of the first score. No test inference/upload.
+- Evidence: unchanged encoder digests, full-image reload parity, saved predictions,
+  paired error differences and per-class accuracy. Confirmation on another split
+  must fit a fresh head using only that split's fitting IDs. Revisit after both runs.
+- Branch scope: start from reviewed origin/main; E012 remains on its separate PR
+  and local ignored outputs. Do not silently merge that independent PR here.

@@ -52,6 +52,11 @@ def load_checkpoint(path, device):
                       'pretrained_weights': 'ResNet18_Weights.IMAGENET1K_V1'}
         model.to(device).eval()
         return model, transform, checkpoint
+    if architecture in ('convnext_base', 'deit3_base_patch16_384'):
+        if len(checkpoint['classes']) != len(set(checkpoint['classes'])):
+            raise ValueError('Checkpoint has duplicate class labels')
+        from .timm_models import restore
+        return restore(checkpoint, device)
     if architecture != 'resnet50':
         raise ValueError('Unsupported checkpoint architecture')
     classes = checkpoint['classes']
