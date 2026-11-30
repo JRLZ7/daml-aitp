@@ -392,3 +392,50 @@ and original notes. The ResNet50 route additionally uses the saved preprocessing
 specification. Historical ResNet18 input handling remains unchanged. Notebook
 03/04 retain the latest main's CSV-path edits and source cells; generated outputs
 remain cleared. This sync does not train or submit a new model.
+
+## D-E012 — Controlled ResNet50 layer4 fine-tuning
+
+- Date: 2026-11-30. Status: predeclared; E012-resnet50-lastblock-v1.
+- Use an experiment-namespaced decision ID to avoid numeric-ID collisions across
+  teammates' branches. Config/note names reserve this pair before execution.
+- Independently warm-start head-only control and layer4+head treatment from the
+  exact E001 checkpoint; pin its checksum and verify initial validation labels.
+- Five additional epochs, batch size 16, seed 42, same center-crop inputs and
+  shuffled image-ID sequences. AdamW weight decay 1e-4; head LR 1e-4 for both,
+  layer4 LR 1e-5 for treatment. Optimizer state starts fresh for each condition.
+- Keep encoder modules in evaluation mode to freeze BatchNorm running statistics;
+  requires_grad, not train/eval mode, determines trainable parameters. Treatment
+  may update layer4 BN affine weights/biases while buffers remain unchanged.
+- Why: distinguish feature adaptation from additional head optimization. Alternatives
+  include full-network fine-tuning, augmentation, or another backbone; defer them
+  to keep this comparison interpretable and bounded before the December 5 deadline.
+- Select the best trained epoch 1–5 by validation accuracy with earlier ties;
+  retain original E001 separately if neither improves. Do not extend training
+  or search learning rates in response to results.
+- Evidence: full-image initial/reload parity, matched shuffle hashes, frozen-state
+  checks, intended parameter changes, per-image paired errors, metrics and lineage.
+  Online training accuracy is logged separately from final selected-checkpoint
+  fitting accuracy. All tests and compact results must be recorded.
+- No test inference or Kaggle upload in this experiment. Small selected gains
+  require confirmation; record failed/negative results without overwriting history.
+
+## 2026-11-30 outcome update — D-E012 / matched ResNet50 comparison
+
+- Completed both predeclared five-epoch conditions. Head-only selected epoch 4:
+  832/1,066 (78.0488%), NLL 0.7892. Layer4 selected epoch 2: 829/1,066 (77.7674%),
+  NLL 1.0275. E001 remains 829/1,066; no settings were changed mid-experiment.
+- Do not adopt this layer4 recipe. It corrected 33 control errors but regressed
+  on 36. Head-only corrected five E001 errors and regressed on two: keep it as a
+  provisional highest point-estimate candidate, not a proven generalization gain.
+- Evidence: equal image-ID order hashes for all five epochs; independent E001
+  warm starts; frozen parameters and BN buffers unchanged; intended layer4/head
+  tensors updated; both full-image checkpoint reloads reproduce all predictions.
+  22 unit/source checks passed. Details and hashes are retained in the E012 note.
+- Interpretation: fitting reached 100% with higher validation NLL/incorrect-label
+  confidence, consistent with overfitting/overconfidence for this recipe. This
+  does not rule out different fine-tuning or augmentation choices.
+- Future confirmation on another split must rebuild the warm-start head using
+  only that split's fitting IDs; do not reuse a parent trained on its validation
+  examples. New split confirmation is not an untouched final test after selection.
+- No test inference, Kaggle upload, hyperparameter expansion, or final all-data
+  retraining in this task. Preserve E001 and both new candidates with provenance.

@@ -1,0 +1,279 @@
+{
+  "code_commit": "1ca7252a02c20889b8003b5ef7316cea1a8cd98f",
+  "competition_test_inference_performed": false,
+  "confirmation_required": true,
+  "decision": "Do not adopt this layer4 recipe; retain E001 reference and head-only continuation as a provisional candidate.",
+  "dirty_worktree_at_suite_launch": false,
+  "highest_recorded_point_estimate_run": "E012-resnet50-lastblock-v1-head-control",
+  "kaggle_upload_performed": false,
+  "layer4_vs_head_control": {
+    "accuracy_difference": -0.0028142589118198874,
+    "corrected": 33,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.017823639774859287,
+      0.013133208255159476
+    ],
+    "net_correct": -3,
+    "prediction_disagreements": 103,
+    "regressed": 36,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "reference_run": "E001-seed42-v1",
+  "runs": [
+    {
+      "best_epoch": 4,
+      "checkpoint_sha256": "47160f88336e500257d168621ef8e0cc8e27f06ea3960d224cbc40487a546394",
+      "correct": 832,
+      "device": "mps",
+      "epochs": 5,
+      "final_frozen_verification": {
+        "changed_trainable_tensors": [
+          "head.weight",
+          "head.bias"
+        ],
+        "frozen_tensors_verified": 318
+      },
+      "initial_metrics": {
+        "correct": 829,
+        "val_accuracy": 0.7776735459662288,
+        "val_loss": 0.7972193360328674
+      },
+      "mode": "head-control",
+      "paired_vs_E001": {
+        "accuracy_difference": 0.0028142589118198874,
+        "corrected": 5,
+        "descriptive_paired_bootstrap_95pct": [
+          -0.001876172607879925,
+          0.0075046904315197
+        ],
+        "net_correct": 3,
+        "prediction_disagreements": 12,
+        "regressed": 2,
+        "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+      },
+      "preprocessing": {
+        "antialias": true,
+        "center_crop": [
+          224
+        ],
+        "interpolation": "bilinear",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "policy": "pretrained_weights_transforms",
+        "resize_shorter_edge": [
+          232
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "run_id": "E012-resnet50-lastblock-v1-head-control",
+      "selected_frozen_verification": {
+        "changed_trainable_tensors": [
+          "head.weight",
+          "head.bias"
+        ],
+        "frozen_tensors_verified": 318
+      },
+      "source_checkpoint_sha256": "19e1c80a91397432a868aaf8d280f9dfdf61424ef936c6a51f69e899f02ed707",
+      "train_accuracy": 0.9985918798404131,
+      "train_loss": 0.0804813802242279,
+      "train_minutes": 6.54034128820058,
+      "val_accuracy": 0.7804878048780488,
+      "val_examples": 1066,
+      "val_loss": 0.7891867756843567
+    },
+    {
+      "best_epoch": 2,
+      "checkpoint_sha256": "b392334d1455af8b899d348b94389c7d17f1a1ac457c3ce5cc5bd28f414c1b38",
+      "correct": 829,
+      "device": "mps",
+      "epochs": 5,
+      "final_frozen_verification": {
+        "changed_trainable_tensors": [
+          "encoder.layer4.0.conv1.weight",
+          "encoder.layer4.0.bn1.weight",
+          "encoder.layer4.0.bn1.bias",
+          "encoder.layer4.0.conv2.weight",
+          "encoder.layer4.0.bn2.weight",
+          "encoder.layer4.0.bn2.bias",
+          "encoder.layer4.0.conv3.weight",
+          "encoder.layer4.0.bn3.weight",
+          "encoder.layer4.0.bn3.bias",
+          "encoder.layer4.0.downsample.0.weight",
+          "encoder.layer4.0.downsample.1.weight",
+          "encoder.layer4.0.downsample.1.bias",
+          "encoder.layer4.1.conv1.weight",
+          "encoder.layer4.1.bn1.weight",
+          "encoder.layer4.1.bn1.bias",
+          "encoder.layer4.1.conv2.weight",
+          "encoder.layer4.1.bn2.weight",
+          "encoder.layer4.1.bn2.bias",
+          "encoder.layer4.1.conv3.weight",
+          "encoder.layer4.1.bn3.weight",
+          "encoder.layer4.1.bn3.bias",
+          "encoder.layer4.2.conv1.weight",
+          "encoder.layer4.2.bn1.weight",
+          "encoder.layer4.2.bn1.bias",
+          "encoder.layer4.2.conv2.weight",
+          "encoder.layer4.2.bn2.weight",
+          "encoder.layer4.2.bn2.bias",
+          "encoder.layer4.2.conv3.weight",
+          "encoder.layer4.2.bn3.weight",
+          "encoder.layer4.2.bn3.bias",
+          "head.weight",
+          "head.bias"
+        ],
+        "frozen_tensors_verified": 288
+      },
+      "initial_metrics": {
+        "correct": 829,
+        "val_accuracy": 0.7776735459662288,
+        "val_loss": 0.7972193360328674
+      },
+      "mode": "layer4",
+      "paired_vs_E001": {
+        "accuracy_difference": 0.0,
+        "corrected": 33,
+        "descriptive_paired_bootstrap_95pct": [
+          -0.0150093808630394,
+          0.01594746716697936
+        ],
+        "net_correct": 0,
+        "prediction_disagreements": 103,
+        "regressed": 33,
+        "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+      },
+      "preprocessing": {
+        "antialias": true,
+        "center_crop": [
+          224
+        ],
+        "interpolation": "bilinear",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "policy": "pretrained_weights_transforms",
+        "resize_shorter_edge": [
+          232
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "run_id": "E012-resnet50-lastblock-v1-layer4",
+      "selected_frozen_verification": {
+        "changed_trainable_tensors": [
+          "encoder.layer4.0.conv1.weight",
+          "encoder.layer4.0.bn1.weight",
+          "encoder.layer4.0.bn1.bias",
+          "encoder.layer4.0.conv2.weight",
+          "encoder.layer4.0.bn2.weight",
+          "encoder.layer4.0.bn2.bias",
+          "encoder.layer4.0.conv3.weight",
+          "encoder.layer4.0.bn3.weight",
+          "encoder.layer4.0.bn3.bias",
+          "encoder.layer4.0.downsample.0.weight",
+          "encoder.layer4.0.downsample.1.weight",
+          "encoder.layer4.0.downsample.1.bias",
+          "encoder.layer4.1.conv1.weight",
+          "encoder.layer4.1.bn1.weight",
+          "encoder.layer4.1.bn1.bias",
+          "encoder.layer4.1.conv2.weight",
+          "encoder.layer4.1.bn2.weight",
+          "encoder.layer4.1.bn2.bias",
+          "encoder.layer4.1.conv3.weight",
+          "encoder.layer4.1.bn3.weight",
+          "encoder.layer4.1.bn3.bias",
+          "encoder.layer4.2.conv1.weight",
+          "encoder.layer4.2.bn1.weight",
+          "encoder.layer4.2.bn1.bias",
+          "encoder.layer4.2.conv2.weight",
+          "encoder.layer4.2.bn2.weight",
+          "encoder.layer4.2.bn2.bias",
+          "encoder.layer4.2.conv3.weight",
+          "encoder.layer4.2.bn3.weight",
+          "encoder.layer4.2.bn3.bias",
+          "head.weight",
+          "head.bias"
+        ],
+        "frozen_tensors_verified": 288
+      },
+      "source_checkpoint_sha256": "19e1c80a91397432a868aaf8d280f9dfdf61424ef936c6a51f69e899f02ed707",
+      "train_accuracy": 1.0,
+      "train_loss": 0.003313593566417694,
+      "train_minutes": 8.92659469791688,
+      "val_accuracy": 0.7776735459662288,
+      "val_examples": 1066,
+      "val_loss": 1.0275174379348755
+    }
+  ],
+  "same_training_order_all_epochs": true,
+  "source_checkpoint_sha256": "19e1c80a91397432a868aaf8d280f9dfdf61424ef936c6a51f69e899f02ed707",
+  "verification": {
+    "conditions": [
+      {
+        "all_1066_reloaded_labels_match": true,
+        "changed_trainable_tensors": [
+          "head.weight",
+          "head.bias"
+        ],
+        "frozen_tensors_checked": 318,
+        "max_reloaded_probability_difference": 0.0,
+        "run_id": "E012-resnet50-lastblock-v1-head-control"
+      },
+      {
+        "all_1066_reloaded_labels_match": true,
+        "changed_trainable_tensors": [
+          "encoder.layer4.0.conv1.weight",
+          "encoder.layer4.0.bn1.weight",
+          "encoder.layer4.0.bn1.bias",
+          "encoder.layer4.0.conv2.weight",
+          "encoder.layer4.0.bn2.weight",
+          "encoder.layer4.0.bn2.bias",
+          "encoder.layer4.0.conv3.weight",
+          "encoder.layer4.0.bn3.weight",
+          "encoder.layer4.0.bn3.bias",
+          "encoder.layer4.0.downsample.0.weight",
+          "encoder.layer4.0.downsample.1.weight",
+          "encoder.layer4.0.downsample.1.bias",
+          "encoder.layer4.1.conv1.weight",
+          "encoder.layer4.1.bn1.weight",
+          "encoder.layer4.1.bn1.bias",
+          "encoder.layer4.1.conv2.weight",
+          "encoder.layer4.1.bn2.weight",
+          "encoder.layer4.1.bn2.bias",
+          "encoder.layer4.1.conv3.weight",
+          "encoder.layer4.1.bn3.weight",
+          "encoder.layer4.1.bn3.bias",
+          "encoder.layer4.2.conv1.weight",
+          "encoder.layer4.2.bn1.weight",
+          "encoder.layer4.2.bn1.bias",
+          "encoder.layer4.2.conv2.weight",
+          "encoder.layer4.2.bn2.weight",
+          "encoder.layer4.2.bn2.bias",
+          "encoder.layer4.2.conv3.weight",
+          "encoder.layer4.2.bn3.weight",
+          "encoder.layer4.2.bn3.bias",
+          "head.weight",
+          "head.bias"
+        ],
+        "frozen_tensors_checked": 288,
+        "max_reloaded_probability_difference": 0.0,
+        "run_id": "E012-resnet50-lastblock-v1-layer4"
+      }
+    ],
+    "identical_training_order_all_five_epochs": true,
+    "source_checkpoint_sha256": "19e1c80a91397432a868aaf8d280f9dfdf61424ef936c6a51f69e899f02ed707",
+    "unit_tests_passed": 22
+  }
+}

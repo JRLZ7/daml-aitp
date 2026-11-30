@@ -55,6 +55,7 @@ from silently diverging.
 - `src.classical`: Spencer's RGB thumbnail/histogram + SVM method.
 - `src.train`: frozen ResNet-50 baseline.
 - `src.regularization`: predeclared cached-feature L2 suite.
+- `src.finetune`: matched head-only continuation and layer4 adaptation from a pinned parent.
 - `src.evaluate` and `src.predict`: saved neural checkpoint evaluation/inference.
 - `notebooks/01_data_exploration.ipynb`: shared-data inspection and batch example.
 - `notebooks/02_baseline.ipynb`: classical results, confusion, and validation errors.

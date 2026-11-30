@@ -103,3 +103,16 @@ E011 outcome: center control exactly reproduced E001; padding reached 77.20%
 versus 77.77%, with 57 corrections and 63 regressions. Keep center cropping.
 Do not add further view/resolution settings to the completed comparison. New
 preprocessing or fine-tuning work needs its own hypothesis, config, and run IDs.
+
+## E012 — current controlled fine-tuning task
+
+Independently warm-start matched head-only and layer4+head conditions from E001.
+Use the predeclared five-epoch recipe, same image orders, fixed BatchNorm buffers,
+and shared center-crop inputs. See D-E012 and the E012 run note. No other architecture,
+augmentation, or learning-rate search is bundled into this comparison.
+
+E012 completed on 2026-11-30: head continuation 78.05%, layer4 77.77%, versus
+E001 77.77%. This implements the initial E002 adaptation question as a matched
+five-epoch comparison. Do not adopt this layer4 recipe; the tiny continuation
+gain needs confirmation. See the E012 note before proposing another split:
+its parent head must be rebuilt without training on that split's validation IDs.

@@ -247,13 +247,40 @@ with the checkpoint. Test prediction code is available; real test inference is
 separate from the first baseline training/validation run.
 
 Next: inspect validation errors, compare fine-tuning and context/resolution
-changes, and confirm finalists. Fine-tuning is not implemented in this trainer.
+changes, and confirm finalists. The baseline trainer remains frozen; use `src.finetune` for the controlled continuation/layer4 comparison.
+
+## Run the controlled ResNet-50 fine-tuning experiment
+
+E012 starts both conditions independently from the saved E001 checkpoint. It
+compares five epochs of head-only continuation against head + layer4 fine-tuning,
+with matched image batches and frozen BatchNorm running statistics:
+
+```bash
+python -m src.finetune --config configs/finetune_lastblock.yaml --owner "YOUR NAME"
+```
+
+The suite uses the pinned local E001 checkpoint and refuses existing suite/run IDs.
+See [the pre-run note](experiments/notes/E012-resnet50-lastblock-v1.md) for the fixed
+settings, selection rule, controls, and actual outcomes after execution. Saved
+checkpoints use the existing evaluate/predict interface. No competition-test predictions or Kaggle uploads are part of this training experiment.
+
+**Measured E012:** head-only continuation reached **78.05%** (832/1,066), while
+layer4 fine-tuning reached **77.77%** (829/1,066). The latter did not improve over
+the matched control. The control's three-image gain over E001 remains provisional.
+See [the comparison](experiments/metrics/E012-resnet50-lastblock-v1/comparison.csv)
+and run note for checkpoint paths and verification. Both conditions ran all five
+epochs; their selected checkpoints are epochs four and two respectively.
+
+This exact suite is already recorded locally. For another execution, reserve a
+new suite ID/note and copy the config; never overwrite an old run. A missing E001
+parent must be obtained within the team or rebuilt as a newly identified source,
+not silently substituted under the historical pinned hash.
 
 ## Compare center cropping with whole-image padding
 
 E011 keeps ResNet-50 frozen and repeats the E001 head recipe. It compares the
 original center crop with aspect-ratio-preserving resize and mean-color padding.
-These are preprocessing experiments; new ResNet-50 fine-tuning is deferred.
+These are preprocessing experiments; the separate E012 fine-tuning comparison is documented above.
 
 ```bash
 python -m src.train --config configs/center-control.yaml --run-id E011-center-control-v1 --owner "YOUR NAME"
