@@ -392,3 +392,29 @@ and original notes. The ResNet50 route additionally uses the saved preprocessing
 specification. Historical ResNet18 input handling remains unchanged. Notebook
 03/04 retain the latest main's CSV-path edits and source cells; generated outputs
 remain cleared. This sync does not train or submit a new model.
+
+## D-E012 — Controlled ResNet50 layer4 fine-tuning
+
+- Date: 2026-11-30. Status: predeclared; E012-resnet50-lastblock-v1.
+- Use an experiment-namespaced decision ID to avoid numeric-ID collisions across
+  teammates' branches. Config/note names reserve this pair before execution.
+- Independently warm-start head-only control and layer4+head treatment from the
+  exact E001 checkpoint; pin its checksum and verify initial validation labels.
+- Five additional epochs, batch size 16, seed 42, same center-crop inputs and
+  shuffled image-ID sequences. AdamW weight decay 1e-4; head LR 1e-4 for both,
+  layer4 LR 1e-5 for treatment. Optimizer state starts fresh for each condition.
+- Keep encoder modules in evaluation mode to freeze BatchNorm running statistics;
+  requires_grad, not train/eval mode, determines trainable parameters. Treatment
+  may update layer4 BN affine weights/biases while buffers remain unchanged.
+- Why: distinguish feature adaptation from additional head optimization. Alternatives
+  include full-network fine-tuning, augmentation, or another backbone; defer them
+  to keep this comparison interpretable and bounded before the December 5 deadline.
+- Select the best trained epoch 1–5 by validation accuracy with earlier ties;
+  retain original E001 separately if neither improves. Do not extend training
+  or search learning rates in response to results.
+- Evidence: full-image initial/reload parity, matched shuffle hashes, frozen-state
+  checks, intended parameter changes, per-image paired errors, metrics and lineage.
+  Online training accuracy is logged separately from final selected-checkpoint
+  fitting accuracy. All tests and compact results must be recorded.
+- No test inference or Kaggle upload in this experiment. Small selected gains
+  require confirmation; record failed/negative results without overwriting history.

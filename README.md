@@ -249,6 +249,22 @@ separate from the first baseline training/validation run.
 Next: inspect validation errors, compare fine-tuning and context/resolution
 changes, and confirm finalists. Fine-tuning is not implemented in this trainer.
 
+## Run the controlled ResNet-50 fine-tuning experiment
+
+E012 starts both conditions independently from the saved E001 checkpoint. It
+compares five epochs of head-only continuation against head + layer4 fine-tuning,
+with matched image batches and frozen BatchNorm running statistics:
+
+```bash
+python -m src.finetune --config configs/finetune_lastblock.yaml --owner "YOUR NAME"
+```
+
+The suite uses the pinned local E001 checkpoint and refuses existing suite/run IDs.
+See [the pre-run note](experiments/notes/E012-resnet50-lastblock-v1.md) for the fixed
+settings, selection rule, controls, and actual outcomes after execution. Saved
+checkpoints use the existing evaluate/predict interface. No test predictions or
+Kaggle uploads are part of this training experiment.
+
 ## Compare center cropping with whole-image padding
 
 E011 keeps ResNet-50 frozen and repeats the E001 head recipe. It compares the
