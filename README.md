@@ -249,6 +249,67 @@ separate from the first baseline training/validation run.
 Next: inspect validation errors, compare fine-tuning and context/resolution
 changes, and confirm finalists. Fine-tuning is not implemented in this trainer.
 
+## Screen stronger frozen ImageNet backbones
+
+Install the updated requirements (includes pinned `timm==1.0.22`), then run:
+
+```bash
+python -m pip install -r requirements.txt
+python -m src.train --config configs/convnext_frozen.yaml --run-id E013-convnext-frozen-v1 --owner "YOUR NAME"
+python -m src.train --config configs/deit3_frozen.yaml --run-id E013-deit3-frozen-v1 --owner "YOUR NAME"
+```
+
+These reserved IDs require their committed pre-run notes and cannot be reused.
+For another execution, create a fresh note and ID. Each command downloads an
+immutable ImageNet-22k -> ImageNet-1k checkpoint, extracts frozen features using
+its published test transforms, and trains the same 30-epoch linear-head recipe.
+This compares full pretrained setups, including their different preprocessing.
+Weights/caches remain ignored under `outputs/RUN_ID/`; summaries and source hashes
+are saved there. No test predictions or Kaggle uploads occur during training.
+The baseline Mac lock file predates timm; use each run's environment.txt for exact
+backbone-screen dependency versions.
+
+Re-evaluate a saved model without downloading pretrained weights:
+
+```bash
+python -m src.evaluate --checkpoint outputs/E013-convnext-frozen-v1/best.pt --output-dir outputs/E013-convnext-frozen-v1-recheck
+```
+
+Use a fresh recheck output directory. For larger backbones, `src.evaluate` and
+`src.predict` accept `--batch-size 8` (default 32). Verify a completed run with:
+
+```bash
+python scripts/verify_backbone.py --run-dir outputs/E013-convnext-frozen-v1 --recheck-dir outputs/E013-convnext-frozen-v1-recheck
+```
+
+**Measured E013 results on the same 1,066 validation images:**
+
+| Frozen encoder | Correct | Accuracy | Selected epoch |
+| --- | ---: | ---: | ---: |
+| ResNet50 E001 reference | 829 | 77.77% | 30 |
+| ConvNeXt-Base | 947 | **88.84%** | 9 |
+| DeiT-III Base | 924 | 86.68% | 18 |
+
+Both new checkpoints pass frozen-encoder and full-image reload verification.
+Keep ConvNeXt as the strongest measured single model. These are local validation
+scores, not Kaggle scores. Architecture, pretraining and preprocessing differ.
+See [the comparison](experiments/metrics/E013-backbones-v1/comparison.csv) and
+[paired results](experiments/metrics/E013-backbones-v1/summary.json).
+An ensemble and confirmation split are future experiments, not measured gains.
+Both backbones use the existing `src.predict`
+interface when final inference is separately requested. Run notes under
+`experiments/notes/E013-*-frozen-v1.md` document settings and measured outcomes.
+
+### ConvNeXt submission candidate
+
+The exact generated CSV is archived at
+[`submissions/final/convnext_E013_S002.csv`](submissions/final/convnext_E013_S002.csv).
+It contains 1,340 validated predictions from the E013 ConvNeXt checkpoint.
+See [the S002 record](experiments/notes/S002-convnext-submission-v1.md) for the
+inference command, checksums, and local weight path. Upload this CSV to Kaggle,
+then retain the actual submission ID/timestamp and score. Upload and final
+submission selection have not been verified. Trained weights remain local.
+
 ## Compare center cropping with whole-image padding
 
 E011 keeps ResNet-50 frozen and repeats the E001 head recipe. It compares the
@@ -405,8 +466,7 @@ day and up to two selected final submissions.
 OpenAI Codex assisted with repository ignore rules, environment setup, the
 competition download and validation utilities, shared split generation, and
 setup documentation, decision records, experiment planning, and baseline
-training/evaluation/inference code and checks, regularization experiments, and
-branch integration. Spencer authored the original exploration and classical
+training/evaluation/inference code and checks, regularization experiments, branch integration, and the stronger ImageNet backbone screen. Spencer authored the original exploration and classical
 feature/SVM method; Codex adapted it to the shared loader and reusable module.
 See the integration review and run notes for actual execution/contribution records. Team members should
 review and understand the code and update this disclosure as work continues.

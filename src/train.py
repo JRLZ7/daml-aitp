@@ -1,4 +1,4 @@
-"""E001: extract frozen ResNet-50 features, then train a linear scene head."""
+"""Extract frozen ImageNet features, then train a linear scene head."""
 
 import argparse
 import copy
@@ -56,7 +56,7 @@ def run(config, output, provenance, device):
     training = config['training']
     seed_everything(seed)
     torch.set_num_threads(training['cpu_threads'])
-    if (config['model']['architecture'] != 'resnet50' or
+    if (config['model']['architecture'] not in ('resnet50', 'convnext_base', 'deit3_base_patch16_384') or
         config['model']['freeze_encoder'] is not True or
         training['optimizer'] != 'AdamW' or training['loss'] != 'cross_entropy' or
         training['selection_metric'] != 'validation_accuracy'):
@@ -68,18 +68,29 @@ def run(config, output, provenance, device):
     fit, val, classes, metadata = load_training_records(data_dir, split_dir)
     write_json(output / 'class_order.json', classes)
     write_json(output / 'split_metadata.json', metadata)
-    weights = baseline_weights(config['model']['pretrained_weights'])
-    transform, preprocessing = make_preprocessing(config['model']['preprocessing'], weights)
-    model = SceneClassifier(len(classes), pretrained=True)
+    if config['model']['architecture'] == 'resnet50':
+        weights = baseline_weights(config['model']['pretrained_weights'])
+        transform, preprocessing = make_preprocessing(config['model']['preprocessing'], weights)
+        model = SceneClassifier(len(classes), pretrained=True)
+        source = {
+            'identifier': config['model']['pretrained_weights'], 'url': weights.url,
+            'training_dataset': 'ImageNet-1K', 'recipe': weights.meta['recipe'],
+            'documentation': 'https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html',
+            'transforms': repr(transform), 'preprocessing': preprocessing,
+        }
+        downloaded = Path(torch.hub.get_dir()) / 'checkpoints' / Path(weights.url).name
+        source['sha256'] = sha256(downloaded)
+        initial_encoder_digest = None
+    else:
+        from .timm_models import prepare_model, state_digest
+        if config['model']['preprocessing'] != 'timm_published_eval':
+            raise ValueError('Modern backbone screen requires published evaluation transforms')
+        model, transform, preprocessing, source = prepare_model(
+            config['model']['pretrained_weights'], len(classes))
+        if config['model']['architecture'] != source['model_config']['architecture']:
+            raise ValueError('Configuration architecture differs from pretrained source')
+        initial_encoder_digest = state_digest(model.encoder)
     model.encoder.requires_grad_(False).eval().to(device)
-    source = {
-        'identifier': config['model']['pretrained_weights'], 'url': weights.url,
-        'training_dataset': 'ImageNet-1K', 'recipe': weights.meta['recipe'],
-        'documentation': 'https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html',
-        'transforms': repr(transform), 'preprocessing': preprocessing,
-    }
-    downloaded = Path(torch.hub.get_dir()) / 'checkpoints' / Path(weights.url).name
-    source['sha256'] = sha256(downloaded)
     write_json(output / 'pretrained_source.json', source)
     batches = {}
     extraction_start = time.perf_counter()
@@ -134,8 +145,16 @@ def run(config, output, provenance, device):
     with torch.no_grad():
         probabilities = model.head(x_val).softmax(1).numpy()
     metrics = save_validation(output, val_ids, y_val.numpy(), probabilities, classes)
+    encoder_verification = {}
+    if initial_encoder_digest is not None:
+        final_digest = state_digest(model.encoder)
+        if initial_encoder_digest != final_digest:
+            raise ValueError('Frozen encoder state changed during training')
+        encoder_verification = {'initial_sha256': initial_encoder_digest,
+                                'final_sha256': final_digest, 'unchanged': True}
+        write_json(output / 'encoder_verification.json', encoder_verification)
     checkpoint = {
-        'format_version': 1, 'architecture': 'resnet50', 'classes': classes,
+        'format_version': 1, 'architecture': config['model']['architecture'], 'classes': classes,
         'pretrained_weights': config['model']['pretrained_weights'],
         'preprocessing': preprocessing, 'state_dict': model.state_dict(), 'config': config, 'split_metadata': metadata,
         'pretrained_source': source, 'best_epoch': best_epoch, 'provenance': provenance,
@@ -144,7 +163,7 @@ def run(config, output, provenance, device):
     digest = sha256(output / 'best.pt')
     (output / 'best.pt.sha256').write_text(f'{digest}  best.pt\n')
     pd.DataFrame(history).to_csv(output / 'history.csv', index=False)
-    return {**metrics, 'best_epoch': best_epoch, 'epochs': training['epochs'],
+    return {**metrics, 'encoder_verification': encoder_verification, 'best_epoch': best_epoch, 'epochs': training['epochs'],
             'val_loss': history[best_epoch - 1]['val_loss'],
             'train_accuracy': history[best_epoch - 1]['train_accuracy'],
             'preprocessing': preprocessing,

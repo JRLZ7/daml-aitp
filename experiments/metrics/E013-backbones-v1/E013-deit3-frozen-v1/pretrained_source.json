@@ -1,0 +1,72 @@
+{
+  "documentation": "https://huggingface.co/timm/deit3_base_patch16_384.fb_in22k_ft_in1k/blob/fbeda0e6c195155f112433b11c7374d91e25d695/README.md",
+  "file_sha256": {
+    "README.md": "7de2c39a2259c63644880b1e95a5eb2df827eae44fb71e82aa7890f3649987f0",
+    "config.json": "13410014b9489d8ec8ed09a5bde4074e89987b5474277814cc576691f81126ca",
+    "model.safetensors": "444b5280ba1c6f844474b5ed48fc4d1868571eeccb71bbde40d3932010155a48"
+  },
+  "identifier": "deit3_base_patch16_384.fb_in22k_ft_in1k",
+  "model_config": {
+    "architecture": "deit3_base_patch16_384",
+    "global_pool": "token",
+    "num_classes": 1000,
+    "num_features": 768,
+    "pretrained_cfg": {
+      "classifier": "head",
+      "crop_mode": "center",
+      "crop_pct": 1.0,
+      "custom_load": false,
+      "first_conv": "patch_embed.proj",
+      "fixed_input_size": true,
+      "input_size": [
+        3,
+        384,
+        384
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "num_classes": 1000,
+      "pool_size": null,
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tag": "fb_in22k_ft_in1k"
+    }
+  },
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "center",
+      "crop_pct": 1.0,
+      "input_size": [
+        3,
+        384,
+        384
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "revision": "fbeda0e6c195155f112433b11c7374d91e25d695",
+  "sha256": "444b5280ba1c6f844474b5ed48fc4d1868571eeccb71bbde40d3932010155a48",
+  "timm_version": "1.0.22",
+  "training_dataset": "ImageNet-22k pretraining; ImageNet-1k fine-tuning",
+  "transforms": "Compose(\n    Resize(size=384, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=[384, 384])\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+  "url": "https://huggingface.co/timm/deit3_base_patch16_384.fb_in22k_ft_in1k/blob/fbeda0e6c195155f112433b11c7374d91e25d695/model.safetensors"
+}

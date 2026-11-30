@@ -53,7 +53,8 @@ call them and explain results. This prevents notebook and CLI implementations
 from silently diverging.
 
 - `src.classical`: Spencer's RGB thumbnail/histogram + SVM method.
-- `src.train`: frozen ResNet-50 baseline.
+- `src.train`: frozen ResNet-50 baseline and pinned ImageNet ConvNeXt/DeiT screening.
+- `src.timm_models`: exact modern-checkpoint sources, transforms, and offline reload.
 - `src.regularization`: predeclared cached-feature L2 suite.
 - `src.evaluate` and `src.predict`: saved neural checkpoint evaluation/inference.
 - `notebooks/01_data_exploration.ipynb`: shared-data inspection and batch example.

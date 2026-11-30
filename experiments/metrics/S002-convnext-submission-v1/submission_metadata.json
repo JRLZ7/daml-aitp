@@ -1,0 +1,33 @@
+{
+  "archive_note": "Byte-identical copy of generated CSV. Candidate for user upload; not a confirmed Kaggle upload or selection of final submissions.",
+  "archived_csv_path": "submissions/final/convnext_E013_S002.csv",
+  "batch_size": 16,
+  "checkpoint_path": "outputs/E013-convnext-frozen-v1/best.pt",
+  "checkpoint_sha256": "ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7",
+  "command": ".venv/bin/python -m src.predict --checkpoint outputs/E013-convnext-frozen-v1/best.pt --output submissions/convnext_E013.csv --device mps --batch-size 16",
+  "created_utc": "2026-11-30T21:31:20.033778+00:00",
+  "csv_path": "submissions/convnext_E013.csv",
+  "csv_sha256": "f19c1abd1be98ff48727de09859cb2d4cc8d6187f035652b927d70dfe4493f42",
+  "device": "mps",
+  "execution": "Codex generated model-only predictions at Jason request; no manual labeling or test-label recovery",
+  "fitting_images": 4261,
+  "git": {
+    "commit": "c82e3edbbdf90f6277e5e73981523770841b8119",
+    "diff": "",
+    "dirty": false,
+    "status": ""
+  },
+  "kaggle_score": null,
+  "kaggle_submission_id": null,
+  "kaggle_submission_timestamp": null,
+  "manifest_sha256": {
+    "classes.csv": "4365d388c4e58d2b5c7a30ef202505f96bac0f0dc85ec3427afca7e6aeef2435",
+    "sample_submission.csv": "80947e74df625474d9fabf95b0ba909d4603462b9dc85438b2daad86fdf4cdac",
+    "test.csv": "63a13e8496614b5467bf2b1602ab9fbc4f8f0af088d9584faf303a2abd2bd5ee"
+  },
+  "retrained_on_all_labeled_images": false,
+  "rows": 1340,
+  "source_run": "E013-convnext-frozen-v1",
+  "source_validation_accuracy": 0.8883677298311444,
+  "status": "generated locally; user plans manual Kaggle upload; upload not verified"
+}

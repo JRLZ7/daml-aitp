@@ -1,0 +1,3 @@
+run_id,val_accuracy,correct,val_examples,best_epoch,val_loss,train_accuracy,train_minutes,corrected,regressed,net_correct,accuracy_difference,prediction_disagreements,uncertainty_note
+E013-convnext-frozen-v1,0.8883677298311444,947,1066,9,0.37971508502960205,0.9953062534332275,4.696411674298967,158,40,118,0.11069418386491557,235,Not corrected for repeated model selection; not an independent test estimate
+E013-deit3-frozen-v1,0.8667917448405253,924,1066,18,0.45922791957855225,0.9962450265884399,7.0476370652827125,146,51,95,0.08911819887429644,248,Not corrected for repeated model selection; not an independent test estimate

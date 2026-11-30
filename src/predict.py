@@ -20,7 +20,11 @@ def main():
     parser.add_argument('--data-dir', type=Path, default=repo_path('data/raw'))
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--device', choices=('auto', 'cpu', 'mps', 'cuda'), default='auto')
+    parser.add_argument('--batch-size', type=int, default=32,
+                        help='Image batch size; reduce for larger backbones or limited memory')
     args = parser.parse_args()
+    if args.batch_size < 1:
+        parser.error('--batch-size must be positive')
     if args.output.exists():
         raise ValueError('Output already exists; choose a new path')
     device = choose_device(args.device)
@@ -39,7 +43,7 @@ def main():
         raise ValueError('Duplicate or mismatched test/sample IDs')
     # Only IDs and paths enter the inference dataset, even if an input has extra columns.
     dataset = SceneDataset(records[['id', 'file_path']], args.data_dir / 'images', classes, transform)
-    loader = DataLoader(dataset, batch_size=32, shuffle=False, num_workers=0)
+    loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False, num_workers=0)
     ids, _, probabilities = predict_probabilities(model, loader, device)
     if (probabilities.shape != (len(records), len(classes)) or
             not np.isfinite(probabilities).all() or len(ids) != len(set(ids)) or

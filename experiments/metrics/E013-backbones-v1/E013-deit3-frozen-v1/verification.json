@@ -1,0 +1,10 @@
+{
+  "cached_head_max_difference": 2.9767608600295148e-08,
+  "checkpoint_sha256": "7f2a4cfc497882e08cfa2a4e493f21891ff600bae7c10effe3cc4e15c139cd03",
+  "class_order_and_split_match": true,
+  "encoder_unchanged": true,
+  "full_image_labels_match": true,
+  "max_probability_difference": 4.3999999999599915e-06,
+  "recheck_path": "outputs/E013-deit3-frozen-v1-recheck",
+  "validation_examples": 1066
+}

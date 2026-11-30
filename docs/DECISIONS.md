@@ -392,3 +392,75 @@ and original notes. The ResNet50 route additionally uses the saved preprocessing
 specification. Historical ResNet18 input handling remains unchanged. Notebook
 03/04 retain the latest main's CSV-path edits and source cells; generated outputs
 remain cleared. This sync does not train or submit a new model.
+
+
+## D-E013 — Screen stronger ImageNet-only frozen backbones
+
+- Date: 2026-11-30. Status: proposed/predeclared; E013-convnext-frozen-v1 and
+  E013-deit3-frozen-v1. Jason authorized this screen after the strategy discussion.
+- Pin ConvNeXt-Base `convnext_base.fb_in22k_ft_in1k` and DeiT-III Base
+  `deit3_base_patch16_384.fb_in22k_ft_in1k` to immutable Hugging Face revisions
+  in src/timm_models.py. Published author checkpoints document ImageNet-22k
+  pretraining and ImageNet-1k adaptation. No scene-trained checkpoints/data.
+- Use timm==1.0.22; hash downloaded safetensors/config/model-card files. Store
+  original model config and resolved deterministic evaluation transforms in the
+  saved checkpoint. Reload must work without external downloads and reject
+  source/transform mismatch. Preserve all existing ResNet18/50 interfaces.
+- Fully freeze encoders; use the existing E001 30-epoch AdamW linear-head recipe,
+  committed split, seed42, and class order. Use published test transforms via
+  use_test_size=True. This tests complete pretrained setups, including different
+  pretraining and resolution, not isolated architecture causality. No gain promised.
+- Why: feature quality is a larger unanswered question than additional head tuning.
+  Alternatives: larger ConvNeXt, full fine-tuning, augmentation, resolution sweep,
+  ensemble. Defer until this bounded pair is measured. Start ConvNeXt then DeiT;
+  do not skip the second because of the first score. No test inference/upload.
+- Evidence: unchanged encoder digests, full-image reload parity, saved predictions,
+  paired error differences and per-class accuracy. Confirmation on another split
+  must fit a fresh head using only that split's fitting IDs. Revisit after both runs.
+- Branch scope: start from reviewed origin/main; E012 remains on its separate PR
+  and local ignored outputs. Do not silently merge that independent PR here.
+
+
+### D-E013 interim result — ConvNeXt
+
+- ConvNeXt completed at 947/1066 (88.84%), epoch 9, versus E001 829/1066.
+  Corrected 158/regressed 40; keep as a strong candidate and finish planned DeiT.
+- Unchanged encoder digest and full-image saved-checkpoint validation verified.
+  See the run note/compact evidence. This does not establish Kaggle accuracy.
+- Add positive --batch-size options to shared evaluate/predict (default 32) so
+  larger 384-pixel backbones can use smaller batches without changing the model.
+  No test inference is bundled into this experiment.
+
+
+### D-E013 completed screen — 2026-11-30
+
+- ConvNeXt: 947/1066 (88.84%), best epoch 9; DeiT: 924/1066 (86.68%), best epoch 18.
+  Both used the fixed E001 head recipe and committed split. Keep ConvNeXt as the
+  strongest measured single model; no hyperparameter/epoch extension was made.
+- Both encoders remain unchanged; each standalone checkpoint reproduces all 1,066
+  validation labels after full-image reload. Unit/source suite: 21 passing tests
+  on this branch (E012 remains a separate PR with its additional tests).
+- DeiT corrects 46 ConvNeXt errors but regresses 69. Test an equal-weight ensemble
+  only in a new declared experiment; differing errors alone do not guarantee gain.
+- Compare complete pretrained setups, not isolated architecture effects. Shared
+  validation has been reused for selection; confirm finalists with fresh heads
+  fitted only on the confirmation split's fitting IDs. This is not independent
+  final-test evaluation. No test inference/Kaggle upload was performed.
+- Run notes and experiments/metrics/E013-backbones-v1 hold exact source hashes,
+  environments, timing, paired comparisons and verification. Full weights and
+  probabilities remain ignored locally; share within the team when needed.
+
+
+## D-S002 — Archive the selected ConvNeXt submission candidate
+
+- Date: 2026-11-30. Jason chose E013 ConvNeXt for Kaggle submission and requested
+  a GitHub push. Generate predictions from the verified existing checkpoint,
+  without retraining or choosing settings from test images.
+- Preserve the generated CSV byte-for-byte under submissions/final/ with its
+  source commit, weights/CSV checksums, exact inference command and manifest
+  hashes. Keep previous submissions and training records unchanged.
+- S002 is an inference artifact, not another training experiment or a new
+  accuracy measurement. Kaggle upload ID/timestamp/score remain unknown until
+  supplied; archive location does not imply final leaderboard selection.
+- Weights remain ignored locally; the final code package still needs an
+  instructor-accessible copy/link. See the S002 note and metadata for provenance.

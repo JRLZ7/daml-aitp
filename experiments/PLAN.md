@@ -103,3 +103,19 @@ E011 outcome: center control exactly reproduced E001; padding reached 77.20%
 versus 77.77%, with 57 corrections and 63 regressions. Keep center cropping.
 Do not add further view/resolution settings to the completed comparison. New
 preprocessing or fine-tuning work needs its own hypothesis, config, and run IDs.
+
+
+## E013 — stronger frozen ImageNet backbone screen
+
+Run the fixed ConvNeXt-Base and DeiT-III Base ImageNet-22k -> 1k checkpoints on the
+existing shared split with the E001 head recipe. See D-E013 and the two E013 notes.
+This supersedes the initial E003 tiny-backbone proposal for this task; compare
+complete pretrained setups including their published evaluation transforms.
+No fine-tuning or ensemble is bundled into the screen. Preserve E012's separate PR.
+
+
+E013 completed on 2026-11-30: ConvNeXt 88.84% (947/1066), DeiT 86.68% (924/1066),
+versus frozen ResNet50 77.77%. Both pass saved-checkpoint and unchanged-encoder
+verification. Keep ConvNeXt; a separately predeclared equal-weight ensemble
+and fresh-split confirmation are sensible next questions. No ensemble, extra
+resolution sweep, fine-tuning, test inference or leaderboard upload ran here.
