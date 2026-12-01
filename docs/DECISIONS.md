@@ -496,3 +496,13 @@ remain cleared. This sync does not train or submit a new model.
   E014 descriptively; no new ensemble/grid/epoch extension after seeing scores.
 - Fine-tuning, multiview inference, confirmation splits and final all-data refits
   remain future experiments. No test inference or Kaggle upload in these runs.
+
+
+### D-E014 outcome — retain ConvNeXt-Base over equal averaging
+
+- E014: 940/1066 (88.18%), versus Base 947/1066 (88.84%). Corrected 26/regressed 33.
+  Cross-entropy improved to 0.348729, but competition accuracy did not improve.
+- Do not adopt this fixed ensemble or expand its weights after seeing the result.
+  Preserve negative results. Full-image reload reproduces all validation labels.
+- Proceed with the already-declared Large screen, regardless of this result.
+  Any future ensemble is a separate experiment; inference needs all member assets.
