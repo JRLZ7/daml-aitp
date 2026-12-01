@@ -310,6 +310,40 @@ inference command, checksums, and local weight path. Upload this CSV to Kaggle,
 then retain the actual submission ID/timestamp and score. Upload and final
 submission selection have not been verified. Trained weights remain local.
 
+## Test a fixed ensemble and ConvNeXt-Large
+
+With both E013 model/probability artifacts locally available, run the reserved
+experiments below. A repeated run needs a fresh ID and matching pre-run note.
+
+```bash
+python -m src.ensemble evaluate-cache --config configs/ensemble_equal.yaml --run-id E014-equal-ensemble-v1 --owner "YOUR NAME"
+python -m src.ensemble evaluate --recipe outputs/E014-equal-ensemble-v1/ensemble.json --output-dir outputs/E014-equal-ensemble-v1-recheck --device mps
+python -m src.train --config configs/convnext_large_frozen.yaml --run-id E015-convnext-large-frozen-v1 --owner "YOUR NAME" --device mps
+```
+
+Use `--device cpu` or `--device cuda` on other hardware. The fixed ensemble
+averages probabilities 50/50, with pinned member files and class/ID alignment;
+it does not retrain or optimize weights. The larger model uses the same head
+recipe and 288-pixel evaluation size as Base. Neither command predicts test labels.
+
+To recheck Large and verify its saved weights:
+
+```bash
+python -m src.evaluate --checkpoint outputs/E015-convnext-large-frozen-v1/best.pt --output-dir outputs/E015-convnext-large-frozen-v1-recheck --device mps --batch-size 8
+python scripts/verify_backbone.py --run-dir outputs/E015-convnext-large-frozen-v1 --recheck-dir outputs/E015-convnext-large-frozen-v1-recheck
+```
+
+Keep full trained weights locally or in a team-accessible asset store. Ensemble
+inference requires both member weights and its `ensemble.json` recipe. When test
+inference is separately requested, the implemented command is:
+
+```bash
+python -m src.ensemble predict --recipe outputs/E014-equal-ensemble-v1/ensemble.json --output submissions/ensemble_E014.csv --device mps
+```
+
+This command generates a CSV only; it does not upload to Kaggle. Pre-run notes
+and measured outcomes live under `experiments/notes/E014-*` and `E015-*`.
+
 ## Compare center cropping with whole-image padding
 
 E011 keeps ResNet-50 frozen and repeats the E001 head recipe. It compares the

@@ -119,3 +119,11 @@ versus frozen ResNet50 77.77%. Both pass saved-checkpoint and unchanged-encoder
 verification. Keep ConvNeXt; a separately predeclared equal-weight ensemble
 and fresh-split confirmation are sensible next questions. No ensemble, extra
 resolution sweep, fine-tuning, test inference or leaderboard upload ran here.
+
+
+## E014/E015 — fixed ensemble and larger-backbone screen
+
+Run E014-equal-ensemble-v1 with fixed 0.5/0.5 probability averaging of the selected
+E013 models, then E015-convnext-large-frozen-v1 with pinned ImageNet weights and
+the same head recipe. See their pre-run notes and D-E014/D-E015. Both run regardless
+of the first score; no fine-tuning, multiview or weight grid is bundled here.

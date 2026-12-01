@@ -54,6 +54,7 @@ from silently diverging.
 
 - `src.classical`: Spencer's RGB thumbnail/histogram + SVM method.
 - `src.train`: frozen ResNet-50 baseline and pinned ImageNet ConvNeXt/DeiT screening.
+- `src.ensemble`: pinned probability averaging, validation and optional submission inference.
 - `src.timm_models`: exact modern-checkpoint sources, transforms, and offline reload.
 - `src.regularization`: predeclared cached-feature L2 suite.
 - `src.evaluate` and `src.predict`: saved neural checkpoint evaluation/inference.
