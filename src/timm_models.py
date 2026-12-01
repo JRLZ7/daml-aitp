@@ -11,6 +11,7 @@ from .common import sha256
 
 
 SOURCES = {
+    'convnext_large.fb_in22k_ft_in1k': 'dc2e53fad264aa1fb4e5940e0d1c9b79ac6e0854',
     'convnext_base.fb_in22k_ft_in1k': '67758fcbcf9f007ec7630bf8636b74a8f24e52a0',
     'deit3_base_patch16_384.fb_in22k_ft_in1k': 'fbeda0e6c195155f112433b11c7374d91e25d695',
 }

@@ -464,3 +464,62 @@ remain cleared. This sync does not train or submit a new model.
   supplied; archive location does not imply final leaderboard selection.
 - Weights remain ignored locally; the final code package still needs an
   instructor-accessible copy/link. See the S002 note and metadata for provenance.
+
+
+## D-E014 — Fixed ConvNeXt–DeiT probability ensemble
+
+- Date: 2026-11-30; predeclared E014-equal-ensemble-v1, authorized by Jason.
+- Average the E013 selected models' softmax probabilities with fixed equal
+  weights. No weight/calibration grid. Pin checkpoints and saved CSV hashes;
+  validate split membership, true labels, ID and named probability-column order.
+- Why: DeiT corrected 46 ConvNeXt errors but regressed 69; useful complementarity
+  is a hypothesis, not proof that averaging helps. Prefer the strongest single
+  model if no gain. Alternatives include optimized weights or new members; defer.
+- Evaluate cached probabilities, then regenerate full-image validation from the
+  saved models. Store an inference recipe with class order, member hashes,
+  original preprocessing and weights. Sequential inference limits GPU memory.
+- Shared validation reuse limits confidence in small gains. Record accuracy,
+  cross-entropy, paired outcomes, environment, and any failures. No test inference.
+
+## D-E015 — Frozen ConvNeXt-Large at matched resolution
+
+- Date: 2026-11-30; predeclared E015-convnext-large-frozen-v1, authorized by Jason.
+- Pin ImageNet-only convnext_large.fb_in22k_ft_in1k author weights and immutable
+  revision in src/timm_models.py. Verify model-card provenance before execution.
+- Published test 288 preprocessing, shared seed42 split and same 30-epoch head
+  recipe as Base. Feature extraction batch 8. No augmentation or encoder updates.
+- Why: determine whether a larger pretrained representation helps before spending
+  more on fine-tuning. Feature dimension and pretrained weights change together;
+  do not claim an isolated architecture-size effect or guaranteed accuracy gain.
+- Preserve encoder digests and standalone checkpoint/image validation parity.
+  Record all source hashes, configs and results. Compare with E013 Base and fixed
+  E014 descriptively; no new ensemble/grid/epoch extension after seeing scores.
+- Fine-tuning, multiview inference, confirmation splits and final all-data refits
+  remain future experiments. No test inference or Kaggle upload in these runs.
+
+
+### D-E014 outcome — retain ConvNeXt-Base over equal averaging
+
+- E014: 940/1066 (88.18%), versus Base 947/1066 (88.84%). Corrected 26/regressed 33.
+  Cross-entropy improved to 0.348729, but competition accuracy did not improve.
+- Do not adopt this fixed ensemble or expand its weights after seeing the result.
+  Preserve negative results. Full-image reload reproduces all validation labels.
+- Proceed with the already-declared Large screen, regardless of this result.
+  Any future ensemble is a separate experiment; inference needs all member assets.
+
+
+### D-E015 outcome — completed larger-backbone screen
+
+- Large: 946/1066 (88.7430%), selected epoch 14;
+  Base 947/1066; fixed ensemble 940/1066. Large corrected 29 Base
+  errors and regressed 30. Retain ConvNeXt-Base as the strongest measured single-model candidate.
+- Full encoder digest unchanged and all 1,066 validation labels reproduced after
+  full-image checkpoint reload. All 24 tests pass. Source/config/split/checkpoint
+  hashes and paired evidence retained; do not equate local and Kaggle accuracy.
+- No post-hoc grid, epoch extension, new ensemble or test inference was added.
+  Fresh-split confirmation with freshly fitted heads is still pending. A new
+  split is confirmation after selection, not an untouched independent test set.
+
+The one-image Base/Large difference does not establish a generalization gap.
+Retain Base given its point estimate, lower compute, and verified submission
+artifact; preserve Large for future separately declared comparisons.

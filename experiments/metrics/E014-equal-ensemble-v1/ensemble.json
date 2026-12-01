@@ -1,0 +1,153 @@
+{
+  "architecture": "probability_ensemble",
+  "classes": [
+    "airport_inside",
+    "artstudio",
+    "auditorium",
+    "bakery",
+    "bar",
+    "bathroom",
+    "bedroom",
+    "bookstore",
+    "bowling",
+    "buffet",
+    "casino",
+    "children_room",
+    "church_inside",
+    "classroom",
+    "cloister",
+    "closet",
+    "clothingstore",
+    "computerroom",
+    "concert_hall",
+    "corridor",
+    "deli",
+    "dentaloffice",
+    "dining_room",
+    "elevator",
+    "fastfood_restaurant",
+    "florist",
+    "gameroom",
+    "garage",
+    "greenhouse",
+    "grocerystore",
+    "gym",
+    "hairsalon",
+    "hospitalroom",
+    "inside_bus",
+    "inside_subway",
+    "jewelleryshop",
+    "kindergarden",
+    "kitchen",
+    "laboratorywet",
+    "laundromat",
+    "library",
+    "livingroom",
+    "lobby",
+    "locker_room",
+    "mall",
+    "meeting_room",
+    "movietheater",
+    "museum",
+    "nursery",
+    "office",
+    "operating_room",
+    "pantry",
+    "poolinside",
+    "prisoncell",
+    "restaurant",
+    "restaurant_kitchen",
+    "shoeshop",
+    "stairscase",
+    "studiomusic",
+    "subway",
+    "toystore",
+    "trainstation",
+    "tv_studio",
+    "videostore",
+    "waitingroom",
+    "warehouse",
+    "winecellar"
+  ],
+  "combination": "arithmetic_mean_of_softmax_probabilities",
+  "config": {
+    "data": {
+      "directory": "data/raw",
+      "split_directory": "splits"
+    },
+    "experiment": {
+      "decision_id": "D-E014",
+      "hypothesis": "A fixed equal probability ensemble improves over the strongest constituent",
+      "reference_run": "E013-convnext-frozen-v1"
+    },
+    "members": [
+      {
+        "batch_size": 16,
+        "checkpoint_sha256": "ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7",
+        "directory": "outputs/E013-convnext-frozen-v1",
+        "probabilities_sha256": "43a2d4127dedc6bb058b055661130bb64600fe016e0009d84b4a988aebc4e7a4",
+        "run_id": "E013-convnext-frozen-v1",
+        "weight": 0.5
+      },
+      {
+        "batch_size": 8,
+        "checkpoint_sha256": "7f2a4cfc497882e08cfa2a4e493f21891ff600bae7c10effe3cc4e15c139cd03",
+        "directory": "outputs/E013-deit3-frozen-v1",
+        "probabilities_sha256": "82946f6f599f7100ddaadfd417cecdff09aace6bd0ff13e0c662d68c6d1ae445",
+        "run_id": "E013-deit3-frozen-v1",
+        "weight": 0.5
+      }
+    ],
+    "project": {
+      "seed": 42
+    }
+  },
+  "data": {
+    "directory": "data/raw",
+    "split_directory": "splits"
+  },
+  "format_version": 1,
+  "members": [
+    {
+      "batch_size": 16,
+      "checkpoint": "outputs/E013-convnext-frozen-v1/best.pt",
+      "checkpoint_sha256": "ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7",
+      "directory": "outputs/E013-convnext-frozen-v1",
+      "probabilities_sha256": "43a2d4127dedc6bb058b055661130bb64600fe016e0009d84b4a988aebc4e7a4",
+      "run_id": "E013-convnext-frozen-v1",
+      "weight": 0.5
+    },
+    {
+      "batch_size": 8,
+      "checkpoint": "outputs/E013-deit3-frozen-v1/best.pt",
+      "checkpoint_sha256": "7f2a4cfc497882e08cfa2a4e493f21891ff600bae7c10effe3cc4e15c139cd03",
+      "directory": "outputs/E013-deit3-frozen-v1",
+      "probabilities_sha256": "82946f6f599f7100ddaadfd417cecdff09aace6bd0ff13e0c662d68c6d1ae445",
+      "run_id": "E013-deit3-frozen-v1",
+      "weight": 0.5
+    }
+  ],
+  "seed": 42,
+  "split_metadata": {
+    "classes": 67,
+    "config_sha256": "8ba233dbc90237ac0739c844415e12a5184d630a24e0fa5adb1e08b1a0a9e57a",
+    "images_verified_and_decoded": 6667,
+    "manifest_sha256": {
+      "classes": "4365d388c4e58d2b5c7a30ef202505f96bac0f0dc85ec3427afca7e6aeef2435",
+      "sample_submission": "80947e74df625474d9fabf95b0ba909d4603462b9dc85438b2daad86fdf4cdac",
+      "test": "63a13e8496614b5467bf2b1602ab9fbc4f8f0af088d9584faf303a2abd2bd5ee",
+      "train": "e8e744cccc840ecc1bb1444c29b2d006e9a165e321e384d0e35656a1bc6507be"
+    },
+    "seed": 42,
+    "sklearn_version": "1.9.1",
+    "split_method": "Sort training IDs; sklearn train_test_split with label stratification",
+    "split_sha256": {
+      "train_ids.csv": "c6dcdcb8ba8f26a30b44f5e15bfc912cf6b66a2e1e123cac9bb7fb8fceb24397",
+      "val_ids.csv": "bc36578c7ee062187e8aec786f7085c918b4085a18d9da7826496755a0acdb7a"
+    },
+    "test_rows": 1340,
+    "train_rows": 4261,
+    "validation_fraction": 0.2,
+    "validation_rows": 1066
+  }
+}

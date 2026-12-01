@@ -1,0 +1,32 @@
+{
+  "data": {
+    "directory": "data/raw",
+    "split_directory": "splits"
+  },
+  "experiment": {
+    "decision_id": "D-E014",
+    "hypothesis": "A fixed equal probability ensemble improves over the strongest constituent",
+    "reference_run": "E013-convnext-frozen-v1"
+  },
+  "members": [
+    {
+      "batch_size": 16,
+      "checkpoint_sha256": "ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7",
+      "directory": "outputs/E013-convnext-frozen-v1",
+      "probabilities_sha256": "43a2d4127dedc6bb058b055661130bb64600fe016e0009d84b4a988aebc4e7a4",
+      "run_id": "E013-convnext-frozen-v1",
+      "weight": 0.5
+    },
+    {
+      "batch_size": 8,
+      "checkpoint_sha256": "7f2a4cfc497882e08cfa2a4e493f21891ff600bae7c10effe3cc4e15c139cd03",
+      "directory": "outputs/E013-deit3-frozen-v1",
+      "probabilities_sha256": "82946f6f599f7100ddaadfd417cecdff09aace6bd0ff13e0c662d68c6d1ae445",
+      "run_id": "E013-deit3-frozen-v1",
+      "weight": 0.5
+    }
+  ],
+  "project": {
+    "seed": 42
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "all_validation_labels_match": true,
+  "max_probability_difference": 2.1527149772770926e-06,
+  "recheck_path": "outputs/E014-equal-ensemble-v1-recheck",
+  "recipe_sha256": "073d246270db0bec64a736ad26721ccf94e2ac2728ee52f87187da8d9bfb8aef",
+  "test_inference_performed": false,
+  "validation_examples": 1066
+}
