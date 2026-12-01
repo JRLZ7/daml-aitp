@@ -344,6 +344,23 @@ python -m src.ensemble predict --recipe outputs/E014-equal-ensemble-v1/ensemble.
 This command generates a CSV only; it does not upload to Kaggle. Pre-run notes
 and measured outcomes live under `experiments/notes/E014-*` and `E015-*`.
 
+**Measured E014/E015 results on the shared validation split:**
+
+| Approach | Correct /1,066 | Accuracy |
+| --- | ---: | ---: |
+| ConvNeXt-Base reference | 947 | 88.84% |
+| Fixed 50/50 Base–DeiT ensemble | 940 | 88.18% |
+| Frozen ConvNeXt-Large | 946 | 88.74% |
+
+Retain ConvNeXt-Base: Large was one image behind, with greater compute cost;
+that small gap does not establish a true generalization difference. The fixed
+equal-weight ensemble did not improve accuracy and is not adopted.
+Both new approaches pass full-image reload verification; Large's encoder is
+unchanged. All 24 unit/source checks pass. See
+[the comparison](experiments/metrics/E014-E015-comparison/comparison.csv) and
+[paired evidence](experiments/metrics/E014-E015-comparison/summary.json).
+No competition-test inference or Kaggle upload was performed in E014/E015.
+
 ## Compare center cropping with whole-image padding
 
 E011 keeps ResNet-50 frozen and repeats the E001 head recipe. It compares the

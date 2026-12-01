@@ -506,3 +506,20 @@ remain cleared. This sync does not train or submit a new model.
   Preserve negative results. Full-image reload reproduces all validation labels.
 - Proceed with the already-declared Large screen, regardless of this result.
   Any future ensemble is a separate experiment; inference needs all member assets.
+
+
+### D-E015 outcome — completed larger-backbone screen
+
+- Large: 946/1066 (88.7430%), selected epoch 14;
+  Base 947/1066; fixed ensemble 940/1066. Large corrected 29 Base
+  errors and regressed 30. Retain ConvNeXt-Base as the strongest measured single-model candidate.
+- Full encoder digest unchanged and all 1,066 validation labels reproduced after
+  full-image checkpoint reload. All 24 tests pass. Source/config/split/checkpoint
+  hashes and paired evidence retained; do not equate local and Kaggle accuracy.
+- No post-hoc grid, epoch extension, new ensemble or test inference was added.
+  Fresh-split confirmation with freshly fitted heads is still pending. A new
+  split is confirmation after selection, not an untouched independent test set.
+
+The one-image Base/Large difference does not establish a generalization gap.
+Retain Base given its point estimate, lower compute, and verified submission
+artifact; preserve Large for future separately declared comparisons.

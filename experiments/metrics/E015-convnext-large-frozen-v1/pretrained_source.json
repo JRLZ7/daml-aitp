@@ -1,0 +1,80 @@
+{
+  "documentation": "https://huggingface.co/timm/convnext_large.fb_in22k_ft_in1k/blob/dc2e53fad264aa1fb4e5940e0d1c9b79ac6e0854/README.md",
+  "file_sha256": {
+    "README.md": "66f7828cfb6bec12e789349d6d3ded84fe27bf74520371b81376de53d765381b",
+    "config.json": "46b593174f90f3d333984afb5ba8ea5bc58c0707215f91205f7e7b1edd60ba6c",
+    "model.safetensors": "e70c6c68fbd2bc7a4151f6004553116f0787dd9c08162fcfced6064f9fe77cee"
+  },
+  "identifier": "convnext_large.fb_in22k_ft_in1k",
+  "model_config": {
+    "architecture": "convnext_large",
+    "num_classes": 1000,
+    "num_features": 1536,
+    "pretrained_cfg": {
+      "classifier": "head.fc",
+      "crop_mode": "center",
+      "crop_pct": 0.875,
+      "custom_load": false,
+      "first_conv": "stem.0",
+      "fixed_input_size": false,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "num_classes": 1000,
+      "pool_size": [
+        7,
+        7
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tag": "fb_in22k_ft_in1k",
+      "test_crop_pct": 1.0,
+      "test_input_size": [
+        3,
+        288,
+        288
+      ]
+    }
+  },
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "center",
+      "crop_pct": 1.0,
+      "input_size": [
+        3,
+        288,
+        288
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "revision": "dc2e53fad264aa1fb4e5940e0d1c9b79ac6e0854",
+  "sha256": "e70c6c68fbd2bc7a4151f6004553116f0787dd9c08162fcfced6064f9fe77cee",
+  "timm_version": "1.0.22",
+  "training_dataset": "ImageNet-22k pretraining; ImageNet-1k fine-tuning",
+  "transforms": "Compose(\n    Resize(size=288, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=[288, 288])\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+  "url": "https://huggingface.co/timm/convnext_large.fb_in22k_ft_in1k/blob/dc2e53fad264aa1fb4e5940e0d1c9b79ac6e0854/model.safetensors"
+}
