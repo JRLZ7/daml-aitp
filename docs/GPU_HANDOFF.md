@@ -102,6 +102,9 @@ Choose a new smoke suite ID if its output directory already exists:
 python -m src.adapt --config configs/convnext_finetune.yaml --suite-id E016-spencer-smoke-v1 --owner "Spencer" --device cuda --smoke
 ```
 
+The smoke test caps its microbatch at 2 and accumulation at 2. It checks code
+execution, not memory usage for the full default batch 8 run.
+
 This executes real augmentation, forward/backward/optimizer updates, checkpoint
 saving, validation and matched-input checks for both conditions, using 16 fitting
 and 16 validation images for one epoch. Outputs go under
@@ -169,3 +172,12 @@ and best trained weights via private team storage, with SHA256 checksums. Commit
 compact evidence and append-only registry rows on your personal branch; open a
 PR into main. Keep full probability caches/model weights under ignored outputs/.
 No GPU execution or accuracy improvement should be claimed until measured.
+
+## Local verification status
+
+On December 2, Codex executed the full-network and head-control **smoke** paths
+on Jason's MPS device, then reloaded both checkpoints and reproduced all 16
+sampled validation labels. 24 unit tests pass. Exact diagnostic evidence is in
+experiments/metrics/E016-local-smoke-v1/. The complete CUDA/AMP training path and
+five-epoch accuracy experiment remain unexecuted. Do not quote smoke scores as
+validation performance or treat a passing smoke as a full-batch VRAM benchmark.

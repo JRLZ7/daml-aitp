@@ -336,6 +336,8 @@ Default microbatch 8 and accumulation 4 produce effective batch 32. The handoff
 explains memory overrides and a lighter `--scope last-stage` option. `--device
 mps`/`cpu` run without CUDA AMP. Smoke results are diagnostic only, not validation
 performance; full CUDA training remains unmeasured until a teammate runs it.
+Local full-network/head-only MPS diagnostics and independent checkpoint reload
+checks passed, along with 24 unit tests; see the handoff for exact evidence.
 
 **Reported Kaggle public score for S002:** 0.88805 (88.805%), reported by Jason
 on December 2; local validation remains 88.84%. These are separate evaluations.

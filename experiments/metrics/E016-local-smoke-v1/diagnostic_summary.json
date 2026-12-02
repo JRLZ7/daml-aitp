@@ -1,0 +1,25 @@
+{
+  "accuracy_experiment": false,
+  "conditions": [
+    {
+      "checkpoint_sha256": "89443190934320af875e5a89c4d406a9a2e120e6bca44b5990b301f3a9594a88",
+      "scope": "head-control",
+      "selected_reload_labels_match": true,
+      "trainable_parameters": 68675
+    },
+    {
+      "checkpoint_sha256": "b2c23d0534923b514b586060829b086258db8e3cd720c541b5b9a2c6f29f2ef1",
+      "scope": "full",
+      "selected_reload_labels_match": true,
+      "trainable_parameters": 87635139
+    }
+  ],
+  "diagnostic_only": true,
+  "epochs": 1,
+  "fitting_rows": 16,
+  "full_cuda_recipe_executed": false,
+  "same_input_hashes_all_epochs": true,
+  "source_commit": "44dea276202b20f5e7f7c4bca19f39db46a3fa07",
+  "unit_tests_passed": 24,
+  "validation_rows": 16
+}

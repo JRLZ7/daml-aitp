@@ -503,3 +503,12 @@ correcting an earlier rounded 88.84% statement. The local score remains 947/1066
 (88.8368%). Both measure accuracy on different examples; identical rounding would
 not imply a shared split. Submission ID/timestamp and the web result have not
 been independently verified. Opponent 92% is user-reported, not our model's score.
+
+
+### D-E016 local handoff verification
+
+On 2026-12-02, both MPS diagnostic conditions completed real-image forward/backward,
+checkpoint saving and exact label reload on 16 validation rows. Input digests match;
+head-control preserves 342 encoder tensors. 24 tests pass. Source 44dea27, clean at
+smoke launch. No CUDA execution, five-epoch accuracy measurement, new registry
+row or test inference occurred. Full GPU results await teammate execution.

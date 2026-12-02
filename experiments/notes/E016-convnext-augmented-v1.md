@@ -40,8 +40,8 @@ Do not extend epochs or search settings after results. Keep original E013 if no
 candidate improves. No claim that reaching 92% is guaranteed. Parent validation
 predictions are measured on the actual execution hardware before adaptation.
 Frozen parameters/buffers must remain unchanged, and trainable tensors must
-update. After training run full-image src.evaluate reload checks on both best.pt
-files and compare every validation label/probability with the saved predictions.
+update. After training run scripts/verify_adaptation.py to independently reload both
+best.pt files and compare every validation label/probability with saved results.
 
 ## Handoff and reporting
 
@@ -56,3 +56,22 @@ Record actual smoke evidence separately; no CUDA verification is claimed from
 Mac/CPU tests. Full trained assets remain ignored. No test inference, manual
 labeling, test fitting, leaderboard upload or fresh-split confirmation is part
 of E016. Return both conditions' results, including regressions and failures.
+
+## Local execution evidence — 2026-12-02
+
+Full five-epoch training remains **unexecuted**. Codex ran a real-image MPS
+smoke suite from clean committed source 44dea27: one epoch, 16 fitting and 16
+validation rows, microbatch 2/accumulation 2. Both conditions completed forward,
+backward, optimizer, validation, checkpoint saving and independent reload.
+Head-only trained 68,675 parameters and preserved all 342 encoder state tensors;
+full adaptation trained 87,635,139 parameters and changed encoder/head weights.
+Image/order digests match between conditions. Reload reproduced every diagnostic
+label, maximum probability differences 2.82e-8 (control) and 2.67e-8 (full).
+All 24 repository tests pass, including per-image augmentation seeding, scope
+isolation and partial-tail accumulation. Dependency/diff checks pass.
+
+This is functional evidence on Mac, **not CUDA/AMP execution or an accuracy gain**.
+No smoke score entered experiments/results.csv; 11 historical rows remain intact
+on this branch. Compact evidence: experiments/metrics/E016-local-smoke-v1/.
+Large/ensemble experiments remain on their independent PR and were not merged
+into this branch. GPU execution/results are handed off via docs/GPU_HANDOFF.md.
