@@ -54,6 +54,9 @@ from silently diverging.
 
 - `src.classical`: Spencer's RGB thumbnail/histogram + SVM method.
 - `src.train`: frozen ResNet-50 baseline and pinned ImageNet ConvNeXt/DeiT screening.
+- `src.adapt`: matched augmented head-only/encoder adaptation and smoke diagnostics.
+- `scripts/verify_adaptation.py`: actual-image reload and frozen-state/input parity checks.
+- `docs/GPU_HANDOFF.md`: teammate CUDA setup, parent weights and exact run commands.
 - `src.timm_models`: exact modern-checkpoint sources, transforms, and offline reload.
 - `src.regularization`: predeclared cached-feature L2 suite.
 - `src.evaluate` and `src.predict`: saved neural checkpoint evaluation/inference.

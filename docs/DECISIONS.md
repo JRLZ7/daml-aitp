@@ -464,3 +464,42 @@ remain cleared. This sync does not train or submit a new model.
   supplied; archive location does not imply final leaderboard selection.
 - Weights remain ignored locally; the final code package still needs an
   instructor-accessible copy/link. See the S002 note and metadata for provenance.
+
+
+## D-E016 — GPU handoff for augmented ConvNeXt adaptation
+
+- Date: 2026-12-02. Jason requested a substantive accuracy push, then asked for
+  code/docs on GitHub so a teammate can use a possible NVIDIA laptop. Full CUDA
+  training remains planned; local smoke/testing is not evidence of an accuracy gain.
+- Both conditions start independently from the same pinned E013 ConvNeXt-Base
+  parent. Control trains only its scene head; default treatment adapts all encoder
+  and head parameters. A separately identified last-stage variant is available
+  for smaller GPUs/Mac. No shared-prefix shortcut is used for full adaptation.
+- Five epochs, effective batch 32 via microbatch 8/accumulation 4, seed42, moderate
+  random crops/flips/color jitter, smoothing 0.1, AdamW, head LR 1e-4 and backbone
+  LR 2e-5, gradient clip 1, cosine LR decay. See config/note for exact settings.
+- Per-ID/epoch CPU seeds and saved input/order digests make the conditions see
+  identical augmented images despite different model RNG. Validation uses the
+  parent's unchanged deterministic policy and fp32. CUDA training optionally uses
+  fp16 autocast/GradScaler; overflows are skipped/logged, not mistaken for updates.
+- Why: frozen model scaling and equal averaging did not improve measured accuracy;
+  regularized feature adaptation is still untested on ConvNeXt. Keep parent if
+  neither condition improves. Do not promise 92%, extend epochs or grid-search
+  after seeing scores. Fresh-split confirmation and all-data refits remain separate.
+- Pin parent weights; provide private-transfer and explicit new-parent rebuild
+  instructions because GitHub does not hold trained weights. Every source override
+  must include its path, checksum and run ID. Never relabel a rebuilt parent E013.
+- Save best weights during training, actual provenance/env, matched-input hashes,
+  complete state checks, histories and validation probabilities. Independent
+  verification reloads saved weights on actual validation images. New smoke IDs
+  use 16+16 diagnostic rows, never enter the accuracy registry and claim no gain.
+- Teammate owns actual GPU execution/results. Codex implements/smoke-tests the
+  handoff, with CUDA/AMP explicitly unverified until run on NVIDIA hardware.
+
+### Reported public score correction — S002
+
+Jason reports S002 public Kaggle score **0.88805 (88.805%)** on 2026-12-02,
+correcting an earlier rounded 88.84% statement. The local score remains 947/1066
+(88.8368%). Both measure accuracy on different examples; identical rounding would
+not imply a shared split. Submission ID/timestamp and the web result have not
+been independently verified. Opponent 92% is user-reported, not our model's score.

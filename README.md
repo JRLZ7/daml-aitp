@@ -310,6 +310,37 @@ inference command, checksums, and local weight path. Upload this CSV to Kaggle,
 then retain the actual submission ID/timestamp and score. Upload and final
 submission selection have not been verified. Trained weights remain local.
 
+## GPU teammate: augmented ConvNeXt fine-tuning
+
+Follow [the GPU handoff](docs/GPU_HANDOFF.md) for Python/CUDA setup, private parent
+weight transfer or a recorded rebuild, Windows/Linux commands, smoke testing,
+full training and independent checkpoint verification. The default experiment
+compares head-only adaptation with full-network adaptation for five epochs.
+
+Start with a short diagnostic on your NVIDIA machine:
+
+```bash
+python -m src.adapt --config configs/convnext_finetune.yaml --suite-id E016-YOURNAME-smoke-v1 --owner "YOUR NAME" --device cuda --smoke
+```
+
+For the full run, first copy the E016 pre-run note to match your new suite ID,
+record owner/settings and commit it. Then:
+
+```bash
+python -m src.adapt --config configs/convnext_finetune.yaml --suite-id E016-YOURNAME-cuda-v1 --owner "YOUR NAME" --device cuda
+python scripts/verify_adaptation.py --suite-dir outputs/E016-YOURNAME-cuda-v1 --device cuda
+```
+
+Get the trained parent weights before either command; they are not in GitHub.
+Default microbatch 8 and accumulation 4 produce effective batch 32. The handoff
+explains memory overrides and a lighter `--scope last-stage` option. `--device
+mps`/`cpu` run without CUDA AMP. Smoke results are diagnostic only, not validation
+performance; full CUDA training remains unmeasured until a teammate runs it.
+
+**Reported Kaggle public score for S002:** 0.88805 (88.805%), reported by Jason
+on December 2; local validation remains 88.84%. These are separate evaluations.
+The Kaggle submission ID/timestamp has not yet been recorded.
+
 ## Compare center cropping with whole-image padding
 
 E011 keeps ResNet-50 frozen and repeats the E001 head recipe. It compares the
@@ -466,7 +497,8 @@ day and up to two selected final submissions.
 OpenAI Codex assisted with repository ignore rules, environment setup, the
 competition download and validation utilities, shared split generation, and
 setup documentation, decision records, experiment planning, and baseline
-training/evaluation/inference code and checks, regularization experiments, branch integration, and the stronger ImageNet backbone screen. Spencer authored the original exploration and classical
+training/evaluation/inference code and checks, regularization experiments, branch integration, the stronger ImageNet backbone screen, and augmented
+ConvNeXt GPU handoff code/checks. Spencer authored the original exploration and classical
 feature/SVM method; Codex adapted it to the shared loader and reusable module.
 See the integration review and run notes for actual execution/contribution records. Team members should
 review and understand the code and update this disclosure as work continues.
