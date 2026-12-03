@@ -1,0 +1,7 @@
+{
+  "epoch_selection_on_confirmation": false,
+  "original_correct": 957,
+  "reference_correct": 947,
+  "split_seed": 1337,
+  "winner": "tta_augmented"
+}

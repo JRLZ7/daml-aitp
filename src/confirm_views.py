@@ -198,6 +198,11 @@ def main():
                           best_epoch=epochs, provenance=provenance, confirmation_only=True)
         torch.save(checkpoint, directory / 'best.pt')
         result['checkpoint_sha256'] = sha256(directory / 'best.pt')
+        if role == 'candidate' and selected['views_at_inference'] == 10:
+            _, policy = make_views(parent['preprocessing'])
+            write_json(directory / 'recipe.json', {'checkpoint': str((directory / 'best.pt').relative_to(ROOT)),
+                       'checkpoint_sha256': result['checkpoint_sha256'], 'classes': classes,
+                       'split_metadata': metadata, 'views': policy, 'image_batch_size': 8, 'feature_batch_size': 16})
         if state_digest(model.encoder) != encoder_digest:
             raise ValueError('Frozen confirmation encoder changed')
         write_json(directory / 'metrics.json', result)

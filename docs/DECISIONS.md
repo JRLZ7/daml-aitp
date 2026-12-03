@@ -610,3 +610,32 @@ Run the already-predeclared seed 1337 fresh-head confirmation with locked epochs
 original 9, augmented 17. All encoders unchanged, control tensors exactly reproduced,
 saved-head cache parity passed; augmented single-view full-image reload and 16-image
 independent checks per ten-view recipe passed. No test inference/upload occurred.
+
+
+## D-E022 and D-S003 — confirmation and locked final-data refit
+
+Before E021 scores are known, lock V2 confirmation to the existing seed 1337
+assignment and fresh source-selected epoch count, eligible only at +5 original
+validation correct images. Reuse the already-fresh 9-epoch baseline for comparison;
+this is reuse of a confirmation assignment, not an independent new test.
+
+For the next submission candidate, prefer the highest original-split point estimate
+that also improves directionally on the fresh-head confirmation, tie-breaking
+fewer views then original head. Otherwise conservatively refit the original E013
+recipe. Keep all validation models separate. Refit only the head, fresh seed 42,
+on all 5,327 provided labels with the original-selected epoch count. No final
+validation remains and no historical score becomes a new refit score.
+
+Prepare automated candidate predictions only after selection/refit, with exact
+weights/CSV/source checksums and reproducible inference. This is a separate S003
+step; no manual test labeling, test fitting, leaderboard tuning or Kaggle upload.
+Retain S002 and its private bundle unchanged for teammates. See the E022/S003 notes.
+
+
+### D-E020 outcome — directional gain repeated, uncertainty remains
+
+Fresh baseline 939/1066 versus augmented+ten-view 945/1066 (+6 images), with fixed
+9/17 epochs. Shared-loader split checks, fresh heads, encoder/cache/reload and
+16-image spot checks passed. The paired interval still spans zero; do not claim
+statistical proof or an independent held-out final test. Preserve the view recipe
+as a provisional candidate; E021/E022 remain separate predeclared comparisons.

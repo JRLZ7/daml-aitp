@@ -28,3 +28,22 @@ Evaluate the selected method's exact inference policy against the new baseline.
 Record both point estimates, paired corrections/regressions and descriptive
 uncertainty, plus source/cache/checkpoint hashes and input ID assignments.
 No Kaggle inference or upload here. Report regressions and failures honestly.
+
+## Outcome — 2026-12-03
+
+Fresh baseline 939/1066 (88.0863%), candidate 945/1066 (88.6492%): corrected 24,
+regressed 18, net +6 (+0.5629 percentage points). Fixed epochs 9 and 17; no epoch
+selection on the confirmation split. Original-split gain was +10 images.
+Direction repeated, but descriptive paired 95% interval [-0.5629,+1.7824] percentage
+points still spans zero; this is modest supporting evidence, not proof of a
+large or independent-test gain. Validation sets/source data overlap prior work.
+
+Fresh head fitting used only the new 4,261 fitting IDs. The ImageNet encoder was
+unchanged. All 1,066 saved-head predictions reproduce from weights/cache; 16 actual
+images per method independently checked, all labels matched. Shared feature
+completion needed 875 formerly-held-out fitting rows and 875 new view-validation
+rows. Per-head registry timing excludes that shared feature completion.
+Source 2d855477ecb741b045ba0af618c9f7290b0d3b6a, clean at launch.
+Compact assignments, metrics, lineage, recipes and verification are retained.
+No test inference or upload. Preserve as a candidate while the separately
+predeclared V2 experiment runs; any final all-data refit is a separate step.
