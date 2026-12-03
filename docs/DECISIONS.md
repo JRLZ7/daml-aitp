@@ -648,3 +648,14 @@ Frozen ConvNeXt V2 Base 384 squash reached 964/1066 (90.4315%), versus
 frozen encoder unchanged, independent full-image saved-model reproduction
 passed for all validation rows. Proceed with the predeclared fixed-27-epoch
 E022 confirmation before selecting an all-data S003 refit. No test score claim.
+
+
+### D-E022 / D-S003 selection outcome
+
+V2 confirmation: 944/1066 versus baseline 939, fixed 27 epochs. The +5-image
+directional gain is uncertain; its descriptive paired interval includes zero.
+All actual-image saved-model predictions reproduced. Both V2 and views satisfy
+the locked eligibility rule; choose V2 because 964 original-fold correct exceeds
+957. Refit a fresh V2 head for 27 epochs on all 5327 provided labels. No remaining
+validation score exists for that refit, and 90.43% is a historical selection score.
+S002 remains unchanged. Prepare a candidate CSV; Kaggle upload stays with the team.
