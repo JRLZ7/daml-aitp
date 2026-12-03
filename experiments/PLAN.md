@@ -128,3 +128,11 @@ last-stage option, for a teammate's possible NVIDIA laptop. See D-E016,
 configs/convnext_finetune.yaml, the E016 note and docs/GPU_HANDOFF.md. Only local
 smoke/testing is authorized for the current handoff; full results await actual
 execution. No accuracy improvement or CUDA verification has yet been measured.
+
+
+## E017–E019 — local augmented-head and view factorial
+
+Run the fixed original/augmented-head by original/ten-view comparison described
+in D-E017-E019 and four pre-run notes. Keep the E016 GPU handoff independent.
+Candidate confirmation (if at least +5 correct images) uses predeclared split
+seed 1337 with fresh heads and locked epoch counts. No test inference/upload.

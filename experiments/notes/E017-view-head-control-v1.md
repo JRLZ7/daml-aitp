@@ -1,0 +1,40 @@
+# E017-view-head-control-v1
+
+Date: 2026-12-03. Decision D-E017-E019. Status: predeclared; not yet measured.
+Jason authorized continued local accuracy work while the independent GPU E016
+handoff remains available. Codex implements and executes this suite on Jason's
+Mac; no unobserved teammate training contribution is assigned.
+
+Fresh original-view head control must reproduce every parent tensor and validation label before interpreting changes.
+
+The suite is a fixed 2x2 comparison of head training (original/augmented) and
+inference (original/ten-view), with a fresh reproducibility control. Run all
+conditions, including negatives, without weight/temperature/view/epoch grids.
+Shared ImageNet-only ConvNeXt-Base encoder is fully frozen, with before/after
+state digests. Pin E013 trained checkpoint and feature-cache checksums in YAML.
+Use committed 4,261 fitting/1,066 validation IDs and classes.csv order. Check cached
+IDs/labels against manifests. No validation/test rows enter classifier fitting.
+
+Original and augmented heads both start from seed 42 random initialization,
+AdamW LR 0.001 decay 0.0001, batch 128, 30 fixed epochs, ordinary cross-entropy.
+Select maximum validation accuracy with earliest tie, preserving E013 separately.
+Same shuffled fitting-ID sequence and optimizer-step count. Augmented training
+pools original features with two per-ID/seed 42 augmented passes (view epochs 1/2)
+using E016's moderate crop/flip/jitter settings; each fitting image appears once
+per head epoch, sampled uniformly among its three cached views. Validation stays
+deterministic/original for head selection. No encoder gradients or extra labeled data.
+
+Ten-view inference: resize shorter edge 320 bicubic, five 288-pixel crops (four
+corners+center), each plus its horizontal flip. Normalize as E013, then average
+softmax probabilities (not features/logits). Extract validation view features
+once for both frozen heads; record this shared cost rather than implying free
+inference. Save exact recipes and source/feature hashes for automated inference.
+No competition-test inference or Kaggle upload in this suite.
+
+Report accuracy, cross-entropy, paired corrections/regressions and descriptive
+bootstrap intervals, not independent test claims. Verify control reproduction,
+unchanged encoders, saved-head reloads, GPU/CPU probability parity, and actual
+image recipe spot checks. Full new-split confirmation is separate; if a candidate
+improves by at least 5 images, predeclare confirmation seed 1337 now and fit fresh
+heads using only that split's fitting IDs, with epoch counts locked from this
+original comparison. Do not reuse fitted heads or shop confirmation splits.

@@ -548,3 +548,27 @@ Existing different model files are preserved and invalid ZIPs leave no checkpoin
 No training result, accuracy measurement or Kaggle submission was added.
 The ZIP remains local/ignored for Jason to share privately; code/docs are pushed
 through the existing handoff PR. Evidence: experiments/metrics/S002-model-share-v1/.
+
+
+## D-E017-E019 — Frozen augmented features and fixed ten-view inference
+
+- Date: 2026-12-03. Jason authorized continued local accuracy work. E016 GPU
+  training remains a separate handoff; do not claim a CUDA/full adaptation result.
+- Fixed factorial: fresh original-view control, augmented-feature head, original
+  head with ten-view inference, augmented head with ten-view inference. Predeclare
+  all four outcomes; retain negatives. No post-hoc weighting/calibration/view grid.
+- Freeze/pin the E013 ImageNet encoder and cache. Reuse split/class mapping and
+  validate cached IDs/labels. Train original control and treatment heads from
+  the same seed with the same 30-epoch recipe and optimizer-step count. Pool one
+  original and two seeded augmented views, sampling one/image/epoch for treatment.
+- Why: improve spatial/lighting robustness cheaply on Mac without overlapping
+  teammate full-network adaptation. Validation feature computation is never fitting.
+- Ten-view policy: resize shorter edge 320, five 288 crops plus flips, bicubic;
+  average softmax probabilities. Shared frozen-encoder passes let both heads use
+  the same validation cache. Save recipes for reproducible inference, with the
+  actual compute cost acknowledged. No test inference/upload is authorized here.
+- Evidence: exact control tensor/prediction reproduction, encoder digests,
+  source/cache hashes, saved checkpoints/recipes, paired outcomes and reload/image
+  checks. If any candidate adds at least 5 correct images, confirmation seed 1337
+  is fixed now: rebuild heads with fitting IDs only and lock selected epoch counts
+  from this comparison. This is confirmation after selection, not an untouched test.
