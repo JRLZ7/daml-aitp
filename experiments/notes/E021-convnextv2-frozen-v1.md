@@ -31,3 +31,21 @@ No test inference or Kaggle upload. Negative results remain part of the record.
 This run is predeclared before observing the ten-view scores and runs regardless
 of them. E020 confirmation applies only to its original E017–E019 factorial;
 any V2 confirmation needs its own predeclared note and epoch lock.
+
+## Outcome — 2026-12-03
+
+Completed: 964/1,066 (90.4315%) at epoch 27 of 30, versus E013 947/1,066
+(88.8368%). This adds 17 correct images (+1.5947 percentage points).
+Paired changes: corrected 55, regressed 38.
+The augmented ten-view candidate had 957 correct; this single-view model has 964.
+Architecture, pretraining and 384 squash preprocessing changed together; this
+does not isolate one cause. Encoder digest unchanged. Saved checkpoint independently
+re-encoded all 1,066 validation images with matching labels/probabilities within
+tolerance. Frozen feature extraction took 655.8 seconds; head fitting 0.75 seconds.
+
+Source d653456ec3a6bfe152ca34e5c8a18b7c1a11df16, clean at launch.
+Checkpoint SHA256: b0884764da64382568404e178c1118c9f0d5c8e8c5e4e03b8da886bad2e7204a.
+Codex implemented and executed this experiment under Jason's direction.
+No test inference or upload. Run the already declared E022 seed1337 comparison,
+locking 27 epochs before its scores are known. Shared validation selection and
+overlapping confirmation data do not establish an unbiased test accuracy.

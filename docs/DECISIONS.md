@@ -639,3 +639,12 @@ Fresh baseline 939/1066 versus augmented+ten-view 945/1066 (+6 images), with fix
 16-image spot checks passed. The paired interval still spans zero; do not claim
 statistical proof or an independent held-out final test. Preserve the view recipe
 as a provisional candidate; E021/E022 remain separate predeclared comparisons.
+
+
+### D-E021 outcome
+
+Frozen ConvNeXt V2 Base 384 squash reached 964/1066 (90.4315%), versus
+947 for E013 and 957 for the augmented ten-view candidate. Selected epoch 27,
+frozen encoder unchanged, independent full-image saved-model reproduction
+passed for all validation rows. Proceed with the predeclared fixed-27-epoch
+E022 confirmation before selecting an all-data S003 refit. No test score claim.
