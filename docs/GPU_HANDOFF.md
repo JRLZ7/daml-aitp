@@ -55,44 +55,16 @@ is data/raw/, with images/train/, images/test/ and CSV manifests. Reuse committe
 splits/; run `python scripts/prepare_data.py` to check local files. Do not use
 public dataset mirrors or original test labels.
 
-Git does **not** contain the trained E013 checkpoint. Get Jason's 350MB file by a
-team-private transfer and place it at:
-
-```text
-outputs/E013-convnext-frozen-v1/best.pt
-```
-
-Verify it before starting:
+Get **convnext_S002.zip** from Jason, leave it in Downloads, and run:
 
 ```bash
-python -c "from src.common import sha256; print(sha256('outputs/E013-convnext-frozen-v1/best.pt'))"
+python scripts/convnext_model.py install
 ```
 
-Expected SHA256:
-`ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7`.
-The CLI refuses a mismatched/missing parent. Do not upload trained weights or
-competition images into this public repository.
-
-If private transfer is unavailable, rebuild a **new** frozen parent on your GPU:
-
-1. Copy experiments/notes/E013-convnext-frozen-v1.md to a fresh run-note filename,
-   such as E013-spencer-parent-v1.md; replace owner/status and describe the rebuild.
-2. Run the existing trainer with the fresh ID:
-
-```bash
-python -m src.train --config configs/convnext_frozen.yaml --run-id E013-spencer-parent-v1 --owner "Spencer" --device cuda
-python -c "from src.common import sha256; print(sha256('outputs/E013-spencer-parent-v1/best.pt'))"
-```
-
-3. Append **all three** options below to your smoke and full adaptation commands,
-   substituting the exact printed digest. This records new parent lineage rather
-   than pretending it is the historical E013 checkpoint:
-
-```text
---source-checkpoint outputs/E013-spencer-parent-v1/best.pt --source-sha256 PRINTED_SHA256 --reference-run E013-spencer-parent-v1
-```
-
-The rebuilt parent's accuracy must be measured; do not assume it equals 88.84%.
+That is the complete model-install step: it finds the ZIP, verifies the exact
+checkpoint, and places it where training expects it. No retraining, path edits,
+or manual checksum entry. See [Get our exact ConvNeXt model](GET_CONVNEXT.md) if
+the download is elsewhere. GitHub does not contain the trained weights.
 
 ## 3. Run a short smoke test first
 
@@ -181,3 +153,29 @@ sampled validation labels. 24 unit tests pass. Exact diagnostic evidence is in
 experiments/metrics/E016-local-smoke-v1/. The complete CUDA/AMP training path and
 five-epoch accuracy experiment remain unexecuted. Do not quote smoke scores as
 validation performance or treat a passing smoke as a full-batch VRAM benchmark.
+
+## Optional fallback: rebuild a different parent
+
+Use this only if the exact bundle cannot be shared. A rebuild is not the same
+trained checkpoint; prefer the installer above.
+
+If private transfer is unavailable, rebuild a **new** frozen parent on your GPU:
+
+1. Copy experiments/notes/E013-convnext-frozen-v1.md to a fresh run-note filename,
+   such as E013-spencer-parent-v1.md; replace owner/status and describe the rebuild.
+2. Run the existing trainer with the fresh ID:
+
+```bash
+python -m src.train --config configs/convnext_frozen.yaml --run-id E013-spencer-parent-v1 --owner "Spencer" --device cuda
+python -c "from src.common import sha256; print(sha256('outputs/E013-spencer-parent-v1/best.pt'))"
+```
+
+3. Append **all three** options below to your smoke and full adaptation commands,
+   substituting the exact printed digest. This records new parent lineage rather
+   than pretending it is the historical E013 checkpoint:
+
+```text
+--source-checkpoint outputs/E013-spencer-parent-v1/best.pt --source-sha256 PRINTED_SHA256 --reference-run E013-spencer-parent-v1
+```
+
+The rebuilt parent's accuracy must be measured; do not assume it equals 88.84%.

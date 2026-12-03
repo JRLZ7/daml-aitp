@@ -310,6 +310,20 @@ inference command, checksums, and local weight path. Upload this CSV to Kaggle,
 then retain the actual submission ID/timestamp and score. Upload and final
 submission selection have not been verified. Trained weights remain local.
 
+## Get the same ConvNeXt model as Jason
+
+Download **convnext_S002.zip** from Jason's private team share into Downloads.
+From the project folder, run:
+
+```bash
+python scripts/convnext_model.py install
+```
+
+This installs the exact trained S002 model at the expected path, with automatic
+checksum verification. No retraining or manual model setup is needed.
+[Two-step teammate instructions](docs/GET_CONVNEXT.md) include alternate download
+paths and the file Jason needs to share. The trained model is not stored in Git.
+
 ## GPU teammate: augmented ConvNeXt fine-tuning
 
 Follow [the GPU handoff](docs/GPU_HANDOFF.md) for Python/CUDA setup, private parent

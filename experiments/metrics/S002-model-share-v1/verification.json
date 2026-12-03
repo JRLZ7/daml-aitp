@@ -1,0 +1,14 @@
+{
+  "architecture": "convnext_base",
+  "bundle_bytes": 350659367,
+  "bundle_sha256": "79b5c1ea8a42c7e5f94b601756fbf853190f06734ead954891aeecbfb45d7121",
+  "checkpoint_sha256": "ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7",
+  "classes": 67,
+  "model_load_without_download": true,
+  "parameters": 87635139,
+  "roundtrip_weights_match": true,
+  "sanity_images": 2,
+  "sanity_labels_match_source": true,
+  "unit_tests_passed": 27,
+  "weights_uploaded": false
+}
