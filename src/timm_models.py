@@ -11,6 +11,7 @@ from .common import sha256
 
 
 SOURCES = {
+    'convnextv2_base.fcmae_ft_in22k_in1k_384': 'bea9dc139d5981aff6ce4d6d9690086e45ad8b56',
     'convnext_base.fb_in22k_ft_in1k': '67758fcbcf9f007ec7630bf8636b74a8f24e52a0',
     'deit3_base_patch16_384.fb_in22k_ft_in1k': 'fbeda0e6c195155f112433b11c7374d91e25d695',
 }
@@ -87,7 +88,9 @@ def prepare_model(identifier, num_classes):
         'identifier': identifier, 'revision': revision,
         'url': f'https://huggingface.co/{repo_id}/blob/{revision}/model.safetensors',
         'documentation': f'https://huggingface.co/{repo_id}/blob/{revision}/README.md',
-        'training_dataset': 'ImageNet-22k pretraining; ImageNet-1k fine-tuning',
+        'training_dataset': ('ImageNet-1k FCMAE pretraining; ImageNet-22k then ImageNet-1k fine-tuning'
+                             if identifier == 'convnextv2_base.fcmae_ft_in22k_in1k_384' else
+                             'ImageNet-22k pretraining; ImageNet-1k fine-tuning'),
         'sha256': sha256(files['model.safetensors']),
         'file_sha256': {name: sha256(path) for name, path in files.items()},
         'model_config': model_config, 'timm_version': TIMM_VERSION,

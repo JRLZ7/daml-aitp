@@ -7,6 +7,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 from src.views import TenViews, probabilities_from_views, predict_views
+from src.confirm_views import fixed_head
 
 
 class PixelModel(nn.Module):
@@ -16,6 +17,18 @@ class PixelModel(nn.Module):
 
 
 class ViewTests(unittest.TestCase):
+    def test_fresh_fixed_epoch_head_is_reproducible_without_validation_inputs(self):
+        torch.manual_seed(9)
+        pool = torch.rand(3, 8, 4)
+        targets = torch.tensor([0, 1, 0, 1, 1, 0, 1, 0])
+        settings = {'seed': 42, 'learning_rate': .01, 'weight_decay': .0001, 'head_batch_size': 4}
+        first, second = nn.Linear(4, 2), nn.Linear(4, 2)
+        fixed_head(first, pool, targets, 3, True, settings)
+        torch.manual_seed(987)
+        fixed_head(second, pool, targets, 3, True, settings)
+        for a, b in zip(first.parameters(), second.parameters()):
+            self.assertTrue(torch.equal(a, b))
+
     def test_ten_views_preserve_corner_and_flip_order(self):
         image = Image.new('RGB', (400, 320), 'white')
         image.paste('red', (0, 0, 20, 20))

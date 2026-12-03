@@ -1,0 +1,30 @@
+# E020 — predeclared fresh-head confirmation
+
+Date: 2026-12-03. Decision D-E020. Status: planned, conditional on E017–E019.
+Codex executes under Jason's continuing accuracy-work authorization.
+
+Before observing any treatment scores, fixed the eligibility threshold at least
++5 correct original-validation images over E013. Choose the eligible candidate
+with maximum correct count, tie-breaking fewer inference views then unaugmented
+head. If none qualifies, record a skip with no confirmation accuracy rows.
+
+Stratified validation fraction 0.2, seed 1337, neutral IDs sorted before splitting;
+sort both resulting ID subsets. Store assignments/metadata under outputs/ only,
+leaving committed baseline splits unchanged. This is confirmation after repeated
+selection on the same provided labeled data, not an untouched independent test.
+
+Use the exact frozen ImageNet encoder and cached feature rows, aligned by IDs
+and original class order; no model adapted to old fitting data is reused. Every
+classifier starts fresh from seed 42. Any head using augmented features receives
+original+two seeded view features of only its NEW fitting IDs. Additional pure
+feature extraction for missing new-fitting/new-validation rows is allowed;
+no new-validation feature/label enters parameter fitting or learned scaling.
+
+Original baseline head: fixed 9 epochs, the original E013 selected count.
+Candidate head: fixed selected count from E017 if augmented, otherwise 9.
+No epoch selection on the confirmation split, no LR/weight/view/seed grid, no
+confirmation-split shopping. AdamW and other head settings remain as E017.
+Evaluate the selected method's exact inference policy against the new baseline.
+Record both point estimates, paired corrections/regressions and descriptive
+uncertainty, plus source/cache/checkpoint hashes and input ID assignments.
+No Kaggle inference or upload here. Report regressions and failures honestly.

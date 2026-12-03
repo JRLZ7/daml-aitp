@@ -572,3 +572,30 @@ through the existing handoff PR. Evidence: experiments/metrics/S002-model-share-
   checks. If any candidate adds at least 5 correct images, confirmation seed 1337
   is fixed now: rebuild heads with fitting IDs only and lock selected epoch counts
   from this comparison. This is confirmation after selection, not an untouched test.
+
+
+## D-E020 — Conditional fresh-head confirmation
+
+Predeclared before treatment scores: eligibility +5 original-validation correct
+images, candidate selected by accuracy, lower inference cost then original head.
+New stratified seed 1337/fraction 0.2 split stays under ignored outputs, with class/ID
+checks through the shared loader. Fit new heads with fixed epoch counts from the
+original comparison (baseline 9, augmented count locked from E017). No validation
+epoch/seed/weight search. Frozen ImageNet features can be reused; fitted heads
+cannot. Record confirmation as selected-data confirmation, not a new final test.
+See E020 note and src.confirm_views for the exact conditional procedure.
+
+
+## D-E021 — ImageNet-only ConvNeXt V2 representation screen
+
+- Date: 2026-12-03. Predeclare one frozen ConvNeXt V2 Base checkpoint before
+  ten-view scores are known. FCMAE pretraining uses ImageNet-1k, followed by
+  ImageNet-22k/1k adaptation; pin the exact author weights/revision/source files.
+- Use the published 384 full-image squash policy and serialize it faithfully.
+  This changes representation, objective and input handling together, not one
+  isolated factor. Use the same 30-epoch head recipe and committed split as E013.
+- Why: test an alternative ImageNet representation after regularization/scaling
+  did not establish an improvement. No external scene data or prohibited models.
+- Preserve source license/source hashes, frozen encoder digest, full-image reload
+  parity and paired outcomes. No new weight grid, TTA, epochs or V2 ensemble in
+  this run. Any confirmation is a new declared comparison, not an E020 extension.
