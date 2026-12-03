@@ -1,0 +1,23 @@
+{
+  "converged": true,
+  "correct": 955,
+  "fitting_accuracy": 1.0,
+  "model_sha256": "3d4bf972b8a1b666472a087592c765eeb037a6ae61db2afd295ff51536c57f0d",
+  "paired_vs_reference": {
+    "accuracy_difference": -0.008442776735459663,
+    "corrected": 22,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.0225140712945591,
+      0.004690431519699813
+    ],
+    "net_correct": -9,
+    "prediction_disagreements": 63,
+    "regressed": 31,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "saved_model_all_labels_reproduce": true,
+  "support_vectors": 3379,
+  "train_minutes": 0.4333573361005013,
+  "val_accuracy": 0.8958724202626641,
+  "val_examples": 1066
+}

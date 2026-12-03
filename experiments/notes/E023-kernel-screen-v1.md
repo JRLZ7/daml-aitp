@@ -30,3 +30,14 @@ prediction reproduction. Cache-based parity alone is not full-image verification
 if adopted, independently re-encode validation images through saved encoders.
 Implementation references: https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html
 and https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.normalize.html
+
+## Outcome
+
+All four converged and saved-estimator predictions reproduce every validation
+label. V2 C10:958 (89.87%); V2 C100:956 (89.68%); fusion C10/C100:955
+each (89.59%). None beats original V2 linear964 (90.43%), so E024 confirmation
+was ineligible/skipped; no new model adopted or test inference. Source c90039e,
+clean at launch. CPU fitting/prediction ranged18–26seconds per candidate.
+Observed sklearn1.9 probability-parameter deprecation warning has no score effect;
+probability=False throughout. Codex implemented/executed under Jason direction.
+Keep S003, stop this finite grid, and test actual encoder adaptation separately.

@@ -55,7 +55,9 @@ class AugmentedRecords(Dataset):
 
 def train_transform(augmentation, preprocessing):
     data = preprocessing['data_config']
-    size = data['input_size'][-1]
+    size = augmentation.get('input_size', data['input_size'][-1])
+    if not isinstance(size, int) or size < 32 or size % 32:
+        raise ValueError('Training input size must be a positive multiple of 32')
     return transforms.Compose([
         transforms.RandomResizedCrop(size, scale=tuple(augmentation['scale']),
                                      ratio=tuple(augmentation['ratio']),
@@ -167,7 +169,10 @@ def run_condition(config, scope, output, device, provenance, smoke):
     if sha256(source) != experiment['source_checkpoint_sha256']:
         raise ValueError('Parent checkpoint checksum mismatch')
     model, validation_transform, parent = load_checkpoint(source, device)
-    if (parent['architecture'] != 'convnext_base' or parent['classes'] != classes or
+    expected_arch = experiment.get('source_architecture', 'convnext_base')
+    expected_weights = experiment.get('source_identifier', 'convnext_base.fb_in22k_ft_in1k')
+    if (expected_arch not in ('convnext_base', 'convnextv2_base') or
+            parent['architecture'] != expected_arch or parent['pretrained_weights'] != expected_weights or parent['classes'] != classes or
             parent['split_metadata'] != metadata):
         raise ValueError('Parent architecture, classes or shared split mismatch')
     if parent['preprocessing']['policy'] != 'timm_published_eval':
@@ -321,8 +326,9 @@ def main():
                    owner=args.owner, decision_id=experiment['decision_id'], hypothesis=experiment['hypothesis'],
                    reference_run=experiment['reference_run'], status='failed', code_commit=provenance['commit'],
                    dirty_worktree=provenance['dirty'], config_path=str((directory / 'config.json').relative_to(ROOT)),
-                   split_metadata_path='splits/metadata.json', seed=training['seed'], architecture='convnext_base',
-                   pretrained_source='convnext_base.fb_in22k_ft_in1k', artifacts_path=str(directory.relative_to(ROOT)),
+                   split_metadata_path=str(repo_path(config['data']['split_directory']).relative_to(ROOT) / 'metadata.json'),
+                   seed=training['seed'], architecture=experiment.get('source_architecture', 'convnext_base'),
+                   pretrained_source=experiment.get('source_identifier', 'convnext_base.fb_in22k_ft_in1k'), artifacts_path=str(directory.relative_to(ROOT)),
                    notes_path=str(note.relative_to(ROOT)))
         started = time.perf_counter()
         try:
