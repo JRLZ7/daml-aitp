@@ -562,3 +562,53 @@ seed 1337 split stored under its output directory, freshly fitted heads and epoc
 counts locked before confirmation. It runs only if the original +5-image threshold
 is met. ConvNeXt V2 is a separate ImageNet-only pretrained setup with published
 384-pixel full-image squash inputs. No test inference occurs in these commands.
+
+## December 3 accuracy experiments and S003 candidate
+
+| Recipe | Original validation (1,066) | Fresh-head confirmation (1,066) |
+| --- | --- | --- |
+| Original ConvNeXt Base, one view | 947 (88.84%) | 939 (88.09%) |
+| Augmented frozen head, ten views | 957 (89.77%) | 945 (88.65%) |
+| ConvNeXt V2 Base, 384 squash, one view | 964 (90.43%) | 944 (88.56%) |
+
+Confirmation uses the fixed seed1337 assignment with fresh heads and locked
+epochs. Gains are modest and uncertain; these overlapping training-data splits
+are not independent final tests. S002's user-reported public score is 0.88805.
+See E017–E022 run notes and compact metrics for negative conditions, sources,
+per-image comparisons and checks. Frozen ImageNet V2 changes representation and
+preprocessing together; no scene-pretrained model or external labels are used.
+
+The predeclared selection rule chooses V2 for S003. Its head is initialized fresh
+and fitted for 27 epochs on all 5,327 supplied labels. The encoder stays frozen.
+**This all-data refit has no new validation score.** S002 and the existing exact
+teammate model bundle stay unchanged.
+
+To regenerate the S003 CSV from the exact privately shared S003 weights:
+
+```bash
+python -m src.predict --checkpoint outputs/S003-refit-v1/best.pt --output submissions/convnext_S003_reproduced.csv --device auto --batch-size 8
+```
+
+Weights and images are not on GitHub. Obtain the checkpoint privately from Jason,
+verify its checksum in `experiments/metrics/S003-refit-v1/submission_metadata.json`,
+and download the course data following the setup instructions above. Choose a
+new output path; prediction commands preserve existing files. CUDA inference
+remains unverified here; the submitted CSV was generated on Mac MPS. Exact labels
+must match the recorded CSV; investigate any platform differences before claiming
+reproduction. The candidate is `submissions/final/convnext_S003.csv`; the metadata
+records its SHA256, weights, code commit, and inference command. Nothing is
+automatically uploaded to Kaggle. Coordinate the team's daily submission quota.
+
+For retraining, use `src.train` with `configs/convnextv2_frozen.yaml`, then
+`src.refit` with that run's checkpoint and feature cache. Reserve a new run ID
+and note for each command following `experiments/README.md`; the historical
+E021/S003 IDs are already in the registry and cannot be reused. The S003 metadata
+retains the original commands and source commits. Stochastic retraining need
+not reproduce exact weights;
+the exact submitted weights must reproduce predictions. Read the S003 note for
+the selection rule and full lineage. Include weights (or an accessible link),
+their checksum, the selected CSV and Kaggle submission ID in the Gradescope package.
+
+Codex implemented and ran these view, fresh-head confirmation, V2 and final-data
+refit experiments under Jason's direction. Team members must review the methods
+and update their actual contribution records.

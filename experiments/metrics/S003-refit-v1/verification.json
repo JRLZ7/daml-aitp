@@ -1,0 +1,12 @@
+{
+  "all_5327_labeled_ids_fit": true,
+  "all_spotcheck_labels_match": true,
+  "classes_ids_schema_valid": true,
+  "encoder_matches_frozen_source": true,
+  "frozen_encoder_digest": "07c41fab108651c6be744f6b2962da887c864cef5f1d4e61e3b0687541fa2421",
+  "full_test_independent_reproduction_performed": false,
+  "independent_saved_model_test_spotcheck_rows": 16,
+  "new_validation_accuracy_available": false,
+  "no_test_fitting": true,
+  "test_rows": 1340
+}

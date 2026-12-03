@@ -1,0 +1,34 @@
+{
+  "note": "Ten-view predictions recreated from saved heads and feature cache; 2 images independently recomputed per recipe. Augmented single-view independently recomputed all 1066 images.",
+  "runs": {
+    "augmented": {
+      "checkpoint_sha256": "289e2f139efd6b795d66616ccaa712f6e168d5b84481569a865d9bbd0279523d",
+      "encoder_digest_matches": true,
+      "full_image_all_1066_labels_match": true,
+      "max_probability_difference": 1.6085061645410015e-06,
+      "saved_head_all_1066_labels_match": true
+    },
+    "control": {
+      "checkpoint_sha256": "73717fcaf4f902daf98af2e138ffbe8b41afd498870653f3db509d49fb0a055b",
+      "encoder_digest_matches": true,
+      "saved_head_all_1066_labels_match": true
+    },
+    "tta_augmented": {
+      "all_spotcheck_labels_match": true,
+      "encoder_digest_matches": true,
+      "independent_full_image_spotcheck_rows": 2,
+      "max_spotcheck_probability_difference": 5.960464477539063e-08,
+      "recipe_sha256": "b049cb2f4c76621b761ec328244cc761b5e8b04fc45ba120f6bb90ddfffa90c4",
+      "saved_head_cached_views_all_1066_labels_match": true
+    },
+    "tta_original": {
+      "all_spotcheck_labels_match": true,
+      "encoder_digest_matches": true,
+      "independent_full_image_spotcheck_rows": 2,
+      "max_spotcheck_probability_difference": 4.768371586472142e-08,
+      "recipe_sha256": "b3f23ff9304fdb77b3255393ed7abc2d117246dcb48e89cc6e7dacb327687fea",
+      "saved_head_cached_views_all_1066_labels_match": true
+    }
+  },
+  "test_inference_performed": false
+}
