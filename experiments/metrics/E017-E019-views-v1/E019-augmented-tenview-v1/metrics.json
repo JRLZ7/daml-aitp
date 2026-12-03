@@ -1,0 +1,24 @@
+{
+  "augmented": true,
+  "correct": 957,
+  "encoder_unchanged": true,
+  "evaluation_or_training_minutes": 9.127115832649482,
+  "paired_vs_E013": {
+    "accuracy_difference": 0.009380863039399626,
+    "corrected": 30,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.0028142589118198874,
+      0.02253752345215747
+    ],
+    "net_correct": 10,
+    "prediction_disagreements": 56,
+    "regressed": 20,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "run_id": "E019-augmented-tenview-v1",
+  "shared_view_extraction_seconds": 546.4697610000148,
+  "val_accuracy": 0.8977485928705441,
+  "val_examples": 1066,
+  "val_loss": 0.35473186831094866,
+  "views_at_inference": 10
+}

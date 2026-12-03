@@ -38,3 +38,26 @@ image recipe spot checks. Full new-split confirmation is separate; if a candidat
 improves by at least 5 images, predeclare confirmation seed 1337 now and fit fresh
 heads using only that split's fitting IDs, with epoch counts locked from this
 original comparison. Do not reuse fitted heads or shop confirmation splits.
+
+## Outcome — 2026-12-03
+
+Completed: 948/1066 (88.9306%), cross-entropy
+0.360698. Versus E013: corrected 21, regressed 20,
+net +1. Selected head epochis inherited from the source checkpoint.
+Source b505f5a4d5ea7025b41e9c496c7fc116604c494f, clean at launch. Existing source
+module remained unchanged while separate confirmation/V2 code was prepared.
+Encoder unchanged. Full-source control exactly reproduced every E013 tensor/label.
+
+Verification: saved heads/cached features reproduce all 1,066 labels. The augmented
+single-view model was independently re-evaluated on every validation image; each
+ten-view recipe was independently checked on 16 actual validation images. Do not
+claim all ten-view images were independently re-encoded twice. Exact probability
+tolerances/digests are in the shared verification.json. All 31 current tests pass.
+
+Augmented+ten-view reached 957/1066 (89.77%), versus 947/1066 (88.84%) reference.
+Its +10-image gain qualifies for predeclared fresh-head seed 1337 confirmation;
+original descriptive paired 95% interval spans zero. Keep it provisional, with
+no new public Kaggle accuracy claim. Fixed single-view augmentation alone 944,
+original-head ten-view 948. No settings/weights/epochs were added after results.
+No test predictions or Kaggle upload occurred in this suite. Full probability
+caches/checkpoints stay under ignored outputs/E017-E019-views-v1/.

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Users/jasonzhou/Documents/Github/daml-aitp/src/view_experiments.py",
+    "--config",
+    "configs/view_experiments.yaml",
+    "--owner",
+    "Codex (AI-assisted local execution)",
+    "--device",
+    "mps"
+  ],
+  "device": "mps",
+  "python": "3.11.9 (main, Apr  2 2024, 08:25:04) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "torch": "2.15.0"
+}

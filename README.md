@@ -345,6 +345,12 @@ submission inference is available through:
 python -m src.views --recipe outputs/E017-E019-views-v1/E018-original-tenview-v1/recipe.json --output submissions/views_E018.csv --device mps
 ```
 
+**Measured local validation:** original control 88.84%, augmented head 88.56%,
+original-head ten-view 88.93%, augmented-head ten-view **89.77%** (957/1066).
+The combined recipe is provisional pending predeclared fresh-head confirmation;
+no updated Kaggle score is known. See
+[the comparison](experiments/metrics/E017-E019-views-v1/comparison.csv).
+
 The recipe pins trained weights and image policy. This generates a CSV, not a
 Kaggle upload. Ten-view inference needs ten encoder passes per image. See the
 E017–E019 run notes and decisions for controls, settings and actual outcomes.
@@ -543,3 +549,16 @@ ConvNeXt GPU handoff code/checks. Spencer authored the original exploration and 
 feature/SVM method; Codex adapted it to the shared loader and reusable module.
 See the integration review and run notes for actual execution/contribution records. Team members should
 review and understand the code and update this disclosure as work continues.
+
+## Additional representation and confirmation commands
+
+```bash
+python -m src.confirm_views --suite-dir outputs/E017-E019-views-v1 --owner "YOUR NAME" --device mps
+python -m src.train --config configs/convnextv2_frozen.yaml --run-id E021-convnextv2-frozen-v1 --owner "YOUR NAME" --device mps
+```
+
+These use reserved notes/IDs and new output paths. Confirmation uses a new
+seed 1337 split stored under its output directory, freshly fitted heads and epoch
+counts locked before confirmation. It runs only if the original +5-image threshold
+is met. ConvNeXt V2 is a separate ImageNet-only pretrained setup with published
+384-pixel full-image squash inputs. No test inference occurs in these commands.

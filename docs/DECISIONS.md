@@ -599,3 +599,14 @@ See E020 note and src.confirm_views for the exact conditional procedure.
 - Preserve source license/source hashes, frozen encoder digest, full-image reload
   parity and paired outcomes. No new weight grid, TTA, epochs or V2 ensemble in
   this run. Any confirmation is a new declared comparison, not an E020 extension.
+
+
+### D-E017–E019 outcome
+
+Original control 947/1066, augmented head 944, original-head ten-view 948,
+augmented-head ten-view 957 (89.77%). The +10-image interaction gain is provisional;
+its descriptive paired uncertainty still spans zero after repeated selection.
+Run the already-predeclared seed 1337 fresh-head confirmation with locked epochs:
+original 9, augmented 17. All encoders unchanged, control tensors exactly reproduced,
+saved-head cache parity passed; augmented single-view full-image reload and 16-image
+independent checks per ten-view recipe passed. No test inference/upload occurred.

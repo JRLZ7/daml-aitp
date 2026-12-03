@@ -1,0 +1,47 @@
+{
+  "augmentation": {
+    "color_jitter": {
+      "brightness": 0.15,
+      "contrast": 0.15,
+      "hue": 0.02,
+      "saturation": 0.1
+    },
+    "horizontal_flip": 0.5,
+    "ratio": [
+      0.8,
+      1.25
+    ],
+    "scale": [
+      0.7,
+      1.0
+    ]
+  },
+  "data": {
+    "directory": "data/raw",
+    "feature_batch_size": 16,
+    "image_batch_size": 8,
+    "split_directory": "splits"
+  },
+  "experiment": {
+    "checkpoint": "outputs/E013-convnext-frozen-v1/best.pt",
+    "checkpoint_sha256": "ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7",
+    "features": "outputs/E013-convnext-frozen-v1/features.pt",
+    "features_sha256": "ab7b9904ad119c9aa747139a90242eb12646ebb241703663a44b2e6c096de948",
+    "hypothesis": "Fitting augmented frozen features and fixed multiview inference improve scene generalization",
+    "reference_predictions": "outputs/E013-convnext-frozen-v1/val_predictions.csv",
+    "runs": {
+      "augmented": "E017-augmented-head-v1",
+      "control": "E017-view-head-control-v1",
+      "tta_augmented": "E019-augmented-tenview-v1",
+      "tta_original": "E018-original-tenview-v1"
+    },
+    "suite_id": "E017-E019-views-v1"
+  },
+  "training": {
+    "epochs": 30,
+    "head_batch_size": 128,
+    "learning_rate": 0.001,
+    "seed": 42,
+    "weight_decay": 0.0001
+  }
+}
