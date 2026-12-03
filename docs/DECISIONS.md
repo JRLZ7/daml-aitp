@@ -464,3 +464,87 @@ remain cleared. This sync does not train or submit a new model.
   supplied; archive location does not imply final leaderboard selection.
 - Weights remain ignored locally; the final code package still needs an
   instructor-accessible copy/link. See the S002 note and metadata for provenance.
+
+
+## D-E016 — GPU handoff for augmented ConvNeXt adaptation
+
+- Date: 2026-12-02. Jason requested a substantive accuracy push, then asked for
+  code/docs on GitHub so a teammate can use a possible NVIDIA laptop. Full CUDA
+  training remains planned; local smoke/testing is not evidence of an accuracy gain.
+- Both conditions start independently from the same pinned E013 ConvNeXt-Base
+  parent. Control trains only its scene head; default treatment adapts all encoder
+  and head parameters. A separately identified last-stage variant is available
+  for smaller GPUs/Mac. No shared-prefix shortcut is used for full adaptation.
+- Five epochs, effective batch 32 via microbatch 8/accumulation 4, seed42, moderate
+  random crops/flips/color jitter, smoothing 0.1, AdamW, head LR 1e-4 and backbone
+  LR 2e-5, gradient clip 1, cosine LR decay. See config/note for exact settings.
+- Per-ID/epoch CPU seeds and saved input/order digests make the conditions see
+  identical augmented images despite different model RNG. Validation uses the
+  parent's unchanged deterministic policy and fp32. CUDA training optionally uses
+  fp16 autocast/GradScaler; overflows are skipped/logged, not mistaken for updates.
+- Why: frozen model scaling and equal averaging did not improve measured accuracy;
+  regularized feature adaptation is still untested on ConvNeXt. Keep parent if
+  neither condition improves. Do not promise 92%, extend epochs or grid-search
+  after seeing scores. Fresh-split confirmation and all-data refits remain separate.
+- Pin parent weights; provide private-transfer and explicit new-parent rebuild
+  instructions because GitHub does not hold trained weights. Every source override
+  must include its path, checksum and run ID. Never relabel a rebuilt parent E013.
+- Save best weights during training, actual provenance/env, matched-input hashes,
+  complete state checks, histories and validation probabilities. Independent
+  verification reloads saved weights on actual validation images. New smoke IDs
+  use 16+16 diagnostic rows, never enter the accuracy registry and claim no gain.
+- Teammate owns actual GPU execution/results. Codex implements/smoke-tests the
+  handoff, with CUDA/AMP explicitly unverified until run on NVIDIA hardware.
+
+### Reported public score correction — S002
+
+Jason reports S002 public Kaggle score **0.88805 (88.805%)** on 2026-12-02,
+correcting an earlier rounded 88.84% statement. The local score remains 947/1066
+(88.8368%). Both measure accuracy on different examples; identical rounding would
+not imply a shared split. Submission ID/timestamp and the web result have not
+been independently verified. Opponent 92% is user-reported, not our model's score.
+
+
+### D-E016 local handoff verification
+
+On 2026-12-02, both MPS diagnostic conditions completed real-image forward/backward,
+checkpoint saving and exact label reload on 16 validation rows. Input digests match;
+head-control preserves 342 encoder tensors. 24 tests pass. Source 44dea27, clean at
+smoke launch. No CUDA execution, five-epoch accuracy measurement, new registry
+row or test inference occurred. Full GPU results await teammate execution.
+
+
+## D-MODEL-SHARE — Install the exact S002 model with one command
+
+- Date: 2026-12-03. Jason requested a much simpler way for teammates to get the
+  same trained ConvNeXt. Continue the existing GPU handoff PR so its prerequisites
+  and launch instructions remain together.
+- Bundle the immutable E013/S002 checkpoint with a small manifest/instructions
+  under ignored outputs/team-share/. Share the file privately within the team;
+  do not change repository visibility or upload weights into the public repo.
+- Teammates run scripts/convnext_model.py install. It finds the known Downloads
+  file or accepts an explicit ZIP/raw checkpoint path, verifies pinned size and
+  SHA256, and installs at the path already configured for fine-tuning.
+- Use only Python's standard library for installation. Do not load model pickle
+  content during installation, retrain, download replacement pretrained weights,
+  or silently overwrite another existing checkpoint. Packaging/installing creates
+  no training result, validation measurement or submission.
+- Alternatives: manual paths/checksums and rebuilding the parent were more work
+  and a rebuild would not guarantee identical weights. Keep rebuild instructions
+  as a secondary fallback; make the exact-byte install the main path.
+- Verify bundle roundtrip, corrupted/mismatched inputs, unchanged existing files,
+  and actual installed-model loading. Record the prepared bundle's hash/location.
+
+
+### D-MODEL-SHARE outcome — 2026-12-03
+
+Prepared outputs/team-share/convnext_S002.zip (350,659,367 bytes). ZIP SHA256:
+`79b5c1ea8a42c7e5f94b601756fbf853190f06734ead954891aeecbfb45d7121`.
+Installing the real bundle into a separate directory reproduced the exact pinned
+checkpoint bytes. The installed model loaded without weight downloads, retained
+87,635,139 parameters/67 classes, and matched source predictions on two validation
+images. All 27 unit tests pass; automatic Downloads discovery is also tested.
+Existing different model files are preserved and invalid ZIPs leave no checkpoint.
+No training result, accuracy measurement or Kaggle submission was added.
+The ZIP remains local/ignored for Jason to share privately; code/docs are pushed
+through the existing handoff PR. Evidence: experiments/metrics/S002-model-share-v1/.

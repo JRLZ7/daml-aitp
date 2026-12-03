@@ -119,3 +119,12 @@ versus frozen ResNet50 77.77%. Both pass saved-checkpoint and unchanged-encoder
 verification. Keep ConvNeXt; a separately predeclared equal-weight ensemble
 and fresh-split confirmation are sensible next questions. No ensemble, extra
 resolution sweep, fine-tuning, test inference or leaderboard upload ran here.
+
+
+## E016 — augmented ConvNeXt GPU handoff (planned)
+
+Prepare matched head-only versus full encoder adaptation, with a lighter
+last-stage option, for a teammate's possible NVIDIA laptop. See D-E016,
+configs/convnext_finetune.yaml, the E016 note and docs/GPU_HANDOFF.md. Only local
+smoke/testing is authorized for the current handoff; full results await actual
+execution. No accuracy improvement or CUDA verification has yet been measured.
