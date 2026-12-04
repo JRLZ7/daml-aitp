@@ -729,9 +729,10 @@ review and understand the code and update this disclosure as work continues.
 See [next steps](docs/NEXT_STEPS.md) for the planned continuation. Spencer reports
 **89.8% test accuracy** for E037, separately from **90.62% local validation**.
 The test result is user-reported; no new run or submission was performed to
-produce the handoff. All experiments remain stopped.
+produce the handoff. Spencer subsequently authorized following the plan; E045
+and E046 are now the first resumed candidates (D-R001). E023 and BEiT stay stopped.
 
-Current status (2026-12-04): Spencer requested export of the best verified model
+Previous stop/export status (2026-12-04, superseded for the documented plan): Spencer requested export of the best verified model
 and then stopping. E037's four-member category-weighted ensemble is selected
 at966/1066 (90.6191%) validation, tied with the costlier E043 three-crop variant.
 S004 exports `submissions/final/E037_category_weighted_S004.csv`. Deeper training,
@@ -757,9 +758,12 @@ These controllers never restart the outstanding backbone screen. Logs are
 `outputs/<run-id>.console.log`; failures stop the affected controller.
 
 The conditional same-architecture384 upgrade (D-E041) is run with
-`scripts/run_convnext384_upgrade.ps1`. It waits for recovery, skips at a verified
-92%, pins the ImageNet-only source including the actual weights checksum, and
-fits E045's frozen head followed by E046's fitting-CV linear SVM. Configurations
+`scripts/run_convnext384_upgrade.ps1`. Its updated D-R001 version checks fresh
+authorization and configuration hashes, pins the ImageNet-only source including
+the weights checksum, and fits E045's frozen head followed by E046's fitting-CV
+linear SVM, verifying each on actual images. It does not depend on historical
+recovery completion/failure flags. Status is saved in
+`outputs/convnext384-resumed.schedule.json`; no other backbone is resumed. Configurations
 are `configs/convnext384_frozen.yaml` and `configs/convnext384_svm.yaml`.
 Each result requires an actual-image reload comparison. Neural `src.evaluate`
 now accepts `--cpu-threads` and `--reference-predictions` for that comparison.
@@ -797,5 +801,6 @@ CSV and does not upload anything. S004 executed the real E037 pipeline with
 CPU6,batch8 and wrote `submissions/final/E037_category_weighted_S004.csv`:
 1340 unique sample-ordered rows, valid labels, unchanged source/data hashes.
 See `experiments/metrics/S004-E037-category-submission-v1/verification.json`.
-Spencer requested stopping afterward; no experiment or inference processes
-remain and all follow-up training/retries are cancelled.
+Spencer originally requested stopping afterward. The later explicit instruction
+to follow NEXT_STEPS reauthorizes its documented candidates; the S004 artifact
+remains unchanged, and there is no automatic external submission.

@@ -12,7 +12,7 @@ model:
   preprocessing: timm_published_eval
 training:
   device: cpu
-  cpu_threads: 2
+  cpu_threads: 4
   head_batch_size: 128
   epochs: 30
   learning_rate: 0.001

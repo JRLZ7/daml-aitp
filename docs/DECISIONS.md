@@ -1297,3 +1297,27 @@ given the modest measured gains from prior fine-tuning/calibration. This is a
 planning recommendation without measured gains. Keep shared splits, fitting-only
 selection and exact source checks; test feedback must not become a tuning set.
 No model, controller, training or submission was restarted. The stop remains in force.
+
+## D-R001 - Resume the documented improvement plan
+
+2026-12-04. Spencer explicitly says to follow NEXT_STEPS and continue. This
+supersedes the stop for the documented current-model work, not the outstanding
+E023 screen or deferred BEiT. Reauthorize unexecuted E045/E046/E047 IDs with their
+existing notes; no failed/completed ID is reused. Keep S004 and E037 immutable.
+Run E045 frozen384 head then E046 six-setting fitting-CV SVM, verifying actual
+images after each. E045 extraction and both image checks use CPU4,batch4 because
+only one heavy job runs; the E046 CV CPU2 recipe is unchanged. No accuracy gain
+is measured yet. Training/head/model selection rules remain predeclared.
+
+Before execution, verify E024's old feature/checkpoint hashes and exact shared
+three-fold IDs. Preserve its six CV rows matching E046's fixed C/scaling grid as
+the representation comparison baseline. Winner CV scores are selection
+diagnostics, not independent nested-CV estimates. Test89.8% remains user-reported
+external feedback and is not an optimization input. No test labels enter fitting.
+
+Replace the stale upgrade controller's old waits/consumed recovery flags with
+explicit fresh authorization/config-hash checks and a sequential E045/E046-only
+schedule. Evaluate E047 after the fitting evidence is available. Deeper training
+and a new-ID calibration retry remain conditional later steps; add resumable
+optimizer/EMA/RNG training state before deeper fitting. Codex implements and
+executes at Spencer's request. No automatic E023 restart or external submission.

@@ -1,7 +1,9 @@
 # Next steps for improving the scene classifier
 
-Updated December 4, 2026. Planning only: all experiments remain stopped. This
-document does not authorize restarting training, inference or submissions.
+Updated December 4, 2026. Spencer has explicitly authorized following this plan.
+The 384-pixel ConvNeXt and SVM are the first resumed candidates; the five-model
+ensemble depends on their fitting evidence. Deeper training and the calibration
+retry remain later conditional steps. E023 and BEiT remain stopped/deferred.
 
 ## Current baseline and the reported test result
 
@@ -44,9 +46,9 @@ The deeper-training and higher-resolution paths had separate conditional queues.
 | --- | --- | --- | --- |
 | Earlier ConvNeXt activation caches | E035 | Allow more encoder layers to train | Cancelled before execution |
 | Deeper ConvNeXt fine-tuning | E036 | Adapt the last six stage-2 blocks, stage 3 and scene head | Cancelled before execution |
-| Official 384-pixel ConvNeXt-Base initialization | E045 | Improve spatial features with the same architecture | Metadata audited; real run cancelled |
-| Linear SVM on the new features | E046 | Select regularization and scaling using fitting-only CV | Cancelled before execution |
-| Five-model category-weighted ensemble | E047 | Add the new SVM to E037's four members | Implemented; real run cancelled |
+| Official 384-pixel ConvNeXt-Base initialization | E045 | Improve spatial features with the same architecture | Reauthorized; first candidate |
+| Linear SVM on the new features | E046 | Select regularization and scaling using fitting-only CV | Reauthorized after E045 |
+| Five-model category-weighted ensemble | E047 | Add the new SVM to E037's four members | Reauthorized conditionally on fitting evidence |
 | Calibrated three-crop combination | E042 | Combine existing confidence calibration and crop views | Failed on an outdated file path; retry cancelled |
 
 The outstanding E023 architecture screen remains stopped, and BEiT remains
@@ -137,15 +139,18 @@ already scored below E037, and three-crop inference only tied E037 locally.
 
 ## Conditions for continuing
 
-Explicit permission to resume is required because the stop instruction remains
-in force. Inspect existing outputs and update run notes and dependent paths
-before launching anything. E035/E036/E045–E047 are reserved but unexecuted;
-reauthorize their notes or reserve fresh IDs. E042's failed ID must not be reused.
-Do not launch the old controller scripts unchanged: they contain consumed IDs,
-historical completion checks and the failed reference configuration.
+Spencer's subsequent instruction to follow the document supersedes the stop
+for this plan. E045/E046/E047 notes have been reauthorized without reusing any
+completed/failed run ID. Their comparison uses the six matching E024 fitting-CV
+rows after checking exact fold IDs and original feature hashes. E045 extraction
+and image checks use CPU4,batch4 while running one heavy process at a time;
+SVM fitting remains CPU2. See D-R001 in [the decision log](DECISIONS.md).
+Inspect existing outputs and update run notes and dependent paths before later
+stages. E042's failed ID must not be reused. Only the updated384 controller
+should be used; the historical recovery controllers retain obsolete references.
 
 Record failed and negative results, verify saved-model inference, and export a
 new submission under a new filename only after selecting a candidate. No
 unmeasured method is promised to reach 92%. Spencer supplied the test-score
-feedback; Codex prepared this handoff and recorded it. No experiments were
-restarted for this document.
+feedback; Codex prepared this handoff and recorded it. New gains remain
+unmeasured until the resumed candidates complete their actual checks.

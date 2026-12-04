@@ -239,3 +239,12 @@ from90.62% verified local validation. See [the next-steps handoff](../docs/NEXT_
 for the cancelled plans, proposed priority order, evaluation safeguards and
 restart conditions. This is documentation only; STOP remains in force and no
 experiment queue has been reactivated.
+
+December4 explicit resume: Spencer says Follow the document and continue.
+D-R001 supersedes the stop for the documented current-model candidates only.
+E045/E046/E047 notes reauthorized; E045 head then E046 six-setting fitting-CV
+SVM run sequentially with actual-image checks. Six matching E024 CV baseline
+rows and exact shared folds/feature hashes verified before execution. E047
+depends on fitting evidence; deeper training/calibration retry remain later
+conditional work. E023 stays stopped and BEiT deferred. Test89.8% is external
+feedback, not a tuning input. No new gains measured yet.
