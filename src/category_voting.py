@@ -2,6 +2,7 @@
 
 import argparse
 import gc
+import joblib
 import json
 from pathlib import Path
 import time
@@ -11,6 +12,8 @@ import warnings
 import numpy as np
 import pandas as pd
 from sklearn.exceptions import ConvergenceWarning
+from sklearn.base import clone
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.model_selection import StratifiedKFold
 from threadpoolctl import threadpool_limits
 import torch
@@ -93,6 +96,15 @@ def neural_oof(values, targets, fitting, heldout, epochs, class_count, seed):
     with torch.inference_mode():
         result = head(values[heldout]).softmax(1).numpy()
     return result, losses
+
+
+def local_calibrated_clone(bundle, classes, metadata, dimensions, seed):
+    if (bundle['classes'] != classes or bundle['split_metadata'] != metadata or
+            bundle['normalization'] != 'per_image_l2' or bundle['feature_dimensions'] != dimensions or
+            not isinstance(bundle['classifier'], CalibratedClassifierCV)):
+        raise ValueError('Saved OOF classifier metadata or type differs')
+    # Saved calibration CV may contain full-fitting row indices: rebuild locally.
+    return clone(bundle['classifier']).set_params(cv=StratifiedKFold(3, shuffle=True, random_state=seed))
 
 
 def save_comparison(output, ids, targets, arrays, weights, classes):
@@ -182,6 +194,15 @@ def train(args):
             checkpoint, blocks, component_hashes = load_component(member['component'], fit, validation, classes, metadata)
             hashes.update(component_hashes)
             values = blocks[0]
+            template = None
+            if member.get('refit_saved_classifier'):
+                path = repo_path(member['checkpoint'])
+                bundle = joblib.load(path)
+                if any(bundle['input_sha256'].get(path) != digest for path, digest in component_hashes.items()):
+                    raise ValueError('Saved OOF classifier feature provenance differs')
+                template = local_calibrated_clone(bundle, classes, metadata, values.shape[1], config['seed'])
+                hashes[str(path)] = sha256(path)
+                del bundle
             predictions = np.full((len(fit), len(classes)), np.nan)
             coverage = np.zeros(len(fit), dtype=int)
             for index, (fitting, heldout) in enumerate(folds):
@@ -190,7 +211,7 @@ def train(args):
                     warnings.simplefilter('always')
                     if member['backend'] == 'sklearn':
                         features = normalized_features([values]).double().numpy()
-                        model = build_classifier('linear_svm', config['seed'], 3)
+                        model = clone(template) if template is not None else build_classifier('linear_svm', config['seed'], 3)
                         model.fit(features[fitting], targets[fitting])
                         current = probabilities(model, features[heldout], len(classes))
                         losses = []

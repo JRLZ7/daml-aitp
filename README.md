@@ -751,3 +751,16 @@ are `configs/convnext384_frozen.yaml` and `configs/convnext384_svm.yaml`.
 Each result requires an actual-image reload comparison. Neural `src.evaluate`
 now accepts `--cpu-threads` and `--reference-predictions` for that comparison.
 No real E045/E046 gain is measured yet; the outstanding backbone screen stays stopped.
+
+If still below target, E047 adds the verified384 SVM to the four completed E037
+members with the same fitting-only category rule:
+
+```powershell
+.venv/Scripts/python.exe -m src.category_voting train --config configs/five_model_category.yaml --run-id E047-five-model-category-v1 --owner Codex
+.venv/Scripts/python.exe -m src.category_voting verify-images --manifest outputs/E047-five-model-category-v1/manifest.json --output-dir outputs/E047-five-model-category-v1/full-image-recheck --cpu-threads 2 --batch-size 4
+```
+
+`refit_saved_classifier: true` clones the saved calibrated single-encoder SVM
+recipe and rebuilds calibration indices inside each fitting fold. This preserves
+CV-selected scaling/C without reusing full-fitting indices on smaller subsets.
+E047 is predeclared and unmeasured until run and image verification finish.

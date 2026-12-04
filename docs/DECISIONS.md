@@ -1235,6 +1235,18 @@ a new pretrained initialization and repeated-validation selection remains a
 limitation. Codex implements/executes at Spencer's >=92% request. Execute only
 after current recovery completes below target; no E023 model is resumed.
 
+Predeclare E047-five-model-category-v1 before E045/E046 outcomes: append E046's
+ConvNeXt384 SVM to E037's four members and use the unchanged3fold fitting-OOF
+q=(2TP+32accuracy)/(support+predicted_count+32), power4 category rule. Equal and
+weighted variants both reported, no validation-based weight tuning. Refit the
+saved SVM recipe (including CV-selected scaling/C) within each outer fitting
+fold, replacing calibration CV with fresh3fold indices local to that fold.
+Never reuse the full-fitting calibration index list on a smaller outer subset.
+The SVM hyperparameters were selected using all fitting labels, so these OOF
+weight diagnostics are conditional on that selection, not nested-CV estimates.
+Main validation/test rows never enter fitting. Verify actual fresh image outputs
+for every member/ensemble. Retain E037 on regression. New ensemble gain unknown.
+
 2026-12-04 D-E039 measured E041: temperatures[.80214349,.86234265,1.17831983,
 1.38709147], fitted-only NLL improved for each member. Main validation temp-only
 962/1066, temp+global965, below E037966. Global optimization converged in7iterations.
