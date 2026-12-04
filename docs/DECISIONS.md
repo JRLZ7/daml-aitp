@@ -1378,3 +1378,37 @@ unchanged. Actual-image reload matches all labels, max difference1.36e-6. This
 beats the original frozen head947 by3 but not the current ensemble966. No new
 test score. E046 now performs the predeclared six-setting fitting-CV comparison
 on these frozen features; no additional representation change or grid expansion.
+
+D-R001 E046 completed/verified:955/1066; C1/standardize_l2 selected by fitting-only
+CV3796/4261. All six candidates converge. Matching E024's exact folds and fixed
+six-setting subset gives3776/4261, so new features improve the selected CV count
+by20. Actual-image reloaded probabilities/labels match exactly. This is below
+E037966 but supplies useful fitting evidence for the predeclared E047 diversity
+test. No validation-weight tuning or test-score claim. E045/E046 controller and
+its temporary idle-sleep request exited; a new request is bound to the active
+E047 controller. Helper kinds remain restricted to the known experiment commands.
+
+## D-R004 - Continue with the conditional deeper experiment
+
+2026-12-04. E047 verified equal968/1066=90.8068%, weighted967/1066=90.7129%.
+The two-example increase over E037 is small and below981, so execute the
+documented E035/E036 fallback under Spencer's resumed instruction. Reauthorize
+the reserved, previously unexecuted IDs. No outstanding architecture is resumed.
+
+Keep the earlier source/control checkpoint, committed split, five fitting views,
+last6 stage2+stage3+head, mixup/EMA/LRs, epoch-zero retention and20-epoch limit.
+Update only the inference reference before deeper training: select the strongest
+currently verified category ensemble, E047 equal968, replacing the unexecuted
+recipe's obsolete E028 weighted958. The blend remains fixed50/50 with center/flip
+neural TTA; no blend-weight or reference selection using future E036 outcomes.
+Pin reference manifest/mode/source hashes and check policy/CSV consistency.
+Report center, TTA and blend separately with the actual reference name, preserving
+historical E028 comparisons on older runs. No test accuracy is inferred.
+
+E035 cache generation may start while remaining deployment/preflight checks are
+completed: its unchanged prefix/augmentation implementation already passed the
+boundary/image tests. E036 is gated on a fresh config/source-hashed readiness
+record after tests of restart state and exact center/TTA/blend inference. Use a
+new controller without consumed recovery waits, CPU4 and temporary idle-sleep
+protection scoped to its lifetime. Codex implements, executes and verifies;
+Spencer authorized following the plan. New deeper gains remain unmeasured.

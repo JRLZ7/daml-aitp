@@ -37,8 +37,11 @@ training:
   target_accuracy: 0.92
   stop_on_target: true
 inference:
-  old_ensemble_predictions: outputs/E028-category-voting-v1/weighted/val_predictions.csv
+  old_ensemble_predictions: outputs/E047-five-model-category-v1/equal/val_predictions.csv
+  reference_manifest: outputs/E047-five-model-category-v1/manifest.json
+  reference_manifest_sha256: ac0ff0652a131c7350c6aed40ced223219f937cebd391009e0278dad0fbc665a
+  reference_mode: equal
   new_tta_weight: 0.5
 experiment:
-  decision_id: D-E034
+  decision_id: D-R004
   reference_run: E015-convnext-independent-v1-control
