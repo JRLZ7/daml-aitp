@@ -370,14 +370,20 @@ def verify_images(args):
     print(results, flush=True)
 
 
-def predict(args):
-    manifest = json.loads(args.manifest.read_text())
-    proof = json.loads((args.manifest.parent/'full-image-recheck/verification.json').read_text())
+def checked_manifest(path):
+    path = Path(path)
+    manifest = json.loads(path.read_text())
+    proof = json.loads((path.parent/'full-image-recheck/verification.json').read_text())
     if (not proof['all_member_labels_match'] or not proof['both_ensemble_labels_match'] or
-            proof['manifest_sha256'] != sha256(args.manifest) or
+            proof['manifest_sha256'] != sha256(path) or
             proof['weights_sha256'] != manifest['weights_sha256'] or
-            sha256(args.manifest.parent/'weights.json') != manifest['weights_sha256']):
+            sha256(path.parent/'weights.json') != manifest['weights_sha256']):
         raise ValueError('Category prediction requires unchanged, image-verified manifest/weights')
+    return manifest
+
+
+def predict(args):
+    manifest = checked_manifest(args.manifest)
     data = args.data_dir or repo_path(manifest['config']['data_directory'])
     classes = pd.read_csv(data/'classes.csv')['label'].tolist()
     if classes != manifest['classes'] or args.output.exists():

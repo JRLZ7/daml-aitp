@@ -3,6 +3,7 @@ import json
 import tempfile
 import copy
 import shutil
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -35,7 +36,7 @@ class AugmentedFinetuneTests(unittest.TestCase):
     def _run_tiny_training(self, mixup_alpha, stage2_blocks=0, restart=False):
         from timm.models.convnext import ConvNeXt
         from src.augmented_finetune import run
-        from src.common import sha256
+        from src.common import sha256, write_json
         from src.evaluate import save_validation
         from src.finetune import frozen_prefix
         from src.timm_models import state_digest
@@ -104,10 +105,24 @@ class AugmentedFinetuneTests(unittest.TestCase):
                      'validation_views': {'center': str(paths[2]), 'hflip': str(paths[3])},
                      'file_sha256': {str(path): sha256(path) for path in paths}}
             (cache_dir/'augmentation_cache.json').write_text(json.dumps(cache))
-            for path in [root/'old/weighted', root/'old/full-image-recheck/weighted']:
+            for path in [root/'old/weighted', root/'old/full-image-recheck/weighted',
+                         root/'old/equal', root/'old/full-image-recheck/equal']:
                 path.mkdir(parents=True)
                 save_validation(path, val.id.tolist(), np.array([0, 1]), initial_probs, classes)
-            (root/'old/full-image-recheck/verification.json').write_text(json.dumps({'both_ensemble_labels_match': True}))
+            write_json(root/'old/weights.json', {'weights': [[1., 1.]]})
+            reference_manifest = {'classes': classes, 'split_metadata': metadata, 'weights': [[1., 1.]],
+                'weights_sha256': sha256(root/'old/weights.json'),
+                'config': {'data_directory': str(root/'data'), 'split_directory': str(root)},
+                'members': [{'name': 'control', 'backend': 'neural', 'checkpoint': str(initial_path),
+                             'checkpoint_sha256': sha256(initial_path)}]}
+            write_json(root/'old/manifest.json', reference_manifest)
+            np.savez_compressed(root/'old/full-image-recheck/member_probabilities.npz',
+                probabilities=initial_probs[None], ids=np.asarray(val.id.tolist(), dtype=str),
+                classes=np.asarray(classes), checkpoint_sha256=np.asarray([sha256(initial_path)]))
+            write_json(root/'old/full-image-recheck/verification.json', {'both_ensemble_labels_match': True,
+                'all_member_labels_match': True, 'manifest_sha256': sha256(root/'old/manifest.json'),
+                'weights_sha256': sha256(root/'old/weights.json'),
+                'member_probabilities_sha256': sha256(root/'old/full-image-recheck/member_probabilities.npz')})
             config = {'project': {'seed': 42}, 'data': {'directory': str(root/'data'), 'split_directory': str(root), 'batch_size': 2},
                       'model': {'pretrained_weights': 'test-only'},
                       'source': {'checkpoint': str(initial_path), 'augmentation_cache': str(cache_dir),
@@ -119,7 +134,9 @@ class AugmentedFinetuneTests(unittest.TestCase):
                                    'ema_decay': .5, 'mixup_alpha': mixup_alpha, 'encoder_learning_rate': 1e-5, 'head_learning_rate': 1e-4,
                                    'stage2_trainable_blocks': stage2_blocks, 'stage2_learning_rate': 5e-6,
                                    'weight_decay': .05, 'target_accuracy': 1., 'stop_on_target': True},
-                      'inference': {'old_ensemble_predictions': str(root/'old/weighted/val_predictions.csv'), 'new_tta_weight': .5}}
+                      'inference': {'old_ensemble_predictions': str(root/'old/weighted/val_predictions.csv'), 'new_tta_weight': .5,
+                                    'reference_manifest': str(root/'old/manifest.json'),
+                                    'reference_manifest_sha256': sha256(root/'old/manifest.json'), 'reference_mode': 'weighted'}}
             if restart:
                 config['training'].update(epochs=2, stop_on_target=False)
 
@@ -156,6 +173,33 @@ class AugmentedFinetuneTests(unittest.TestCase):
             history = json.loads((output/'history.json').read_text())
             key = 'train_mixed_target_accuracy_online' if mixup_alpha else 'train_view_accuracy_online'
             self.assertTrue(0 <= history[0][key] <= 1)
+            from src.augmented_predict import infer_variant, predict as predict_augmented
+            with patch('src.augmented_predict.load_checkpoint', side_effect=reload_model), \
+                    patch('src.voting.load_checkpoint', side_effect=reload_model):
+                for variant in ['center', 'tta', 'ensemble']:
+                    actual = infer_variant(output, val, images_root, classes, variant, 2)
+                    expected_path = output/'val_predictions.csv' if variant == 'center' else output/variant/'val_predictions.csv'
+                    expected_values = pd.read_csv(expected_path)[['p_'+name for name in classes]].to_numpy()
+                    np.testing.assert_allclose(actual, expected_values, rtol=0, atol=1e-5)
+                    np.testing.assert_array_equal(actual.argmax(1), expected_values.argmax(1))
+                pd.DataFrame({'label': classes}).to_csv(root/'data/classes.csv', index=False)
+                val[['id', 'file_path']].to_csv(root/'data/test.csv', index=False)
+                pd.DataFrame({'id': val.id.tolist()[::-1], 'label': ['']*len(val)}).to_csv(root/'data/sample_submission.csv', index=False)
+                args = SimpleNamespace(run_dir=output, data_dir=root/'data', variant='ensemble',
+                                       batch_size=2, cpu_threads=1, output=root/'submission.csv')
+                predict_augmented(args)
+                exported = pd.read_csv(args.output)
+                expected_frame = pd.read_csv(output/'ensemble/val_predictions.csv').set_index('id').loc[val.id.tolist()[::-1]]
+                self.assertEqual(exported.id.tolist(), val.id.tolist()[::-1])
+                self.assertEqual(exported.label.tolist(), expected_frame.pred_label.tolist())
+            invalid_policy = copy.deepcopy(config)
+            invalid_policy['inference']['reference_mode'] = 'equal'  # CSV path still names weighted.
+            invalid_policy_output = root/'invalid_policy'
+            invalid_policy_output.mkdir()
+            with patch('src.augmented_finetune.load_checkpoint', side_effect=reload_model), \
+                    patch('src.augmented_finetune.load_training_records', return_value=(fit, val, classes, metadata)):
+                with self.assertRaisesRegex(ValueError, 'policy differs'):
+                    run(invalid_policy, invalid_policy_output, {'commit': 'reject-policy-test', 'dirty': False})
             if restart:
                 def assert_equal(left, right):
                     if isinstance(left, torch.Tensor):

@@ -131,6 +131,24 @@ class ContextVotingTests(unittest.TestCase):
                 reused_proof = json.loads((verify_args.output_dir/'verification.json').read_text())
                 self.assertTrue(reused_proof['all_member_labels_match'])
                 self.assertTrue(reused_proof['reused_verified_source_sha256'])
+                from src.augmented_predict import infer_variant, neural_image_views
+                augmented_dir = root/'augmented'
+                augmented_dir.mkdir()
+                model, transform, selected = reload_model(Path(members[0]['checkpoint']), torch.device('cpu'))
+                _, _, neural_views = neural_image_views(model, transform, records, root/'images', classes, 2)
+                neural_tta = (neural_views[0].astype(float)+neural_views[1].astype(float))/2
+                self.assertFalse(np.allclose(center.mean(0), weighted_probabilities(center, weights)))
+                for reference_mode in ['equal', 'weighted']:
+                    selected['config'] = {'inference': {'reference_manifest': str(source/'manifest.json'),
+                        'reference_manifest_sha256': sha256(source/'manifest.json'),
+                        'reference_mode': reference_mode, 'new_tta_weight': .5}}
+                    torch.save(selected, augmented_dir/'best.pt')
+                    write_json(augmented_dir/'verification.json', {'full_image_labels_match_all_variants': True,
+                        'checkpoint_sha256': sha256(augmented_dir/'best.pt')})
+                    with patch('src.augmented_predict.load_checkpoint', side_effect=reload_model):
+                        actual_values = infer_variant(augmented_dir, records, root/'images', classes, 'ensemble', 2)
+                    reference_values = pd.read_csv(fresh_dir/reference_mode/'val_predictions.csv')[['p_'+name for name in classes]].to_numpy()
+                    np.testing.assert_allclose(actual_values, .5*neural_tta+.5*reference_values, rtol=0, atol=1e-5)
                 recovered_output = root/'recovered'
                 recovered_output.mkdir()
                 recovered_config = {**config, 'completed_view_recovery': {'directory': str(output),

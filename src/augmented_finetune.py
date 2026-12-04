@@ -19,14 +19,14 @@ import pandas as pd
 import torch
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
-from torchvision import transforms as T
 
 from .augmentation_cache import view_seed
+from .augmented_predict import neural_image_views
 from .common import load_config, repo_path, sha256, write_json
 from .convnext_suffix import configure_suffix, evaluate_suffix, prefix_for_suffix, suffix_logits
-from .dataset import SceneDataset, load_training_records
+from .dataset import load_training_records
 from .ensemble import load_prediction_arrays
-from .evaluate import predict_probabilities, save_validation
+from .evaluate import save_validation
 from .finetune import (ActivationDataset, reserve_run, result_row, save_checkpoint, snapshot_sources)
 from .models import load_checkpoint
 from .regularization import paired_comparison
@@ -186,6 +186,24 @@ def run(config, output, provenance):
     old_verification = json.loads(old_verification_path.read_text())
     if not old_verification['both_ensemble_labels_match']:
         raise ValueError('Existing category ensemble is not image-verified')
+    reference_inputs = {}
+    reference_manifest_path = config['inference'].get('reference_manifest')
+    if reference_manifest_path:
+        from .context_voting import verified_center
+        reference_manifest_path = repo_path(reference_manifest_path)
+        mode = config['inference']['reference_mode']
+        if (mode not in ('equal', 'weighted') or
+                sha256(reference_manifest_path) != config['inference']['reference_manifest_sha256'] or
+                old_path != reference_manifest_path.parent/mode/'val_predictions.csv'):
+            raise ValueError('Pinned reference manifest/mode/prediction policy differs')
+        base, _, _, reference_inputs = verified_center({
+            'base_manifest': str(reference_manifest_path),
+            'center_verification': str(old_verification_path),
+            'center_probabilities': str(reference_manifest_path.parent/'full-image-recheck/member_probabilities.npz')},
+            validation, classes, metadata)
+        reference_inputs.update({str(repo_path(member['checkpoint'])): member['checkpoint_sha256'] for member in base['members']})
+        if any(sha256(Path(path)) != digest for path, digest in reference_inputs.items()):
+            raise ValueError('Pinned reference ensemble source changed')
     ids, old_targets, old_arrays = load_prediction_arrays([old_path], validation, classes)
     _, _, old_fresh_arrays = load_prediction_arrays([old_fresh_path], validation, classes)
     old, old_fresh = old_arrays[0], old_fresh_arrays[0]
@@ -207,6 +225,7 @@ def run(config, output, provenance):
     inputs = {str(initial_path): sha256(initial_path), str(cache_path): sha256(cache_path),
               str(old_path): old_hash, str(old_fresh_path): old_fresh_hash,
               str(old_verification_path): sha256(old_verification_path)}
+    inputs.update(reference_inputs)
     write_json(output / 'input_sha256.json', inputs)
     write_json(output / 'requested_config.json', config)
     train_dataset = MultiViewActivations(cache['train_views'], targets['train'], fit['id'].tolist(), config['project']['seed'])
@@ -388,13 +407,10 @@ def run(config, output, provenance):
         results[name] = save_validation(folder, ids, y_val, probabilities, classes)
         write_json(folder / 'metrics.json', results[name])
     # Full-image reload checks the trained checkpoint and both fixed inference variants.
-    full_views = []
-    for name, image_transform in [('center', transform), ('hflip', T.Compose([T.RandomHorizontalFlip(1.), transform]))]:
-        dataset = SceneDataset(validation, repo_path(config['data']['directory']) / 'images', classes, image_transform)
-        full_ids, full_targets, values = predict_probabilities(model, DataLoader(dataset, batch_size=8, shuffle=False), torch.device('cpu'))
-        if full_ids != ids or not np.array_equal(full_targets, y_val):
-            raise ValueError('Full-image validation rows differ')
-        full_views.append(values)
+    full_ids, full_targets, full_views = neural_image_views(model, transform, validation,
+        repo_path(config['data']['directory'])/'images', classes, 8)
+    if full_ids != ids or not np.array_equal(full_targets, y_val):
+        raise ValueError('Full-image validation rows differ')
     full_tta = (full_views[0].astype(np.float64)+full_views[1].astype(np.float64))/2
     if sha256(old_path) != old_hash or sha256(old_fresh_path) != old_fresh_hash:
         raise ValueError('Existing category ensemble predictions changed')
@@ -419,7 +435,10 @@ def run(config, output, provenance):
                     'initial_checkpoint_sha256': sha256(initial_path), 'checkpoint_sha256': sha256(output / 'best.pt'),
                     'existing_ensemble_predictions_sha256': old_hash,
                     'existing_fresh_ensemble_predictions_sha256': sha256(old_fresh_path)}
+    if any(sha256(Path(path)) != digest for path, digest in inputs.items()):
+        raise ValueError('Fine-tuning source/reference inputs changed during execution')
     write_json(output / 'verification.json', verification)
+    reference_run_id = old_path.parent.parent.name+'-'+old_path.parent.name
     summary = {**results['center'], 'variants': results, 'best_epoch': best_epoch,
                'resumed_from_epoch': resume_from_epoch,
                'epoch_restart_state_sha256': sha256(output/'resume.pt') if (output/'resume.pt').exists() else None,
@@ -427,7 +446,10 @@ def run(config, output, provenance):
                'epochs_completed': epochs_completed, 'best_weight_source': best_source,
                'initial_correct': initial_metrics['correct'],
                'target_correct': goal_correct, 'any_variant_reaches_target': any(item['correct'] >= goal_correct for item in results.values()),
-               'paired_ensemble_vs_E028': paired_comparison(reference, combined_frame), **verification}
+               'reference_ensemble_run': reference_run_id,
+               'paired_ensemble_vs_reference': paired_comparison(reference, combined_frame), **verification}
+    if old_path.parent.parent.name == 'E028-category-voting-v1':
+        summary['paired_ensemble_vs_E028'] = summary['paired_ensemble_vs_reference']
     write_json(output / 'metrics.json', summary)
     return summary
 

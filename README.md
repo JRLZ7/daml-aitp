@@ -753,6 +753,24 @@ such bundle and remains a partial-run selected-checkpoint recovery.
 
 ## Current experiment status
 
+The explicitly approved E035/E036 continuation uses
+`scripts/run_deeper_improvement.ps1`, with status in
+`outputs/deeper-improvement.schedule.json`. E035 builds the earlier-prefix
+caches; E036 starts only after a current config/source-hashed
+`outputs/deeper-training-ready.json` confirms its required model checks.
+The current fixed reference is E047 **equal** voting,968/1066, selected before
+deeper training. The mixture weight stays50/50; historical E028 results are kept.
+
+`src.augmented_predict` implements the exact verified native, center/flip TTA,
+and fixed-reference blend policies. After a run's real verification succeeds,
+select `--run-dir`, `--variant center|tta|ensemble`, `--data-dir`, `--output`,
+`--cpu-threads` and `--batch-size`. The blend requires the reference manifest,
+its SHA256 and mode embedded in that run's selected checkpoint configuration.
+Submission IDs follow sample order; existing CSVs are never overwritten.
+Neural image-view processing is shared with the training verifier. Synthetic
+actual-image tests cover both equal/weighted references, prefix-boundary
+training/restart, and sample-order export; real E036 deployment is still pending.
+
 See [next steps](docs/NEXT_STEPS.md) for the planned continuation. Spencer reports
 **89.8% test accuracy** for E037, separately from **90.62% local validation**.
 The test result is user-reported; no new run or submission was performed to

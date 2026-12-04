@@ -1418,3 +1418,19 @@ twice, interpreting the earlier no-outstanding-models instruction as blocking
 the documented deeper fallback. No deeper job started during those denials.
 Spencer then explicitly replied Approved by me; the same operation was accepted
 and E035 started. E023 and BEiT remain excluded. E036 remains preflight-gated.
+
+D-R004 implementation/preflight: share the neural center/flip image function
+between training verification and the new augmented predictor. Require a pinned
+reference manifest/mode whose validation CSV path agrees with the deployed
+policy, verify its raw image-output proof, and hash all reference checkpoints.
+Name paired results by the actual reference, keeping the E028 legacy alias only
+for E028. Verify all source inputs before writing the success proof.
+
+Twelve affected tests pass, including actual-image trained/reloaded center/TTA/
+blend probabilities, both equal/weighted reference modes, mismatched-reference
+rejection, sample-ordered CSV export and exact epoch restarts. Full preflight:
+71 model tests pass out of72 total; the independently modified notebook's saved
+outputs still fail its artifact-source check and are left untouched. Readiness
+records that distinction; no full-suite success is claimed. No real E036
+accuracy or test-data inference has been measured yet. Restart hashes accept
+the uppercase hexadecimal form printed by Windows Get-FileHash.

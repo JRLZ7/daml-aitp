@@ -15,7 +15,9 @@ from .common import repo_path, sha256, write_json
 
 def runtime_signature():
     names = ['training_state.py', 'augmented_finetune.py', 'augmentation_cache.py',
-             'convnext_suffix.py', 'finetune.py', 'models.py', 'timm_models.py']
+             'convnext_suffix.py', 'finetune.py', 'models.py', 'timm_models.py',
+             'augmented_predict.py', 'category_voting.py', 'context_voting.py',
+             'voting.py', 'classifier_screen.py', 'evaluate.py', 'dataset.py', 'common.py']
     return {'torch': str(torch.__version__), 'numpy': str(np.__version__),
             'python': platform.python_version(), 'platform': platform.system(),
             'implementation_sha256': {name: sha256(Path(__file__).parent/name) for name in names}}
