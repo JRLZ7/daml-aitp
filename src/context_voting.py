@@ -22,6 +22,7 @@ from .ensemble import load_prediction_arrays
 from .evaluate import save_validation
 from .finetune import reserve_run, result_row, snapshot_sources
 from .regularization import paired_comparison
+from .probability_calibration import calibrated_views
 from .train import append_result
 from .voting import infer_members
 
@@ -166,8 +167,12 @@ def evaluate(config, output, provenance):
 
 def predict(args):
     manifest = json.loads(args.manifest.read_text())
-    if manifest['architecture'] != 'category_context_ensemble' or manifest['views'] != VIEWS:
+    calibrated = manifest['architecture'] == 'category_calibrated_ensemble'
+    if (manifest['architecture'] not in ('category_context_ensemble', 'category_calibrated_ensemble') or
+            manifest['views'] not in ([VIEWS, ['center']] if calibrated else [VIEWS])):
         raise ValueError('Unsupported context ensemble policy')
+    if calibrated and args.mode != 'weighted':
+        raise ValueError('Calibrated manifests specify their fitted weighted policy')
     base_path = repo_path(manifest['base_manifest'])
     if sha256(base_path) != manifest['base_manifest_sha256']:
         raise ValueError('Context base manifest changed')
@@ -185,8 +190,9 @@ def predict(args):
         raise ValueError('Invalid test/sample IDs')
     torch.set_num_threads(args.cpu_threads)
     arrays = [infer_members(base, records, data_dir/'images', args.batch_size,
-                            crop_view=None if view == 'center' else view) for view in VIEWS]
-    values = combine_views(arrays, np.asarray(base['weights']))[args.mode]
+                            crop_view=None if view == 'center' else view) for view in manifest['views']]
+    values = (calibrated_views(arrays, manifest['temperatures'], np.asarray(manifest['calibrated_weights'])) if calibrated else
+              combine_views(arrays, np.asarray(base['weights']))[args.mode])
     labels = pd.Series([classes[index] for index in values.argmax(1)], index=records.id)
     result = pd.DataFrame({'id': sample.id, 'label': sample.id.map(labels)})
     if result.isna().any().any():

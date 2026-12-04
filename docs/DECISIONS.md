@@ -1154,3 +1154,40 @@ outcomes and all bundles/reports. E040 context pipeline passes synthetic image
 evaluation/prediction tests, normalization-order and source/geometry guards; all
 63 project checks pass. Actual published-policy low/high shapes preflight passes:
 ConvNeXt288,EfficientNetV2-M480,DeiT384,ViT224. Real E040 gains remain unmeasured.
+
+## D-E039 - Low-capacity confidence calibration on fitting OOF predictions
+
+2026-12-04, predeclared/unmeasured. E041-temperature-voting-v1 reuses E037's exact
+four members and fitting-only OOF probability tables. Neural softmax heads and
+the calibrated SVM need not have comparable confidence scales; existing F1-based
+category weights use hard predictions and do not correct that scale. Prior
+high-dimensional discriminant/linear stacks did not improve the verified966.
+Test a lower-capacity correction with four temperatures, leaving each member's
+argmax/class accuracy unchanged. Minimize each member's fitting-OOF NLL over
+log-temperature in[log(.25),log(4)] using deterministic bounded scalar optimization.
+Apply softmax(log(clip(p,1e-15,1))/T), then the original E037 category weights.
+
+Also predeclare one global-weight refinement after temperature fitting: optimize
+four log-multipliers in[log(.25),log(4)] from zero using L-BFGS-B,max_iter200,
+minimizing fitting-OOF ensemble NLL + .01*mean(log_multiplier^2). Multiply original
+category weights by these positive model factors and normalize within each
+class. No parameter grid/restarts/main-validation fitting. Report temperature-only
+and temperature+global variants; save fitted parameters before reading validation
+member probabilities. Check OOF rows/classes and disjoint fitting-fold coverage,
+source hashes/order/split. Meta-fitting NLL is not independent CV performance.
+
+Verify both reloaded manifests on E037's hashed actual fresh-image member outputs,
+requiring label/probability parity with cached main validation. CPU1, small arrays
+only, alongside existing CPU4 training/CPU2 image inference. No new encoders/data
+or test fitting. All gains unknown; retain E037 if these regress.
+
+Predeclare E042-calibrated-context-v1 before either calibration or context outcomes:
+apply each E041 calibration variant separately to each of E040's three raw-member
+view outputs, normalize the category ensemble within each view, then average
+the three distributions equally. Reuse only matching hashed actual image outputs,
+CP order/classes/split/base-manifest identity; no refitting or view/weight search.
+Run this combination only if the source trials finish below verified981correct.
+Export exact inference manifests for both variants. This tests the joint effect
+of complementary context and confidence calibration, not another validation-tuned
+weight. Codex implements, executes and verifies at Spencer's request. Keep E023
+paused; repeated main-validation inspection limits generalization claims.

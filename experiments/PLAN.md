@@ -205,3 +205,11 @@ the completed E037 models, immutable category weights, hashed fresh-center reuse
 and actual additional image views. Exact crop_pct1 square views reuse identical
 center outputs; ViT crop_pct.9 still computes them. See D-E038 and the fitting-only
 context audit. No new/resumed backbones; target981stillunmet.
+
+E040 is running from committed175a986 while E034 continues. E041/E042 are now
+predeclared (D-E039): low-capacity fitting-OOF temperature/global confidence
+calibration, followed conditionally by the same calibrated policies on three
+context views. No new images/encoders or validation fitting. Both variants and
+their fixed context combinations are defined before either outcome.66 checks
+pass, including fold-leakage guards and synthetic fit/export/image-prediction
+paths. New calibration gains remain unmeasured; E037966 stays best.

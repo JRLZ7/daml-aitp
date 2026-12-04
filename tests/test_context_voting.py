@@ -62,7 +62,7 @@ class ContextVotingTests(unittest.TestCase):
                             'preprocessing': {'policy': 'timm_published_eval',
                                               'data_config': {'crop_pct': 1., 'input_size': [3, 8, 8], 'crop_mode': 'center'}}}, path)
                 members.append({'name': f'model{index}', 'backend': 'neural', 'checkpoint': str(path),
-                                'checkpoint_sha256': sha256(path)})
+                                'checkpoint_sha256': sha256(path), 'predictions': str(source/f'model{index}_val.csv')})
 
             def reload_model(path, device):
                 checkpoint = torch.load(path, weights_only=True)
@@ -76,6 +76,11 @@ class ContextVotingTests(unittest.TestCase):
             write_json(source/'manifest.json', base)
             with patch('src.voting.load_checkpoint', side_effect=reload_model):
                 center = np.asarray(infer_members(base, records, root/'images', 2))
+            for member, probabilities in zip(members, center):
+                frame = pd.DataFrame(probabilities, columns=['p_'+label for label in classes])
+                frame.insert(0, 'true_label', records.label.tolist())
+                frame.insert(0, 'id', records.id.tolist())
+                frame.to_csv(member['predictions'], index=False)
             fresh_dir = source/'full-image-recheck'
             save_comparison(fresh_dir, records.id.tolist(), np.array([0, 1, 0]), center, weights, classes)
             np.savez_compressed(fresh_dir/'member_probabilities.npz', probabilities=center,
@@ -108,6 +113,47 @@ class ContextVotingTests(unittest.TestCase):
                 expected = pd.read_csv(output/'weighted/val_predictions.csv').set_index('id').loc[['c', 'a', 'b']]
                 self.assertEqual(actual.id.tolist(), ['c', 'a', 'b'])
                 self.assertEqual(actual.label.tolist(), expected.pred_label.tolist())
+                from src.temperature_voting import train as train_temperature, combine_context
+                fitting = pd.DataFrame({'id': [f'f{i}' for i in range(30)], 'file_path': ['unused']*30,
+                                        'label': [classes[i % 2] for i in range(30)]})
+                folds = []
+                for fold_index in range(3):
+                    heldout = np.flatnonzero(np.arange(30) % 3 == fold_index)
+                    folds.append({'fitting_ids': fitting.id.iloc[np.setdiff1d(np.arange(30), heldout)].tolist(),
+                                  'heldout_ids': fitting.id.iloc[heldout].tolist()})
+                write_json(source/'fitting_oof_folds.json', folds)
+                for index, member in enumerate(members):
+                    targets = np.arange(30) % 2
+                    correct = np.arange(30) % (index+4) != 0
+                    true_p = np.where(correct, .97 if index == 0 else .65, .02 if index == 0 else .35)
+                    values = np.empty((30, 2))
+                    values[np.arange(30), targets] = true_p
+                    values[np.arange(30), 1-targets] = 1-true_p
+                    frame = pd.DataFrame(values, columns=['p_'+label for label in classes])
+                    frame.insert(0, 'true_label', fitting.label.tolist())
+                    frame.insert(0, 'id', fitting.id.tolist())
+                    frame.to_csv(source/f'{member["name"]}_fitting_oof_predictions.csv', index=False)
+                calibration_output = root/'calibration'
+                calibration_output.mkdir()
+                calibration_config = {**config, 'reference_predictions': str(fresh_dir/'weighted/val_predictions.csv')}
+                with patch('src.temperature_voting.load_training_records', return_value=(fitting, records, classes, metadata)):
+                    calibrated = train_temperature(calibration_config, calibration_output, {'commit': 'test-only', 'dirty': False})
+                    self.assertTrue(calibrated['all_variants_verified'])
+                    combined_output = root/'combined'
+                    combined_output.mkdir()
+                    combined_config = {**calibration_config, 'calibration_directory': str(calibration_output),
+                                       'context_directory': str(output),
+                                       'reference_predictions': str(output/'weighted/val_predictions.csv')}
+                    combined = combine_context(combined_config, combined_output, {'commit': 'test-only', 'dirty': False})
+                    self.assertTrue(combined['all_variants_verified'])
+                for candidate in [calibration_output, combined_output]:
+                    args.manifest = candidate/'temperature_global/manifest.json'
+                    args.output = root/(candidate.name+'_prediction.csv')
+                    predict(args)
+                    actual_calibrated = pd.read_csv(args.output)
+                    expected_calibrated = pd.read_csv(candidate/'temperature_global/val_predictions.csv').set_index('id').loc[['c', 'a', 'b']]
+                    self.assertEqual(actual_calibrated.id.tolist(), ['c', 'a', 'b'])
+                    self.assertEqual(actual_calibrated.label.tolist(), expected_calibrated.pred_label.tolist())
                 # A changed source manifest cannot silently alter the saved model.
                 (source/'manifest.json').write_text((source/'manifest.json').read_text()+' ')
                 args.output = root/'another.csv'
