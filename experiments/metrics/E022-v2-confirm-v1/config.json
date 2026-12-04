@@ -1,0 +1,11 @@
+{
+  "epochs_locked_from_original_split": 27,
+  "features_sha256": "218773b5f515a788a2ddfcdeb29d99f19c7e6c4811551f2b320c8bdfa86a6308",
+  "head_seed": 42,
+  "new_epoch_selection": false,
+  "reference_dir": "/Users/jasonzhou/Documents/Github/daml-aitp/outputs/E020-view-confirm-v1/E020-view-confirm-v1-base",
+  "seed": 1337,
+  "source_checkpoint_sha256": "b0884764da64382568404e178c1118c9f0d5c8e8c5e4e03b8da886bad2e7204a",
+  "source_run": "outputs/E021-convnextv2-frozen-v1",
+  "split_dir": "/Users/jasonzhou/Documents/Github/daml-aitp/outputs/E020-view-confirm-v1/split"
+}

@@ -1,0 +1,5 @@
+condition,run_id,correct,val_examples,val_accuracy,val_loss,selected_epoch,views_at_inference,corrected,regressed,net_correct
+augmented,E017-augmented-head-v1,944,1066,0.8855534709193246,0.3856518268585205,17.0,1,10,13,-3
+control,E017-view-head-control-v1,947,1066,0.8883677298311444,0.37971508502960205,9.0,1,0,0,0
+tta_augmented,E019-augmented-tenview-v1,957,1066,0.8977485928705441,0.35473186831094866,,10,30,20,10
+tta_original,E018-original-tenview-v1,948,1066,0.8893058161350844,0.3606976604802182,,10,21,20,1

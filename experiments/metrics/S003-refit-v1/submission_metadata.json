@@ -1,0 +1,33 @@
+{
+  "all_data_refit_new_validation_score": null,
+  "asset_note": "Checkpoint remains local/ignored. Share privately with teammates/instructors before final Gradescope submission.",
+  "candidate": "S003",
+  "checkpoint_bytes": 351173249,
+  "checkpoint_path": "outputs/S003-refit-v1/best.pt",
+  "checkpoint_sha256": "8da3214fe97eb7c739f8a2233cd1646a959b2f3627dd27326cd4425f14e9dd0b",
+  "contributions": "Codex implemented and executed under Jason direction; team to review code and record member contributions.",
+  "csv_path": "submissions/final/convnext_S003.csv",
+  "csv_sha256": "66d7e749acf72b81f9f6fe103663749cb61163b44c7bfb06ceea9b6f3c53c48a",
+  "head_parameters": 68675,
+  "inference_command": "python -m src.predict --checkpoint outputs/S003-refit-v1/best.pt --output submissions/final/convnext_S003.csv --device mps --batch-size 8",
+  "kaggle_score": null,
+  "kaggle_submission_id": null,
+  "kaggle_upload_performed": false,
+  "model": "convnextv2_base",
+  "model_identifier": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+  "refit_command": "python -m src.refit --checkpoint outputs/E021-convnextv2-frozen-v1/best.pt --feature-cache outputs/E021-convnextv2-frozen-v1/features.pt --reference-run E021-convnextv2-frozen-v1 --owner 'Codex (AI-assisted local execution)' --device mps",
+  "reproduction_command": "python -m src.predict --checkpoint outputs/S003-refit-v1/best.pt --output submissions/convnext_S003_reproduced.csv --device mps --batch-size 8",
+  "rows": 1340,
+  "selection": {
+    "confirmation_baseline_correct": 939,
+    "confirmation_correct": 944,
+    "epochs_locked": 27,
+    "not_an_independent_test_estimate": true,
+    "original_correct": 964,
+    "reason": "Highest original-fold accuracy among candidates with directional confirmation gain",
+    "selected_run": "E021-convnextv2-frozen-v1"
+  },
+  "source_code_commit": "0520b5aa8c53499564de44e0c5c3336dc184e319",
+  "total_parameters": 87761475,
+  "weights_shared_location": null
+}

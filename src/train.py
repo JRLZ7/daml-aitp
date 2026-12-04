@@ -56,7 +56,7 @@ def run(config, output, provenance, device):
     training = config['training']
     seed_everything(seed)
     torch.set_num_threads(training['cpu_threads'])
-    if (config['model']['architecture'] not in ('resnet50', 'convnext_base', 'deit3_base_patch16_384') or
+    if (config['model']['architecture'] not in ('resnet50', 'convnext_base', 'convnextv2_base', 'deit3_base_patch16_384') or
         config['model']['freeze_encoder'] is not True or
         training['optimizer'] != 'AdamW' or training['loss'] != 'cross_entropy' or
         training['selection_metric'] != 'validation_accuracy'):

@@ -1,0 +1,78 @@
+{
+  "documentation": "https://huggingface.co/timm/convnextv2_base.fcmae_ft_in22k_in1k_384/blob/bea9dc139d5981aff6ce4d6d9690086e45ad8b56/README.md",
+  "file_sha256": {
+    "README.md": "c9a1c2ae7ed8f3c2b60a2fe6b2bc34af77ff93354393cc6b66028ee01d420953",
+    "config.json": "1210c9caf39c055d801bf8249c9327e9ba2ef649b510ad5808dda40560954331",
+    "model.safetensors": "972bcbb8d9965eca7a2f72d9592f54dfc890f9e6aef920cea4269963f46f2f42"
+  },
+  "identifier": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+  "model_config": {
+    "architecture": "convnextv2_base",
+    "num_classes": 1000,
+    "num_features": 1024,
+    "pretrained_cfg": {
+      "classifier": "head.fc",
+      "crop_mode": "squash",
+      "crop_pct": 1.0,
+      "custom_load": false,
+      "first_conv": "stem.0",
+      "fixed_input_size": false,
+      "input_size": [
+        3,
+        384,
+        384
+      ],
+      "interpolation": "bicubic",
+      "license": "cc-by-nc-4.0",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "num_classes": 1000,
+      "origin_url": "https://github.com/facebookresearch/ConvNeXt-V2",
+      "paper_ids": "arXiv:2301.00808",
+      "paper_name": "ConvNeXt-V2: Co-designing and Scaling ConvNets with Masked Autoencoders",
+      "pool_size": [
+        12,
+        12
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tag": "fcmae_ft_in22k_in1k_384"
+    }
+  },
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "squash",
+      "crop_pct": 1.0,
+      "input_size": [
+        3,
+        384,
+        384
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "revision": "bea9dc139d5981aff6ce4d6d9690086e45ad8b56",
+  "sha256": "972bcbb8d9965eca7a2f72d9592f54dfc890f9e6aef920cea4269963f46f2f42",
+  "timm_version": "1.0.22",
+  "training_dataset": "ImageNet-1k FCMAE pretraining; ImageNet-22k then ImageNet-1k fine-tuning",
+  "transforms": "Compose(\n    Resize(size=(384, 384), interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=[384, 384])\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+  "url": "https://huggingface.co/timm/convnextv2_base.fcmae_ft_in22k_in1k_384/blob/bea9dc139d5981aff6ce4d6d9690086e45ad8b56/model.safetensors"
+}

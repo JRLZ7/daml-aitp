@@ -1,0 +1,10 @@
+{
+  "cached_head_max_difference": 2.975463864185457e-08,
+  "checkpoint_sha256": "b0884764da64382568404e178c1118c9f0d5c8e8c5e4e03b8da886bad2e7204a",
+  "class_order_and_split_match": true,
+  "encoder_unchanged": true,
+  "full_image_labels_match": true,
+  "max_probability_difference": 4.499999999962867e-06,
+  "recheck_path": "outputs/E021-convnextv2-frozen-v1-recheck",
+  "validation_examples": 1066
+}

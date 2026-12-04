@@ -1,0 +1,23 @@
+{
+  "checkpoint_sha256": "283bb430a0654160c4fda3ec2d2c7d4a035e2812e96e3c0982c76d617fbf200b",
+  "correct": 944,
+  "encoder_unchanged": true,
+  "epochs_locked": 27,
+  "new_epoch_selection": false,
+  "not_an_independent_final_test": true,
+  "paired_vs_fresh_baseline": {
+    "accuracy_difference": 0.004690431519699813,
+    "corrected": 41,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.01125703564727955,
+      0.020637898686679174
+    ],
+    "net_correct": 5,
+    "prediction_disagreements": 89,
+    "regressed": 36,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "reused_confirmation_assignment": true,
+  "val_accuracy": 0.8855534709193246,
+  "val_examples": 1066
+}

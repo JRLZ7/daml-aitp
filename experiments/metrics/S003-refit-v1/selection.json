@@ -1,0 +1,9 @@
+{
+  "confirmation_baseline_correct": 939,
+  "confirmation_correct": 944,
+  "epochs_locked": 27,
+  "not_an_independent_test_estimate": true,
+  "original_correct": 964,
+  "reason": "Highest original-fold accuracy among candidates with directional confirmation gain",
+  "selected_run": "E021-convnextv2-frozen-v1"
+}

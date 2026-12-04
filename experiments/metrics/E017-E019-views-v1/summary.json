@@ -1,0 +1,109 @@
+{
+  "all_encoders_unchanged": true,
+  "confirmation_split_performed": false,
+  "encoder_digest": "48e91f21b1d6d78c134650d84c32de67667c4b32b41bf09bf7e51aa9c867c442",
+  "runs": {
+    "augmented": {
+      "augmented": true,
+      "best_epoch": 17,
+      "checkpoint_sha256": "289e2f139efd6b795d66616ccaa712f6e168d5b84481569a865d9bbd0279523d",
+      "correct": 944,
+      "encoder_unchanged": true,
+      "evaluation_or_training_minutes": 6.710274093753347,
+      "paired_vs_E013": {
+        "accuracy_difference": -0.0028142589118198874,
+        "corrected": 10,
+        "descriptive_paired_bootstrap_95pct": [
+          -0.012195121951219513,
+          0.005628517823639775
+        ],
+        "net_correct": -3,
+        "prediction_disagreements": 28,
+        "regressed": 13,
+        "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+      },
+      "run_id": "E017-augmented-head-v1",
+      "train_original_accuracy": 0.9990612268447876,
+      "val_accuracy": 0.8855534709193246,
+      "val_examples": 1066,
+      "val_loss": 0.3856518268585205,
+      "views_at_inference": 1
+    },
+    "control": {
+      "all_parent_tensors_reproduced": true,
+      "augmented": false,
+      "best_epoch": 9,
+      "checkpoint_sha256": "73717fcaf4f902daf98af2e138ffbe8b41afd498870653f3db509d49fb0a055b",
+      "correct": 947,
+      "encoder_unchanged": true,
+      "evaluation_or_training_minutes": 0.029385066668813426,
+      "paired_vs_E013": {
+        "accuracy_difference": 0.0,
+        "corrected": 0,
+        "descriptive_paired_bootstrap_95pct": [
+          0.0,
+          0.0
+        ],
+        "net_correct": 0,
+        "prediction_disagreements": 0,
+        "regressed": 0,
+        "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+      },
+      "run_id": "E017-view-head-control-v1",
+      "train_original_accuracy": 0.9953062534332275,
+      "val_accuracy": 0.8883677298311444,
+      "val_examples": 1066,
+      "val_loss": 0.37971508502960205,
+      "views_at_inference": 1
+    },
+    "tta_augmented": {
+      "augmented": true,
+      "correct": 957,
+      "encoder_unchanged": true,
+      "evaluation_or_training_minutes": 9.127115832649482,
+      "paired_vs_E013": {
+        "accuracy_difference": 0.009380863039399626,
+        "corrected": 30,
+        "descriptive_paired_bootstrap_95pct": [
+          -0.0028142589118198874,
+          0.02253752345215747
+        ],
+        "net_correct": 10,
+        "prediction_disagreements": 56,
+        "regressed": 20,
+        "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+      },
+      "run_id": "E019-augmented-tenview-v1",
+      "shared_view_extraction_seconds": 546.4697610000148,
+      "val_accuracy": 0.8977485928705441,
+      "val_examples": 1066,
+      "val_loss": 0.35473186831094866,
+      "views_at_inference": 10
+    },
+    "tta_original": {
+      "augmented": false,
+      "correct": 948,
+      "encoder_unchanged": true,
+      "evaluation_or_training_minutes": 9.11443480765059,
+      "paired_vs_E013": {
+        "accuracy_difference": 0.0009380863039399625,
+        "corrected": 21,
+        "descriptive_paired_bootstrap_95pct": [
+          -0.010318949343339587,
+          0.012195121951219513
+        ],
+        "net_correct": 1,
+        "prediction_disagreements": 48,
+        "regressed": 20,
+        "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+      },
+      "run_id": "E018-original-tenview-v1",
+      "shared_view_extraction_seconds": 546.4697610000148,
+      "val_accuracy": 0.8893058161350844,
+      "val_examples": 1066,
+      "val_loss": 0.3606976604802182,
+      "views_at_inference": 10
+    }
+  },
+  "test_inference_performed": false
+}
