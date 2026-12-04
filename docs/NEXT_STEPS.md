@@ -47,8 +47,8 @@ The deeper-training and higher-resolution paths had separate conditional queues.
 | --- | --- | --- | --- |
 | Earlier ConvNeXt activation caches | E035 | Allow more encoder layers to train | Later conditional step; not started |
 | Deeper ConvNeXt fine-tuning | E036 | Adapt the last six stage-2 blocks, stage 3 and scene head | Later conditional step; not started |
-| Official 384-pixel ConvNeXt-Base initialization | E045 | Improve spatial features with the same architecture | Reauthorized; first candidate |
-| Linear SVM on the new features | E046 | Select regularization and scaling using fitting-only CV | Reauthorized after E045 |
+| Official 384-pixel ConvNeXt-Base initialization | E045 | Improve spatial features with the same architecture | Verified: 950/1,066 = 89.12%; not a new best |
+| Linear SVM on the new features | E046 | Select regularization and scaling using fitting-only CV | Running on completed E045 features |
 | Five-model category-weighted ensemble | E047 | Add the new SVM to E037's four members | Reauthorized conditionally on fitting evidence |
 | Calibrated three-crop combination | E042; retry E048 | Combine existing confidence calibration and crop views | Retry completed: 90.62%/90.43% validation; no improvement |
 

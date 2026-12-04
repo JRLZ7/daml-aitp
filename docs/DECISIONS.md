@@ -1372,3 +1372,9 @@ releases it at controller exit/stop authorization, allows display/manual sleep,
 and does not change the persistent power profile. Native API activation
 succeeded; no startup service/scheduled task is installed. This supports the
 authorized long CPU pipeline without changing any model or selection rule.
+
+D-R001 E045 completed/verified:950/1066, selected head epoch23/30, frozen encoder
+unchanged. Actual-image reload matches all labels, max difference1.36e-6. This
+beats the original frozen head947 by3 but not the current ensemble966. No new
+test score. E046 now performs the predeclared six-setting fitting-CV comparison
+on these frozen features; no additional representation change or grid expansion.

@@ -253,3 +253,8 @@ Independent optional E048 calibrated-context retry completed while E045 extracts
 features:966temperature-only/964temperature+global, verified with zero difference
 on source-bound actual-image outputs. No improvement over E037; calibration
 retry is finished. Continue the384 representation/SVM sequence.
+
+E045 completed and verified950/1066 at epoch23, frozen encoder unchanged and
+all fresh-image labels match. Current ensemble966 remains best. E046 fitting-CV
+SVM is running on the completed384 feature cache, using the same six candidates
+and exact folds established before execution. No test-score claim.
