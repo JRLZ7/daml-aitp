@@ -1349,3 +1349,14 @@ saved outputs in independently modified01_data_exploration.ipynb. Preserve those
 unrelated notebook edits and exclude them from this commit. No real deeper run
 or restart has been performed. Software/source signatures are pinned as well as
 the recipe and data inputs.
+
+## D-R003 - Complete the independent calibrated-context retry
+
+2026-12-04. E048-calibrated-context-retry-v2 is a fresh-ID retry of E042 under
+Spencer's resumed NEXT_STEPS instruction. Correct both reference_predictions
+and reference_run to E043 weighted; retain all E041 fitted parameters and the
+original per-view-normalize/three-view-average computation. Preserve the failed
+E042 record. No new fitting or encoder pass; source-bound actual image outputs
+are reused. CPU1 allows this optional array-only check alongside E045 without
+changing the heavy-job sequence. Both predeclared variants reported, gains
+unknown. No test-score fitting, new architectures or external submission.
