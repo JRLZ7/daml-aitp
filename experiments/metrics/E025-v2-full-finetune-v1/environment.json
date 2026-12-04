@@ -1,0 +1,17 @@
+{
+  "amp_used": false,
+  "command": [
+    "/Users/jasonzhou/Documents/Github/daml-aitp/src/adapt.py",
+    "--config",
+    "configs/convnextv2_finetune.yaml",
+    "--owner",
+    "Codex (AI-assisted local execution)",
+    "--device",
+    "mps"
+  ],
+  "cuda_runtime": null,
+  "device": "mps",
+  "gpu": null,
+  "python": "3.11.9 (main, Apr  2 2024, 08:25:04) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "torch": "2.15.0"
+}

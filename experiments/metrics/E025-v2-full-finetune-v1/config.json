@@ -1,0 +1,50 @@
+{
+  "augmentation": {
+    "color_jitter": {
+      "brightness": 0.15,
+      "contrast": 0.15,
+      "hue": 0.02,
+      "saturation": 0.1
+    },
+    "horizontal_flip": 0.5,
+    "input_size": 224,
+    "ratio": [
+      0.8,
+      1.25
+    ],
+    "scale": [
+      0.7,
+      1.0
+    ]
+  },
+  "data": {
+    "directory": "data/raw",
+    "split_directory": "splits"
+  },
+  "diagnostic_smoke_only": false,
+  "experiment": {
+    "decision_id": "D-E025",
+    "hypothesis": "Full V2 image representation adaptation improves over matched head-only",
+    "reference_run": "E021-convnextv2-frozen-v1",
+    "source_architecture": "convnextv2_base",
+    "source_checkpoint": "outputs/E021-convnextv2-frozen-v1/best.pt",
+    "source_checkpoint_sha256": "b0884764da64382568404e178c1118c9f0d5c8e8c5e4e03b8da886bad2e7204a",
+    "source_identifier": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+    "suite_id": "E025-v2-full-finetune-v1"
+  },
+  "training": {
+    "accumulation_steps": 8,
+    "backbone_lr": 1e-05,
+    "batch_size": 4,
+    "cpu_threads": 4,
+    "cuda_amp": true,
+    "device": "mps",
+    "epochs": 3,
+    "gradient_clip": 1.0,
+    "head_lr": 0.0001,
+    "label_smoothing": 0.1,
+    "scope": "full",
+    "seed": 42,
+    "weight_decay": 0.01
+  }
+}

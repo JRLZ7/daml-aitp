@@ -612,3 +612,21 @@ their checksum, the selected CSV and Kaggle submission ID in the Gradescope pack
 Codex implemented and ran these view, fresh-head confirmation, V2 and final-data
 refit experiments under Jason's direction. Team members must review the methods
 and update their actual contribution records.
+
+
+## Further experiments — battery interruption
+
+E023 tested four nonlinear/fused-feature SVMs; all regressed (89.59–89.87%)
+against V2 linear90.43%. The conditional confirmation was skipped.
+E025 V2 full fine-tuning is implemented in `src.adapt` using
+`configs/convnextv2_finetune.yaml`:224 training crops,384 squash validation,
+matched head-only control,three fixed epochs. Real-image Mac diagnostics and
+saved-weight reload checks passed; CUDA remains unverified.
+
+The full suite was deliberately stopped for battery after control epoch1
+(89.12%); full treatment has not started. No new accuracy gain or replacement
+CSV. S003 remains the current candidate. Read its E025 note before restarting.
+Use a new suite ID and corresponding pre-run note; incomplete outputs are retained.
+The required parent is the validation-safe E021 checkpoint (SHA256 in config),
+which Jason must share privately. Do not use all-data S003 for a validation
+experiment or use the S002 installer to overwrite a different checkpoint.

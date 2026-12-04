@@ -35,3 +35,23 @@ reload for both saved heads. Report parent/control/treatment paired outcomes and
 all epochs including negative results. Confirmation, all-data refit and test
 predictions require separate recorded decisions; do not promote automatically
 from a small original-fold gain. CUDA/AMP remain unverified until actually run.
+
+## Battery interruption — 2026-12-03
+
+User asked to finish the current test and stop for battery. Stopped by SIGINT
+immediately after first control-epoch validation/checkpoint, during the first
+forward batch of epoch2 before a new optimizer update. Saved epoch1 weights and
+validation artifacts are complete. Control epoch1:950/1066 (89.1182%), below
+parent964. This is an incomplete three-epoch comparison, not a selected final
+result. Full treatment never started; no gain or model promotion. Registry
+status failed denotes deliberate user interruption, not a numerical failure.
+All1066 saved head/cache labels reproduce on CPU, encoder still frozen; no new
+independent full-image reload was run for this interrupted checkpoint.
+
+Earlier16+16 diagnostic completed full-network real-image backpropagation and
+independent saved-weight image checks for both arms, matching augmentation
+hashes and actual parameter changes. Diagnostic scores are not accuracy evidence.
+31 unit tests passed. Source3075f02, clean at launch. Codex implemented/executed.
+Resume only when charged, reserve new IDs/notes and rerun both arms from E021;
+optimizer state is not saved, so model-only continuation is a different trajectory.
+S003 unchanged; no test inference or upload in this work.

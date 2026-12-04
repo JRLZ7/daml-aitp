@@ -726,3 +726,13 @@ from a small original-fold gain. CUDA/AMP remain unverified until actually run.
 All RBF variants regressed:958,956,955,955 correct versus linear V2 964.
 Saved-estimator parity and convergence passed. E024 skipped as predeclared.
 Do not adopt or expand the grid. E025 separately tests full encoder adaptation.
+
+
+### D-E025 interruption
+
+User stopped for battery after first head-control validation. Preserve the
+incomplete run and saved checkpoint; register user-interrupted status as failed
+with no final score. Partial950/1066 regresses versus964; full treatment unrun.
+Diagnostic backpropagation/reload and31 tests pass. No new accuracy claim.
+Restart both conditions with new IDs from E021 when charged; optimizer state
+was not saved. S003 remains current. See run note/compact interruption evidence.
