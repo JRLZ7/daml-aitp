@@ -1,0 +1,34 @@
+{
+  "control": {
+    "C": 100.0,
+    "candidate": "E019-feature-fusion-v1-control-C100",
+    "checkpoint": "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E019-feature-fusion-v1\\control-best.pt",
+    "converged": true,
+    "correct": 947,
+    "iterations": [
+      50
+    ],
+    "sha256": "9f0aa5ec063732bb8fa5192b744b12d83477c9a913530e18fc5242cdd88477cd",
+    "train_accuracy": 1.0,
+    "val_accuracy": 0.8883677298311444,
+    "val_examples": 1066,
+    "val_log_loss": 0.38713053260722236,
+    "warnings": []
+  },
+  "fusion": {
+    "C": 100.0,
+    "candidate": "E019-feature-fusion-v1-fusion-C100",
+    "checkpoint": "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E019-feature-fusion-v1\\fusion-best.pt",
+    "converged": true,
+    "correct": 948,
+    "iterations": [
+      41
+    ],
+    "sha256": "2ae1076cc42e480a99a19971a763f6582a267203bf79662b4ad351b300b182dc",
+    "train_accuracy": 1.0,
+    "val_accuracy": 0.8893058161350844,
+    "val_examples": 1066,
+    "val_log_loss": 0.3610150885255424,
+    "warnings": []
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "authorized_substitution": false,
+  "backend": "timm",
+  "documentation": "https://huggingface.co/timm/tf_efficientnetv2_m.in21k_ft_in1k/blob/631698f40fee81ab20478c0724337f1b21c06b28/README.md",
+  "file_sha256": {
+    "README.md": "0d2fb05d1c54e6aa407cb09644efbd1823420fb529cbeec18d0340e3c18fa0e4",
+    "config.json": "9f648526bdc9f3da7529bc5e2d19351315731d7d04c784f4b36d3c127c0dcc74"
+  },
+  "identifier": "tf_efficientnetv2_m.in21k_ft_in1k",
+  "model_config": {
+    "architecture": "tf_efficientnetv2_m",
+    "num_classes": 1000,
+    "num_features": 1280,
+    "pretrained_cfg": {
+      "classifier": "classifier",
+      "crop_mode": "squash",
+      "crop_pct": 1.0,
+      "custom_load": false,
+      "first_conv": "conv_stem",
+      "fixed_input_size": false,
+      "input_size": [
+        3,
+        384,
+        384
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "num_classes": 1000,
+      "pool_size": [
+        12,
+        12
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "tag": "in21k_ft_in1k",
+      "test_input_size": [
+        3,
+        480,
+        480
+      ]
+    }
+  },
+  "name": "EfficientNetV2",
+  "requested_identifier": "tf_efficientnetv2_m.in21k_ft_in1k",
+  "reviewed_on": "2026-12-03",
+  "revision": "631698f40fee81ab20478c0724337f1b21c06b28",
+  "slug": "efficientnetv2",
+  "status": "approved",
+  "training_dataset": "ImageNet-21k pretraining; ImageNet-1k fine-tuning",
+  "weights_file": "model.safetensors"
+}

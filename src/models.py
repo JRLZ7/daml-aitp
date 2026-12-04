@@ -30,6 +30,15 @@ class SceneClassifier(nn.Module):
 def load_checkpoint(path, device):
     checkpoint = torch.load(path, map_location='cpu', weights_only=True)
     architecture = checkpoint['architecture']
+    backend = checkpoint.get('backend')
+    if backend in ('timm', 'torchvision_shufflenet'):
+        if len(checkpoint['classes']) != len(set(checkpoint['classes'])):
+            raise ValueError('Checkpoint has duplicate class labels')
+        if backend == 'timm':
+            from .timm_models import restore
+        else:
+            from .torchvision_backbones import restore
+        return restore(checkpoint, device)
     if architecture == 'resnet18':
         classes = checkpoint['class_names']
         if len(classes) != len(set(classes)):
@@ -52,7 +61,7 @@ def load_checkpoint(path, device):
                       'pretrained_weights': 'ResNet18_Weights.IMAGENET1K_V1'}
         model.to(device).eval()
         return model, transform, checkpoint
-    if architecture in ('convnext_base', 'deit3_base_patch16_384'):
+    if architecture in ('convnext_base', 'deit3_base_patch16_384', 'convnextv2_base'):
         if len(checkpoint['classes']) != len(set(checkpoint['classes'])):
             raise ValueError('Checkpoint has duplicate class labels')
         from .timm_models import restore

@@ -1,0 +1,42 @@
+{
+  "best_epoch": 30,
+  "checkpoint_sha256": "624c90ead5a497f6efa339cbebcd57522c61ace2c271b0123c2dc001aa8e8e49",
+  "correct": 655,
+  "encoder_verification": {
+    "final_sha256": "2eefec01ff2f7669bc7c50a0fb923446521a4dcd964fe0c6d19a49dcab9b245a",
+    "initial_sha256": "2eefec01ff2f7669bc7c50a0fb923446521a4dcd964fe0c6d19a49dcab9b245a",
+    "unchanged": true
+  },
+  "epochs": 30,
+  "feature_device": "cpu",
+  "feature_extraction_seconds": 49.478251699823886,
+  "head_device": "cpu",
+  "head_training_seconds": 1.6316273000556976,
+  "preprocessing": {
+    "antialias": true,
+    "center_crop": [
+      224
+    ],
+    "interpolation": "bilinear",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "policy": "pretrained_weights_transforms",
+    "resize_shorter_edge": [
+      256
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "pretrained_sha256": "5666bf0f80d1e7f8fb61f6a65742b9c27c37f3208c1f087cdcd7c1ec1aa8b848",
+  "pretrained_source": "https://download.pytorch.org/models/shufflenetv2_x1-5666bf0f80.pth",
+  "train_accuracy": 0.7385590076446533,
+  "val_accuracy": 0.6144465290806754,
+  "val_examples": 1066,
+  "val_loss": 2.507124900817871
+}

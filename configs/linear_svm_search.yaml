@@ -1,0 +1,14 @@
+data:
+  directory: data
+  split_directory: splits
+component:
+  checkpoint: outputs/E015-convnext-independent-v1-control/best.pt
+  cache_directory: outputs/E015-convnext-independent-v1
+  cache_format: split_pooled
+reference_predictions: outputs/E020-classifier-screen-v1/E020-classifier-screen-v1-linear_svm/val_predictions.csv
+seed: 42
+cpu_threads: 4
+folds: 3
+C_values: [0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0]
+scaling: [none, standardize_l2]
+class_weights: [null, balanced]

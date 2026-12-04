@@ -13,7 +13,25 @@ from .common import sha256
 SOURCES = {
     'convnext_base.fb_in22k_ft_in1k': '67758fcbcf9f007ec7630bf8636b74a8f24e52a0',
     'deit3_base_patch16_384.fb_in22k_ft_in1k': 'fbeda0e6c195155f112433b11c7374d91e25d695',
+    'convnextv2_base.fcmae_ft_in22k_in1k': '9e250ed8f88b436472d2b24af26f82a8aa8c719d',
 }
+TRAINING_DATASETS = {
+    'convnext_base.fb_in22k_ft_in1k': 'ImageNet-22k pretraining; ImageNet-1k fine-tuning',
+    'deit3_base_patch16_384.fb_in22k_ft_in1k': 'ImageNet-22k pretraining; ImageNet-1k fine-tuning',
+    'convnextv2_base.fcmae_ft_in22k_in1k': 'ImageNet-1k FCMAE pretraining; ImageNet-22k then ImageNet-1k fine-tuning',
+}
+SOURCE_DETAILS = {}
+_catalog = Path(__file__).resolve().parents[1] / 'configs/backbone_sources.json'
+if _catalog.is_file():
+    for _entry in json.loads(_catalog.read_text(encoding='utf-8')):
+        if _entry.get('backend') != 'timm' or _entry.get('status') != 'approved':
+            continue
+        _identifier = _entry['identifier']
+        if _identifier in SOURCES and SOURCES[_identifier] != _entry['revision']:
+            raise ValueError('Catalog may not replace an existing pinned source revision')
+        SOURCES[_identifier] = _entry['revision']
+        TRAINING_DATASETS[_identifier] = _entry['training_dataset']
+        SOURCE_DETAILS[_identifier] = _entry
 TIMM_VERSION = '1.0.22'
 
 
@@ -46,12 +64,20 @@ class TimmSceneClassifier(nn.Module):
         architecture = identifier.split('.')[0]
         if model_config['architecture'] != architecture or model_config['num_classes'] != 1000:
             raise ValueError('Model configuration does not match the pinned ImageNet source')
+        model_args = model_config.get('model_args', {})
+        if {'pretrained', 'pretrained_cfg', 'checkpoint_path', 'cache_dir'} & set(model_args):
+            raise ValueError('Model arguments may not override offline/source loading')
         self.encoder = library().create_model(
-            identifier, pretrained=False, pretrained_cfg=model_config['pretrained_cfg'])
-        if self.encoder.num_features != model_config['num_features']:
+            identifier, pretrained=False, pretrained_cfg=model_config['pretrained_cfg'], **model_args)
+        feature_size = self.encoder.num_features
+        if architecture in ('mobilenetv4_conv_small', 'vgg16'):
+            # These retain a pretrained projection between the convolutional
+            # features and the final ImageNet classifier.
+            feature_size = self.encoder.get_classifier().in_features
+        if model_config['num_features'] not in (self.encoder.num_features, feature_size):
             raise ValueError('Encoder feature dimensions differ from checkpoint configuration')
         self.encoder.reset_classifier(0)
-        self.head = nn.Linear(self.encoder.num_features, num_classes)
+        self.head = nn.Linear(feature_size, num_classes)
 
     def forward(self, images):
         return self.head(self.encoder(images))
@@ -74,11 +100,22 @@ def prepare_model(identifier, num_classes):
     files = {name: Path(hf_hub_download(repo_id, name, revision=revision))
              for name in ('config.json', 'model.safetensors', 'README.md')}
     model_config = json.loads(files['config.json'].read_text())
+    expected_hashes = SOURCE_DETAILS.get(identifier, {}).get('file_sha256', {})
+    for name in ('config.json', 'README.md'):
+        if name in expected_hashes and sha256(files[name]) != expected_hashes[name]:
+            raise ValueError(f'Pinned {name} differs from audited source hash')
     model = TimmSceneClassifier(identifier, model_config, num_classes)
     # Load the original 1000-way model strictly before removing its classifier.
     original = library().create_model(
-        identifier, pretrained=False, pretrained_cfg=model_config['pretrained_cfg'])
-    original.load_state_dict(load_file(str(files['model.safetensors'])), strict=True)
+        identifier, pretrained=False, pretrained_cfg=model_config['pretrained_cfg'],
+        **model_config.get('model_args', {}))
+    state = load_file(str(files['model.safetensors']))
+    compatibility = 'none'
+    if identifier.startswith('swinv2_'):
+        from timm.models.swin_transformer_v2 import checkpoint_filter_fn
+        state = checkpoint_filter_fn(state, original)
+        compatibility = 'timm.models.swin_transformer_v2.checkpoint_filter_fn'
+    original.load_state_dict(state, strict=True)
     original.reset_classifier(0)
     model.encoder.load_state_dict(original.state_dict(), strict=True)
     del original
@@ -87,10 +124,11 @@ def prepare_model(identifier, num_classes):
         'identifier': identifier, 'revision': revision,
         'url': f'https://huggingface.co/{repo_id}/blob/{revision}/model.safetensors',
         'documentation': f'https://huggingface.co/{repo_id}/blob/{revision}/README.md',
-        'training_dataset': 'ImageNet-22k pretraining; ImageNet-1k fine-tuning',
+        'training_dataset': TRAINING_DATASETS[identifier],
         'sha256': sha256(files['model.safetensors']),
         'file_sha256': {name: sha256(path) for name, path in files.items()},
         'model_config': model_config, 'timm_version': TIMM_VERSION,
+        'checkpoint_filter': compatibility,
         'transforms': repr(transform), 'preprocessing': preprocessing,
     }
     return model, transform, preprocessing, source

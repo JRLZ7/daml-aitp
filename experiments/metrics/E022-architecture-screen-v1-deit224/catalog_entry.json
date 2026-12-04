@@ -1,0 +1,51 @@
+{
+  "authorized_substitution": false,
+  "backend": "timm",
+  "documentation": "https://huggingface.co/timm/deit3_base_patch16_224.fb_in1k/blob/19c7b54db6681c96466eaa67507afba7cf8db449/README.md",
+  "file_sha256": {
+    "README.md": "2b871d27ece922a7ee6e9d17f30c2e48faf8d6ab300b3239792fd4117b48757f",
+    "config.json": "833769af4b946494f5547199bb134ce6298659b459255d808ef4c72546740a61"
+  },
+  "identifier": "deit3_base_patch16_224.fb_in1k",
+  "model_config": {
+    "architecture": "deit3_base_patch16_224",
+    "global_pool": "token",
+    "num_classes": 1000,
+    "num_features": 768,
+    "pretrained_cfg": {
+      "classifier": "head",
+      "crop_mode": "center",
+      "crop_pct": 0.9,
+      "custom_load": false,
+      "first_conv": "patch_embed.proj",
+      "fixed_input_size": true,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "num_classes": 1000,
+      "pool_size": null,
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tag": "fb_in1k"
+    }
+  },
+  "name": "DeiT III 224",
+  "requested_identifier": "deit3_base_patch16_224.fb_in1k",
+  "reviewed_on": "2026-12-03",
+  "revision": "19c7b54db6681c96466eaa67507afba7cf8db449",
+  "slug": "deit224",
+  "status": "approved",
+  "training_dataset": "ImageNet-1k",
+  "weights_file": "model.safetensors"
+}

@@ -1,0 +1,24 @@
+{
+  "bundle_sha256": "25e9edd5baf099d94f75c54a78757f8c49ed21159a3ca885d519894a183e1bfe",
+  "candidate": "E020-classifier-screen-v1-linear_svm",
+  "classifier": "linear_svm",
+  "correct": 951,
+  "paired_vs_frozen_control": {
+    "accuracy_difference": 0.00375234521575985,
+    "corrected": 20,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.0075046904315197,
+      0.0150093808630394
+    ],
+    "net_correct": 4,
+    "prediction_disagreements": 45,
+    "regressed": 16,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "round_trip_max_probability_difference": 0.0,
+  "train_accuracy": 0.9889697254165689,
+  "val_accuracy": 0.8921200750469043,
+  "val_examples": 1066,
+  "val_log_loss": 0.4185465640607167,
+  "warnings": []
+}

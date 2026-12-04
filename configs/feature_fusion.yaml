@@ -1,0 +1,19 @@
+# E019: fixed CPU-feasible feature-level comparison; no new backbone extraction.
+data:
+  directory: data
+  split_directory: splits
+components:
+  - checkpoint: outputs/E015-convnext-independent-v1-control/best.pt
+    cache_directory: outputs/E015-convnext-independent-v1
+    cache_format: split_pooled
+  - checkpoint: outputs/E017-deit3-independent-v1/best.pt
+    cache_directory: outputs/E017-deit3-independent-v1
+    cache_format: features_pt
+head:
+  C_values: [1.0, 10.0, 100.0]
+  max_iter: 2000
+  tol: 0.0001
+  seed: 42
+  cpu_threads: 4
+  normalization: per_image_per_component_l2
+  selection: accuracy_then_log_loss_then_smaller_C

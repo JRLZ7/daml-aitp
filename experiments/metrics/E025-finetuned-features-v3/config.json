@@ -1,0 +1,9 @@
+{
+  "activation_directory": "outputs\\E015-convnext-independent-v1",
+  "batch_size": 8,
+  "checkpoint": "outputs\\E015-convnext-independent-v1\\best.pt",
+  "cpu_threads": 4,
+  "data_dir": "data",
+  "owner": "Codex",
+  "run_id": "E025-finetuned-features-v3"
+}

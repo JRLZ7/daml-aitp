@@ -1,0 +1,14 @@
+{
+  "beats_historical_E013": true,
+  "best_epoch": 5,
+  "checkpoint_sha256": "2cd8dc0f3415d338b84f7085e363075831a576e0995996ea651245675c90cc16",
+  "control_accuracy": 0.8883677298311444,
+  "correct": 951,
+  "corrected": 14,
+  "frozen_prefix_unchanged": true,
+  "full_image_reload_labels_match": true,
+  "max_reload_probability_difference": 2.9790496847148518e-08,
+  "regressed": 10,
+  "val_accuracy": 0.8921200750469043,
+  "val_examples": 1066
+}

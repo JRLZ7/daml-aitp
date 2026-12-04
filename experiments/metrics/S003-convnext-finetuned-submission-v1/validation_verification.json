@@ -1,0 +1,8 @@
+{
+  "validation_correct": 950,
+  "validation_examples": 1066,
+  "all_labels_match": true,
+  "probabilities_finite": true,
+  "max_probability_difference": 0.0,
+  "checkpoint_sha256": "84b820559671c79364088d60169b803d9d313ff5d04b3f9dd98c1b7ff3901e0f"
+}

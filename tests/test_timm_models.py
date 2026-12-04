@@ -11,6 +11,29 @@ from src.timm_models import (SOURCES, TimmSceneClassifier, input_policy,
 
 
 class TimmCheckpointTests(unittest.TestCase):
+    def test_convnextv2_restores_offline_with_its_pinned_source_and_policy(self):
+        identifier = 'convnextv2_base.fcmae_ft_in22k_in1k'
+        config = {'architecture': 'convnextv2_base', 'num_classes': 1000,
+                  'num_features': 1024,
+                  'pretrained_cfg': {'input_size': [3, 224, 224],
+                                     'test_input_size': [3, 288, 288],
+                                     'interpolation': 'bicubic', 'crop_pct': .875,
+                                     'test_crop_pct': 1., 'crop_mode': 'center',
+                                     'mean': [.485, .456, .406], 'std': [.229, .224, .225]}}
+        torch.set_num_threads(2)
+        model = TimmSceneClassifier(identifier, config, 2)
+        transform, spec = input_policy(model)
+        checkpoint = {'architecture': 'convnextv2_base', 'classes': ['a', 'b'],
+                      'pretrained_weights': identifier, 'preprocessing': spec,
+                      'state_dict': model.state_dict(),
+                      'pretrained_source': {'identifier': identifier,
+                                           'revision': SOURCES[identifier], 'model_config': config}}
+        with patch('huggingface_hub.hf_hub_download', side_effect=AssertionError('network')):
+            loaded, restored, _ = restore(checkpoint, torch.device('cpu'))
+        self.assertEqual(state_digest(model), state_digest(loaded))
+        picture = Image.new('RGB', (333, 190), 'gray')
+        self.assertTrue(torch.equal(transform(picture), restored(picture)))
+
     def test_saved_policy_matches_published_transform_and_rejects_changes(self):
         # Exercise real timm construction/transforms without a network download.
         identifier = 'convnext_base.fb_in22k_ft_in1k'

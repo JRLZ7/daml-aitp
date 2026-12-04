@@ -1,0 +1,7 @@
+run_id,representation,val_accuracy,correct,val_examples,C,val_log_loss,train_accuracy,converged,warnings,iterations
+E019-feature-fusion-v1-control-C1,control,0.8771106941838649,935,1066,1.0,0.7779386641946644,0.9317061722600328,True,[],[22]
+E019-feature-fusion-v1-control-C10,control,0.8874296435272045,946,1066,10.0,0.42049179919019314,0.9901431588828914,True,[],[39]
+E019-feature-fusion-v1-control-C100,control,0.8883677298311444,947,1066,100.0,0.38713053260722236,1.0,True,[],[50]
+E019-feature-fusion-v1-fusion-C1,fusion,0.8761726078799249,934,1066,1.0,0.5874211136293221,0.9483689274818118,True,[],[25]
+E019-feature-fusion-v1-fusion-C10,fusion,0.8855534709193246,944,1066,10.0,0.37380970107934874,0.997653133067355,True,[],[46]
+E019-feature-fusion-v1-fusion-C100,fusion,0.8893058161350844,948,1066,100.0,0.3610150885255424,1.0,True,[],[41]

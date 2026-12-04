@@ -310,6 +310,77 @@ inference command, checksums, and local weight path. Upload this CSV to Kaggle,
 then retain the actual submission ID/timestamp and score. Upload and final
 submission selection have not been verified. Trained weights remain local.
 
+The separately requested fine-tuned candidate is archived at
+[`submissions/final/convnext_finetuned_E015_epoch3_S003.csv`](submissions/final/convnext_finetuned_E015_epoch3_S003.csv).
+It uses a fixed independent ConvNeXt fine-tuning epoch-3 snapshot with **89.12%
+local validation** (950/1,066), verified full-image reload, and 1,340 test
+predictions in sample order. See [S003 provenance](experiments/notes/S003-convnext-finetuned-submission-v1.md).
+Later E015 training results do not change this CSV. Its Kaggle score is unknown.
+
+## Independent ConvNeXt fine-tuning and validation ensembles
+
+The requested architecture screen uses the reviewed, pinned checkpoint catalog
+in `configs/backbone_sources.json`. E022 completed its bounded run; E023 is the
+separately authorized unlimited continuation. Preserve both suites' status files.
+For a new unlimited continuation (reserve a unique suite ID and pre-run note):
+
+```powershell
+.\.venv\Scripts\python.exe -u -m src.backbone_screen --suite-id YOUR_NEW_SUITE_ID --owner "YOUR NAME" --no-deadline --reuse-suite outputs/E022-architecture-screen-v1/status.json --cpu-threads 4 --batch-size 8
+```
+
+Use `--deadline 2026-12-03T20:00:00-05:00` instead of `--no-deadline` for an
+explicit bounded run. The scheduler reuses exact verified completed checkpoints,
+profiles remaining permitted identities, trains fixed frozen heads sequentially,
+and verifies each saved checkpoint on full validation images. Read `status.json`
+and `comparison.csv` in the suite output for actual outcomes; pending, failed,
+and provenance-deferred entries have no accuracy claim. BEiT remains deferred
+pending permission for its tokenizer provenance. A suite cannot overwrite itself.
+
+The new final-stage trainer starts from the pinned ImageNet source and does not
+need another teammate's scene checkpoint. It first trains an independent frozen
+head control, then fine-tunes only the final encoder stage and scene head:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.finetune --config configs/convnext_finetune.yaml --run-id YOUR_RUN_ID --owner "YOUR NAME"
+```
+
+Prepare notes for both `YOUR_RUN_ID` and `YOUR_RUN_ID-control` before executing.
+Use unique IDs; E015-convnext-independent-v1 is reserved. The committed config
+uses this Windows checkout's `data/` layout; set `data.directory` to `data/raw`
+on a machine with the canonical layout. The committed split and hashes still
+apply. Install requirements first. CPU execution caches roughly 3.5GB of float32
+frozen-stage activations under ignored outputs; this uses fixed deterministic
+288px views and does not implement random augmentation. The first invocation
+downloads the pinned ImageNet weights. Training runs 30 head epochs and 10
+final-stage epochs, records failures/results, and verifies full-image reload.
+The parent output holds the fine-tuned `best.pt`; the `-control` output retains
+the independent frozen model even if fine-tuning regresses. Both use the existing
+`src.evaluate` and `src.predict` interfaces. Compare their actual metrics before
+selecting either. A CPU run may take substantially longer than the earlier MPS runs.
+
+Verify that every tensor outside the final encoder stage and scene head stayed
+unchanged, and that the saved control head reproduces its cached probabilities:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.verify_finetune --control-dir outputs/YOUR_RUN_ID-control --run-dir outputs/YOUR_RUN_ID
+```
+
+This supplements the trainer's full-image fine-tuned checkpoint reload check.
+
+To evaluate a fixed equal-weight ensemble from **full** validation probabilities:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.ensemble --predictions outputs/MODEL_A/val_predictions.csv outputs/MODEL_B/val_predictions.csv --data-dir data --run-id YOUR_ENSEMBLE_ID --owner "YOUR NAME"
+```
+
+Create its pre-run note first. The first CSV is the paired-comparison reference.
+The command aligns IDs and class probability columns against the shared loader,
+validates labels and distributions, and writes the averaged probabilities,
+accuracy, log loss, and corrections/regressions. Compact archived CSVs containing
+only predicted labels and confidence are insufficient and are rejected. This
+is a validation-analysis command; it does not create a standalone ensemble model
+or a test submission. No new score is implied by implementing these paths.
+
 ## Compare center cropping with whole-image padding
 
 E011 keeps ResNet-50 frozen and repeats the E001 head recipe. It compares the

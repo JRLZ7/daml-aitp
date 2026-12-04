@@ -1,0 +1,26 @@
+# E015: independently reproduce a frozen head, then adapt only the final stage.
+project:
+  seed: 42
+data:
+  directory: data
+  split_directory: splits
+  batch_size: 8
+  num_workers: 0
+model:
+  architecture: convnext_base
+  pretrained_weights: convnext_base.fb_in22k_ft_in1k
+  preprocessing: timm_published_eval
+training:
+  device: auto
+  cpu_threads: 4
+  warmup_epochs: 30
+  warmup_learning_rate: 0.001
+  warmup_weight_decay: 0.0001
+  head_batch_size: 128
+  epochs: 10
+  encoder_learning_rate: 0.00001
+  head_learning_rate: 0.0001
+  weight_decay: 0.01
+experiment:
+  decision_id: D-E015
+  reference_run: E013-convnext-frozen-v1

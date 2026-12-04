@@ -1,0 +1,8 @@
+{
+  "all_validation_labels_match": true,
+  "validation_examples": 1066,
+  "max_probability_difference": 0.0,
+  "checkpoint_sha256": "25e9edd5baf099d94f75c54a78757f8c49ed21159a3ca885d519894a183e1bfe",
+  "cached_predictions_sha256": "481c1a7fb723b4851c9c380e316ca5ae25dd1db0e989243f7d6f8aa757c02610",
+  "full_image_predictions_sha256": "481c1a7fb723b4851c9c380e316ca5ae25dd1db0e989243f7d6f8aa757c02610"
+}

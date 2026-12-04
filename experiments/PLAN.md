@@ -1,5 +1,30 @@
 # Experiment plan
 
+## December 3 implementation queue
+
+E014-equal-ensemble-v1 tests equal E013 ConvNeXt/DeiT probability averaging.
+Local tracked CSVs contain only labels/confidence; the command must reject these
+and record a failure, rather than invent probabilities. Full source distributions
+are required to measure the ensemble. No weight search.
+
+E015-convnext-independent-v1 proceeds without Jason's checkpoints: pinned ImageNet
+ConvNeXt, independent E013-style frozen-head control, then 10 fixed epochs adapting
+the final encoder stage and head. Cache deterministic frozen-prefix activations
+for CPU execution. See D-E015, configs/convnext_finetune.yaml and both E015 notes.
+Keep the committed split and class order. These are planned comparisons; only
+executed outcomes belong in results.csv. Confirmation remains separate work.
+
+E016-local-equal-ensemble-v1 will average the E015 frozen control and fine-tuned
+probabilities 50/50 after both are available, regardless of their scores. This
+separate within-backbone comparison needs no Jason checkpoint; it does not claim
+to measure the unavailable ConvNeXt/DeiT ensemble. No weight tuning.
+
+E017-deit3-independent-v1 now recreates the missing frozen DeiT probabilities
+from the pinned ImageNet source using the fixed E013 head recipe. Two CPU threads
+limit contention with E015. E014-equal-ensemble-v3 will test the originally planned
+50/50 two-backbone average using this local reproduction and the independent
+ConvNeXt control, regardless of the reproduced DeiT score. See D-E017 and notes.
+
 This plan was drafted before the first model run. E001 and E009 are completed:
 see the [baseline](notes/E001-seed42-v1.md) and
 [regularization](notes/E009-regularization-v1.md) notes for measured results.

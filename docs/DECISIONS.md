@@ -464,3 +464,385 @@ remain cleared. This sync does not train or submit a new model.
   supplied; archive location does not imply final leaderboard selection.
 - Weights remain ignored locally; the final code package still needs an
   instructor-accessible copy/link. See the S002 note and metadata for provenance.
+
+## D-E014 / D-E015 — Ensemble and independently initialized final-stage adaptation
+
+- Date: 2026-12-03. Status: proposed/predeclared; no improvement measured yet.
+  Runs: E014-equal-ensemble-v1, E015-convnext-independent-v1 and its -control.
+- User authorized implementation and execution without Jason's scene checkpoints.
+  Best recorded reference remains E013 ConvNeXt 947/1066 (88.8368%). DeiT fixes
+  46 ConvNeXt errors but regresses 69. Test equal probability averaging first;
+  do not infer a gain from disagreement or reconstruct distributions from confidence.
+  The compact tracked CSVs lack probabilities; record a failed prerequisite check.
+- Independently download the same pinned ImageNet-only ConvNeXt source. Train a
+  fresh 30-epoch frozen linear head with the E013 recipe and retain it as a new
+  control, then adapt only encoder.stages[3] and the scene head for 10 epochs.
+  AdamW: encoder lr1e-5, head lr1e-4, decay0.01, batch8; validation selection
+  uses accuracy and earliest ties. These are untested settings, not measured gains.
+- Keep deterministic published 288px transforms, seed42, class order and shared
+  split. No augmentation or test inference. Cache float32 frozen stem/stages0-2
+  outputs on local disk; no stochastic frozen operations. Recompute the trainable
+  stage on every update; test logits/gradient equivalence and frozen-state equality.
+  This trades roughly 3.5GB disk for CPU time and limits the experiment to fixed views.
+- Alternatives: wait for Jason's trained head, full-network fine-tuning, broad
+  ensemble weight tuning, or new checkpoints. Independent warmup avoids the
+  unavailable head; partial adaptation bounds CPU cost and model search.
+- Evidence: E013 compact metrics and the two new pre-run notes/config. Save actual
+  environments, failures, full validation probabilities, histories, source hashes,
+  standalone checkpoints and full-image reload parity. Compare against both the
+  independent frozen control and historical E013; do not assume hardware parity.
+- Revisit after the fixed runs. Additional-split confirmation requires fresh heads
+  fit only on its fitting IDs. Keep the old submission available. Codex implements
+  and executes at Spencer's request; infer no other member contributions.
+- Windows execution prerequisite: core.autocrlf converted the two shared split ID
+  CSVs from committed LF to CRLF, breaking their recorded hashes before any model
+  ran. Enforce LF for these files in .gitattributes and restore their canonical
+  bytes. Metadata, ID membership/order and source manifests remain unchanged.
+  E014 v1 records this actual failed attempt; v2 retries after newline repair.
+- Predeclare E016-local-equal-ensemble-v1 before any E015 scores: evaluate equal
+  averaging of the independently trained frozen control and fine-tuned candidate
+  regardless of their individual scores. This produces a locally executable
+  within-backbone ensemble and does not replace or claim the missing E013 pair.
+  Correlated models may not help; retain the fixed weights and report both components.
+
+## D-E017 — Recreate the missing DeiT ensemble component locally
+
+- Date: 2026-12-03. Status: predeclared. Runs: E017-deit3-independent-v1 and
+  E014-equal-ensemble-v3. E015's independent frozen control already matches all
+  1,066 E013 ConvNeXt labels, but archived DeiT CSVs lack full probabilities.
+- Choice: rerun the exact pinned DeiT ImageNet source and fixed E013 frozen-head
+  recipe locally, then compute the originally planned 50/50 two-backbone ensemble.
+  This fulfills the requested ensemble without needing Jason's scene checkpoint.
+  No further architecture, weight or calibration search is introduced.
+- Use configs/deit3_local_frozen.yaml, committed split and class order. Two CPU
+  threads bound contention with the active four-thread E015 job; other head/model
+  settings match E013. Different hardware/library/resource settings may introduce
+  rounding differences; measure parity rather than assume it. Reserve unique IDs
+  and notes before parallel execution, with distinct output directories.
+- Alternatives: remain blocked on absent probabilities or evaluate only the
+  separate E016 within-backbone ensemble. Cost is another CPU feature-extraction
+  pass; existing ImageNet source/provenance and shared trainer avoid new machinery.
+- Evidence to retain: actual environment/source hashes, unchanged-encoder digest,
+  full validation distributions, full-image checkpoint reload and paired results.
+  Revisit only after this fixed reproduction/ensemble result; no gains assumed.
+  Codex runs at Spencer's request; retain original team code/source attribution.
+
+## D-E018 — Reassess a five-point target under a few-hour CPU budget
+
+- Date: 2026-12-03. Status: proposed/profile pending. User clarified CPU-only
+  compute and a few available hours. Treat +5% as five percentage points unless
+  corrected: 88.8368% -> at least 93.8368%, requiring 1001/1066 correct (54 more).
+  Do not promise this roughly 45% error reduction from the present evidence.
+- Current partial fixed-view fine-tuning has not beaten the frozen control after
+  two completed epochs. This is an interim observation, not the fixed-run outcome.
+  A higher-upside full-image recipe would use fresh training augmentation and
+  adapt the encoder; CPU cost must be measured before allocating the remaining time.
+- E018-cpu-profile-v1 measures full-network 224px training steps using fitting-only
+  samples and discards all fitted weights. No validation accuracy is claimed.
+  Keep deterministic 288px validation for any later actual training experiment.
+  Source model card uses 224px train/288px test; crop scale .7-1.0 preserves more
+  scene context than the generic aggressive crop default. Augmentation settings
+  are proposals, not evidence of a gain.
+- Also prepare feature-level fusion of existing independently extracted backbones
+  as a CPU-feasible candidate. It can learn a new joint classifier from richer
+  vectors than the two 67-way outputs, but might still fail to improve accuracy.
+  Freeze its candidate set and normalization before examining fusion scores.
+- Existing runs remain separate; preserve outcomes, checkpoints and source credit.
+  Revisit methods after the timing and fixed comparisons. Extra-split confirmation
+  remains necessary before claiming the reused validation gain generalizes.
+
+## D-S003 — Snapshot the 89% checkpoint for requested submission inference
+
+- Date: 2026-12-03. Status: authorized; verification pending.
+  Inference ID: S003-convnext-finetuned-submission-v1.
+- User requested a submission CSV from the approximately 89% model. Current E015
+  best is epoch 3, 950/1066 = 89.1182% local validation; the ten-epoch run continues.
+  Copy the current checkpoint and recorded validation predictions to a separate
+  immutable inference directory, then validate that snapshot before test inference.
+- Reason: an in-progress trainer can replace best.pt. A fixed source and checksum
+  make this specific submission reproducible without waiting for later epochs.
+  Alternative: wait for training completion; the user requested the current model.
+- Preserve saved class order, deterministic input policy, sample ID order/schema
+  and earlier submissions. Save full validation reload parity and artifact hashes.
+  No fitting or settings selection uses test data. Kaggle upload is not performed.
+- Revisit after the final E015 result only by creating a new inference artifact;
+  never relabel or replace S003 as if it came from a later checkpoint.
+
+### D-S003 outcome
+
+S003 completed with 1,340 format-validated predictions from the fixed epoch-3
+checkpoint (950/1066 validation, full-image reload exactly reproduces all labels
+and probabilities). The CSV and model snapshot hashes are in the S003 note and
+compact metadata. Earlier submission files remain unchanged. Task-owned training
+jobs were temporarily paused for CSV inference and resumed; retain that timing
+qualification in E015/E017 notes. No Kaggle upload or leaderboard result is claimed.
+
+## D-E019 — Learn a joint frozen-feature classifier within the CPU budget
+
+- Date: 2026-12-03. Status: predeclared. Run suite E019-feature-fusion-v1.
+- Choice: reuse the two independent frozen backbones' extracted features. Per-image
+  unit-L2-normalize each block, concatenate, fit a bounded three-C multinomial L2
+  classifier suite. Compare a similarly normalized ConvNeXt-only suite to separate
+  head/normalization changes from additional feature information. Exact settings
+  and six candidate IDs are in the note/config before any fusion result is seen.
+- Reason: richer joint features can support a new fitting-only decision boundary;
+  simple probability averaging has already discarded most embedding information.
+  This is a hypothesis, not evidence of a five-point gain. No normalization
+  statistics, coefficients or hyperparameters are fitted on test data.
+- Alternatives: full-network augmented CPU training or a larger backbone. The
+  E018 contended profile measured two timed 224px batch4 steps averaging 5.0444s,
+  projecting 89.62 training-only minutes/epoch before decoding/validation/I/O.
+  This is an approximate contended timing, not a dedicated-machine benchmark.
+  Feature fusion needs no further image pass for fitting and fits the few-hour budget.
+- Preserve class order, exact shared IDs and all outcomes. Export source checksums,
+  warning/convergence records, head parity and a standalone two-encoder checkpoint;
+  verify its actual full-image behavior before claiming a reproducible result.
+- Revisit after the fixed suite. ConvNeXt V2 Base is a potential later same-size
+  ImageNet-only candidate; it remains unmeasured in this checkout.
+  Codex implements at Spencer's request.
+
+## D-E020 — Compare different classifiers on the verified strong features
+
+- Date: 2026-12-03. Status: predeclared. Suite E020-classifier-screen-v1.
+  User explicitly requested multiple new models, including SVM, within the few-hour
+  CPU limit. Prioritize reusable cached features over another costly encoder pass.
+- Fit the six fixed recipes in the E020 note/config: linear/RBF SVM, ridge,
+  extra trees and two cosine KNN settings. The historical RGB-feature SVM is
+  preserved; this tests a different representation and does not overwrite it.
+- Per-image L2 normalization fits no validation statistics. Margin classifiers get
+  fitting-only three-fold sigmoid calibration so saved probabilities are genuine
+  calibrated outputs. Use the same shared fitting/validation IDs and class order.
+  No test data enters fitting, calibration or algorithm selection.
+- Motivation: nonlinear/local boundaries or different regularization may improve
+  generalization over the existing AdamW linear head. Some models may regress;
+  record them all. This is a bounded family comparison, not an open grid search.
+- Save exact source/feature hashes, environment, every outcome and warnings,
+  calibrated fold IDs, probabilities and serialization parity. Export a selected
+  standalone encoder/classifier bundle and verify full-image reload. Select by
+  accuracy, then log loss, then declaration order; compare with both the frozen
+  reference and final fine-tuning outcome. Do not promise five percentage points.
+- Alternatives: bigger encoders or long full-network training. Keep the already
+  running E015/E017 experiments; leave the proposed V2 screen unexecuted while
+  prioritizing this explicitly requested lower-cost comparison.
+
+## D-E021 — One newer backbone at comparable size
+
+- Date: 2026-12-03. Status: predeclared; E021-convnextv2-frozen-v1.
+  User asked whether to switch models and then explicitly requested multiple
+  different candidates. E020's six head recipes are already measured; add only
+  one same-sized backbone test if early CPU timing fits the remaining window.
+- Pin convnextv2_base.fcmae_ft_in22k_in1k to official Hub revision
+  9e250ed8f88b436472d2b24af26f82a8aa8c719d. The model card documents ImageNet-1k
+  FCMAE pretraining followed by ImageNet-22k/1k fine-tuning. Record provenance
+  per identifier; do not mislabel this as ordinary ImageNet-22k pretraining.
+- Keep the fixed E013 frozen-head recipe, shared split/class order, published
+  transforms and source hashes. This compares complete pretrained setups and
+  does not isolate architecture effects. No extra hyperparameter/view sweep.
+- Motivation: published V2 Base is 88.7M parameters/15.4GMAC at 224px, comparable
+  with existing Base (88.6M/15.4GMAC). ConvNeXt-Large is roughly 2.2x nominal
+  compute; avoid that larger CPU allocation. These are model-card costs, not
+  measured scene gains or CPU-runtime guarantees. Exact card:
+  https://huggingface.co/timm/convnextv2_base.fcmae_ft_in22k_in1k
+- Bound extraction to two CPU threads, inspect early ETA, and preserve any
+  resource failure. Require unchanged-encoder and full-image checkpoint checks.
+  Keep S003's requested epoch-3 submission unchanged. No +5-point improvement
+  is assumed. Revisit after the fixed result, within the few-hour compute budget.
+
+## D-E022 — Time-bounded screen of the user's twenty exact backbones
+
+- Date: 2026-12-03. Status: provenance audit/planned execution. User explicitly
+  requested the twenty identities in src/backbone_catalog.py and retained the
+  few-hour CPU limit. Run feasible candidates, not an unbounded all-night sweep.
+- Reuse only an exact existing checkpoint result. Treat the new 224px DeiT and
+  resnet50.a1 weights separately from prior same-family runs. Freeze the E013
+  head recipe, class order and shared split; retain published per-checkpoint input
+  transforms. Keep unavailable identifiers visible instead of replacing tags.
+- Fetch/hash official cards/configs and pin revisions before using weights. Review
+  full checkpoint provenance and distillation teachers where applicable. Unclear
+  provenance is a deferral, not evidence of course permission or a model failure.
+- Profile architecture forwards on fitting records before expensive downloads;
+  estimate extraction + full-image reload and preserve the remaining budget for
+  running E015/E017 and their comparisons. Use a safety margin. Completed runs get
+  real metrics and source/encoder/reload evidence; deferred runs have no scores.
+- Generalize saved backend metadata so timm ResNet50 cannot be confused with the
+  legacy Torchvision ResNet50 loader. Preserve original checkpoint compatibility.
+  Apply model_args from pinned configs for exact offline reconstruction and
+  explicitly identify the Torchvision ShuffleNet enum. Alternatives: overnight
+  all-twenty execution (declined by user) or only the old architectures.
+- E021 stays unexecuted/planned; prioritize the explicit requested catalog. No
+  guarantee of a five-point gain. Codex performs implementation and local execution
+  at Spencer's request; do not infer other member contributions.
+
+### 2026-12-03 measured update — E015 / E016
+
+E015 completed ten epochs and selected epoch 5: 951/1066 (89.2120%), versus
+947/1066 frozen. Independent state verification confirms all 311 frozen tensors
+unchanged; full-image reload preserves all validation predictions. E016's
+predeclared equal-weight control/fine-tuned ensemble scored 949/1066 (89.0244%).
+Keep the stronger single fine-tuned checkpoint: averaging did not improve it.
+These measurements do not support a five-percentage-point gain. Revisit ensembles
+with independently different encoders under E014/E017, without tuning E016 weights
+on this split. Codex executed and verified both; per-run notes and local artifacts
+contain the evidence. The immutable S003 epoch-3 submission remains unchanged.
+
+### 2026-12-03 measured screen update - E022
+
+The bounded screen exited before 20:00 with no Python workers left. Four new models completed and passed full-image reload (946, 859, 818 and 655 correct out of 1066); none exceeded the independently verified ConvNeXt frozen control (947) or fine-tuned/SVM candidates (951). Eleven time deferrals, one provenance deferral and three compatibility failures are explicit in experiments/metrics/E022-architecture-screen-v1/status.json. Preserve those failures rather than infer model quality. Revisit Swin attention-buffer filtering and MobileNet/VGG feature adapters in separate documented retries if authorized time is available. Codex performed this implementation and execution; source cards/configs were audited before weights were fitted.
+
+## D-E023 - Complete the remaining requested backbones without a deadline
+
+2026-12-03, proposed execution. Spencer explicitly removed the CPU time limit.
+Run E023-architecture-completion-v1 sequentially, preserving E022 history and
+reusing only exact completed identities with checked checkpoint hashes and reload
+verification. Retry its three compatibility failures under new IDs; do not assign
+accuracy to failed profiles. Keep the committed split, 30 fixed head epochs,
+published input policies, seed and permitted checkpoint revisions unchanged.
+Use four CPU threads and batch eight; no Jason-trained checkpoints or test fitting.
+No measured gains are claimed before runs. Codex implements, executes and verifies.
+
+The adapter now takes the pooled classifier input width from get_classifier().in_features:
+MobileNet's backbone num_features differs from its final pre-logit width, while
+VGG's published width describes its retained 4096-dimensional pre-logits rather
+than its 512 convolution channels. Validate the config against either documented
+width and verify actual pooled outputs; retain all pretrained pre-logit layers.
+For Swin V2 use its pinned timm version's official checkpoint_filter_fn, followed
+by strict full ImageNet state loading. This regenerates nonpersistent attention
+buffers and applies official key compatibility; learned tensors must still load.
+Alternatives rejected: strict=False, arbitrary dropping of mismatched learned
+weights, fabricated far-future deadlines, or silently rerunning completed models.
+Verify model outputs and offline checkpoint restoration before the full screen.
+BEiT remains deferred pending explicit course permission for tokenizer provenance.
+Revisit any remaining runtime failure individually with its traceback preserved.
+
+D-E023 implementation qualification: use get_classifier().in_features only for the two affected MobileNetV4/VGG families; all other adapters retain their existing num_features behavior, including dual distillation heads. All eighteen approved timm identities passed real untrained image-forward shape checks (one fitting-sized synthetic image each, no accuracy claim). Swin's actual pinned ImageNet safetensors loaded strictly after the official filter and produced finite outputs. Original 36 tests passed; projected-width regression coverage was added before execution.
+
+2026-12-03 D-E023 clarification: Spencer confirmed no explicit BEiT tokenizer permission and requested leaving BEiT deferred. Complete the other approved catalog entries without a deadline.
+
+## D-E024 - Prioritize fitting-only linear-SVM settings search
+
+2026-12-03, proposed/unmeasured. Spencer requested pausing remaining backbones
+after ResNeXt, searching better linear-SVM settings, then resuming backbones.
+A PID/create-time-guarded one-use monitor will suspend only the E023 worker once
+ResNeXt's full-image verification exists; preserve in-memory scheduler state and
+resume the same guarded worker after SVM fitting and full-image verification.
+
+Use verified E015 frozen ConvNeXt fitting features, committed split and classes.
+Predeclare C=[0.03,0.1,0.3,1,3,10,30], class_weight=[None,balanced], and either
+existing per-image L2 features or fitting-only StandardScaler followed by L2.
+Evaluate all 28 settings with three stratified fitting-only folds (seed 42),
+record every fold and convergence warning, exclude unconverged settings. Select
+highest pooled fitting-CV accuracy, ties smaller C then no extra scaling then
+unweighted classes. Fit sigmoid calibration for the selected pipeline using only
+fitting folds (three folds, ensemble=False); evaluate the main validation once.
+This limits further selection on the repeatedly inspected validation split.
+Alternative: choose the best of 28 main-validation scores (rejected for additional
+selection bias); merely rerunning the same C=1 setting was declined by Spencer.
+Save a standalone compatible encoder/SVM bundle, round-trip and full-image parity,
+actual code/source hashes, CV IDs and results. No test fitting/inference, no
+promised gain over E020's 951/1066. Codex implements, executes and verifies.
+Revisit preprocessing or representations only as a separately recorded experiment.
+## D-E025 - Train the SVM on the independently fine-tuned encoder features
+
+2026-12-03, proposed/unmeasured. Spencer explicitly requested this follow-up after
+E024's fitting-CV-selected settings scored 950/1066, versus E020's 951. Keep E023
+paused until this SVM phase and verification complete, then resume remaining
+backbones. E025-finetuned-features-v1 extracts new pooled features from the saved
+E015 epoch-5 encoder. Reuse original float32 activations only after checking the
+exact frozen-prefix digest, classes, shared split, input policy and source, all
+IDs/targets, and sampled full-image prefix parity. Run the fine-tuned final stage
+and its pooling in eval mode; do not reuse original ImageNet pooled features.
+Check cached fine-tuned scene-head predictions against E015 validation outputs;
+bind the new feature file to the exact fine-tuned checkpoint SHA256. No encoder
+retraining, random augmentation, Jason-trained checkpoint or test fitting.
+
+E026-finetuned-linear-svm-search-v1 repeats the same predeclared 28-setting,
+fitting-only three-fold SVM search and calibration as E024, changing only the
+fixed encoder representation. Select by fitting-CV accuracy before evaluating
+main validation. Important limit: this encoder was trained using all fitting
+labels and its epoch was selected on the shared main validation. Inner CV thus
+compares heads conditional on that already learned encoder; it is not an unbiased
+end-to-end CV estimate or independent confirmation. Report that limitation and
+paired actual main-validation changes. Save bundle and full-image parity before
+resuming E023. Alternatives: more C tuning on the unchanged features (E024 did not
+improve), or expensive full encoder retraining (not required for this test).
+Codex implements, executes and verifies; gains remain unmeasured until runs finish.
+
+D-E025 cache-check retry: v1 failed a single-image versus batch-eight CPU prefix comparison (23/165888 values, max absolute difference 2.90275e-5). Preserve that failure. E025-finetuned-features-v2 matches original producer batch shapes for first/last full-image checks, retains the same 1e-5 absolute tolerance, and hashes the producer config. E026 will use v2 only after verification. No score is claimed from failed extraction.
+
+
+D-E025 v2 failed before numerical comparison on tuple/list ID-container equality. Correct the check to compare normalized ID values in v3; preserve both failed traces. This is an implementation correction, not a modeling change. E026 uses only a verified v3 cache.
+
+## D-E027 - Fixed three-backbone voting after the fine-tuned SVM
+
+2026-12-03, predeclared before E026 main-validation results. Spencer requested
+combining models to vote after the current SVM, then continuing the remaining
+backbones. E027-three-model-voting-v1 uses E026's selected SVM regardless of its
+score, E022 EfficientNetV2-M, and independent E017 DeiT-384. Do not count multiple
+ConvNeXt heads as separate diversity votes. Fixed equal weights; no member,
+weight, threshold or calibration search on the main validation split.
+
+Compare soft voting (mean class probabilities) with hard voting (one top-class
+vote/member). Hard ties use the highest mean probability among tied classes,
+then fixed class order. Export hard vote counts/fractions as voting diagnostics,
+not calibrated class probabilities; do not claim a comparable hard-vote log loss.
+Use only aligned shared-validation IDs/classes/labels, preserve member hashes,
+report paired changes versus E026 and each member, and verify the combined image
+inference against cached member probabilities and both voting outputs. No test
+fitting or test inference. Earlier two-model averages regressed, so gains are
+unknown. Codex implements, executes and verifies. Keep the stronger standalone
+models. Resume the paused E023 worker after this requested ensemble phase.
+## D-E028 - Diagnose category strengths and learn smoothed category weights
+
+2026-12-03, predeclared/unmeasured. Spencer requested category strengths/weaknesses
+and greater category-specific voting influence. Diagnose precision/recall/F1,
+support and common confusions for completed independent local models. Validation
+category reports are descriptive only and must not determine weights.
+
+For the controlled weighting test use E020's frozen-ConvNeXt calibrated C=1 SVM,
+E022 EfficientNetV2-M and E017 DeiT-384. This changes the ConvNeXt member versus
+E027, so report a matched equal-weight baseline with these exact three members;
+do not attribute member replacement gains to category weighting. Exclude the
+fine-tuned encoder from weight estimation: it saw all fitting labels, making
+head-only out-of-fold diagnostics optimistic (E026 illustrates this).
+
+Generate three stratified fitting-only outer folds, seed 42. Refit SVM with its
+original C=1, unit-L2 features and fitting-only inner three-fold sigmoid calibration.
+Refit neural heads on raw frozen features using original AdamW .001/.0001,
+batch 128, seed 42, exactly 18 epochs (each deployed head's already selected epoch),
+without outer-fold epoch selection. Fixed external ImageNet encoders never see
+course labels. Save actual fitting/heldout IDs and OOF predictions; no main
+validation data enter head fits or weight estimation. Prior model/epoch choices
+already used this repeatedly inspected main validation, so no independent test
+or unbiased end-to-end model-selection estimate is claimed.
+
+Predeclare per-model/per-class quality q=(2TP+32*global_accuracy)/(2TP+FP+FN+32).
+Set class weights proportional to q^4 across models. This shrinks sparse-category
+F1 toward model-wide accuracy and limits noisy category extremes; no smoothing,
+exponent or model-weight search. At inference multiply each class probability
+by its model's weight for that class, sum across models and normalize over classes;
+never condition on unavailable true labels. Compare equal and weighted results
+on the main validation only after weights are saved. Verify full-image inference
+and preserve member/weight hashes. No test fitting/inference. Codex implements,
+executes and verifies. Resume remaining E023 backbones after requested ensemble
+work. Revisit only with new fitting evidence, not validation-weight tuning.
+## D-E029 - Discriminant analysis using model predictions as features
+
+2026-12-03, predeclared before E028 outcomes. Spencer requested discriminant
+analysis after category weighting. E029-discriminant-stacking-v1 will reuse
+E028's exact three frozen-backbone members and fitting-only OOF probabilities.
+Concatenate each member's class probabilities after dropping its last class
+(the sum-to-one constraint makes that coordinate redundant). Fit two fixed
+pipelines: StandardScaler + LDA(solver=lsqr, shrinkage=auto), and StandardScaler +
+PCA(20 components, full SVD) + QDA(reg_param=0.5). Class samples are fewer than
+198 concatenated feature dimensions, motivating shrinkage and reduced QDA
+covariance dimension. No parameter search or main-validation fitting/selection.
+
+Fit preprocessing and discriminants only on fitting OOF outputs and fitting
+labels; never train a stacker on base models' in-sample predictions. Evaluate both
+on existing main-validation member predictions after fitting. Export both bundles,
+round-trip predictions, and re-evaluate using the fresh full-image member
+probabilities saved by E028 verification (with exact ID/class/checkpoint hashes).
+This avoids repeating unchanged expensive encoders while executing the new meta
+models on actual reloaded-image outputs. Prior base-model/epoch choices reused
+main validation, so results are not independent test confirmation. No test data.
+Codex implements, executes and verifies. Resume remaining E023 models afterward.

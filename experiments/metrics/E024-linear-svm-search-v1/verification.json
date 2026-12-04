@@ -1,0 +1,6 @@
+{
+  "all_validation_labels_match": true,
+  "validation_examples": 1066,
+  "max_probability_difference": 1.1102230246251565e-16,
+  "checkpoint_sha256": "a9007b9d58329c710d42599060d8c472ceab4495907aa9c1d4f2b05e4d357e17"
+}

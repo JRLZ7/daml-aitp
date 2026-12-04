@@ -1,0 +1,304 @@
+"""Fitting-only category reliability weights and descriptive category diagnostics."""
+
+import argparse
+import gc
+import json
+from pathlib import Path
+import time
+import traceback
+import warnings
+
+import numpy as np
+import pandas as pd
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.model_selection import StratifiedKFold
+from threadpoolctl import threadpool_limits
+import torch
+from torch import nn
+from torch.utils.data import DataLoader, TensorDataset
+
+from .classifier_screen import build_classifier, probabilities
+from .common import ROOT, load_config, repo_path, sha256, write_json
+from .dataset import load_training_records
+from .ensemble import load_prediction_arrays
+from .evaluate import save_validation
+from .finetune import reserve_run, result_row, snapshot_sources
+from .fusion import load_component, normalized_features
+from .regularization import paired_comparison
+from .train import append_result
+from .voting import infer_members
+
+
+def category_statistics(targets, predicted, class_count):
+    confusion = np.zeros((class_count, class_count), dtype=np.int64)
+    np.add.at(confusion, (targets, predicted), 1)
+    tp = confusion.diagonal()
+    support, predicted_count = confusion.sum(1), confusion.sum(0)
+    precision = np.divide(tp, predicted_count, out=np.zeros(class_count, dtype=float), where=predicted_count > 0)
+    recall = np.divide(tp, support, out=np.zeros(class_count, dtype=float), where=support > 0)
+    f1 = np.divide(2 * tp, support + predicted_count, out=np.zeros(class_count, dtype=float),
+                   where=(support + predicted_count) > 0)
+    return confusion, {'tp': tp, 'support': support, 'predicted_count': predicted_count,
+                       'precision': precision, 'recall': recall, 'f1': f1}
+
+
+def learn_weights(oof, targets, prior_strength=32, power=4):
+    values = np.asarray(oof)
+    if values.ndim != 3 or not np.isfinite(values).all() or prior_strength <= 0 or power <= 0:
+        raise ValueError('Invalid OOF values or smoothing parameters')
+    qualities = []
+    for array in values:
+        predicted = array.argmax(1)
+        _, stats = category_statistics(targets, predicted, values.shape[2])
+        accuracy = float((predicted == targets).mean())
+        quality = (2 * stats['tp'] + prior_strength * accuracy) / (
+            stats['support'] + stats['predicted_count'] + prior_strength)
+        qualities.append(quality)
+    powered = np.asarray(qualities) ** power
+    if (powered.sum(0) <= 0).any():
+        raise ValueError('OOF models have no category reliability')
+    return powered / powered.sum(0), np.asarray(qualities)
+
+
+def weighted_probabilities(arrays, weights):
+    values, weights = np.asarray(arrays), np.asarray(weights)
+    if (values.ndim != 3 or weights.shape != (values.shape[0], values.shape[2]) or
+            not np.isfinite(values).all() or not np.isfinite(weights).all() or
+            (values < 0).any() or (weights < 0).any() or
+            not np.allclose(values.sum(2), 1., rtol=0, atol=1e-5) or
+            not np.allclose(weights.sum(0), 1., rtol=0, atol=1e-8)):
+        raise ValueError('Category weight dimensions or distributions differ')
+    scores = (values * weights[:, None, :]).sum(0)
+    if (scores.sum(1) <= 0).any():
+        raise ValueError('Category scores have no positive mass')
+    return scores / scores.sum(1, keepdims=True)
+
+
+def neural_oof(values, targets, fitting, heldout, epochs, class_count, seed):
+    torch.manual_seed(seed)
+    head = nn.Linear(values.shape[1], class_count)
+    optimizer = torch.optim.AdamW(head.parameters(), lr=.001, weight_decay=.0001)
+    loader = DataLoader(TensorDataset(values[fitting], torch.from_numpy(targets[fitting])),
+                        batch_size=128, shuffle=True, generator=torch.Generator().manual_seed(seed))
+    losses = []
+    for _ in range(epochs):
+        total = 0.
+        for batch, labels in loader:
+            optimizer.zero_grad(set_to_none=True)
+            loss = nn.functional.cross_entropy(head(batch), labels)
+            loss.backward()
+            optimizer.step()
+            total += float(loss.detach()) * len(labels)
+        losses.append(total / len(fitting))
+    with torch.inference_mode():
+        result = head(values[heldout]).softmax(1).numpy()
+    return result, losses
+
+
+def save_comparison(output, ids, targets, arrays, weights, classes):
+    output.mkdir(parents=True, exist_ok=True)
+    metrics = {}
+    for mode, predicted in [('equal', np.mean(arrays, 0)),
+                             ('weighted', weighted_probabilities(arrays, weights))]:
+        folder = output / mode
+        folder.mkdir()
+        metrics[mode] = save_validation(folder, ids, targets, predicted, classes)
+    equal = pd.read_csv(output / 'equal/val_predictions.csv', dtype={'id': str})
+    weighted = pd.read_csv(output / 'weighted/val_predictions.csv', dtype={'id': str})
+    metrics['weighted']['paired_vs_equal'] = paired_comparison(equal, weighted)
+    for mode in metrics:
+        write_json(output / mode / 'metrics.json', metrics[mode])
+    write_json(output / 'comparison.json', metrics)
+    return metrics
+
+
+def diagnose(output, validation, classes, extra):
+    paths = dict(extra)
+    for suite in ['E022-architecture-screen-v1', 'E023-architecture-completion-v1']:
+        path = ROOT / 'outputs' / suite / 'status.json'
+        if path.exists():
+            for item in json.loads(path.read_text()):
+                if item['status'] in ('completed', 'reused_verified'):
+                    paths[item['run_id']] = ROOT / 'outputs' / item['run_id'] / 'val_predictions.csv'
+    for identifier in ['E015-convnext-independent-v1', 'E017-deit3-independent-v1',
+                       'E024-linear-svm-search-v1', 'E026-finetuned-linear-svm-search-v1']:
+        paths[identifier] = ROOT / 'outputs' / identifier / 'val_predictions.csv'
+    targets = np.asarray([classes.index(label) for label in validation['label']])
+    rows, confusions, summaries = [], [], []
+    for name, path in paths.items():
+        if not path.exists():
+            continue
+        frame = pd.read_csv(path, dtype={'id': str})
+        if not frame['id'].is_unique or set(frame['id']) != set(validation['id']):
+            raise ValueError('Diagnostic IDs differ')
+        frame = frame.set_index('id').loc[validation['id']]
+        if frame['true_label'].tolist() != validation['label'].tolist():
+            raise ValueError('Diagnostic labels differ')
+        predicted = np.asarray([classes.index(label) for label in frame['pred_label']])
+        matrix, stats = category_statistics(targets, predicted, len(classes))
+        for index, label in enumerate(classes):
+            rows.append({'model': name, 'category': label, **{key: float(value[index])
+                         for key, value in stats.items()}})
+        for true_index, predicted_index in zip(*np.nonzero(matrix)):
+            if true_index != predicted_index:
+                confusions.append({'model': name, 'true_category': classes[true_index],
+                                   'predicted_category': classes[predicted_index],
+                                   'examples': int(matrix[true_index, predicted_index])})
+        order = sorted(range(len(classes)), key=lambda index: (-stats['f1'][index], classes[index]))
+        summaries.append({'model': name, 'accuracy': float((targets == predicted).mean()),
+                          'strongest_f1': ', '.join(classes[index] for index in order[:3]),
+                          'weakest_f1': ', '.join(classes[index] for index in reversed(order[-3:]))})
+    pd.DataFrame(rows).to_csv(output / 'validation_category_diagnostics.csv', index=False)
+    pd.DataFrame(confusions).to_csv(output / 'validation_confusions.csv', index=False)
+    pd.DataFrame(summaries).to_csv(output / 'model_strengths_weaknesses.csv', index=False)
+
+
+def train(args):
+    config = load_config(args.config)
+    output, provenance = reserve_run(args.run_id)
+    started = time.perf_counter()
+    rows = []
+    try:
+        snapshot_sources(output)
+        write_json(output / 'config.json', config)
+        torch.set_num_threads(config['cpu_threads'])
+        fit, validation, classes, metadata = load_training_records(repo_path(config['data_directory']),
+                                                                  repo_path(config['split_directory']))
+        targets = np.asarray([classes.index(label) for label in fit['label']])
+        folds = list(StratifiedKFold(config['folds'], shuffle=True, random_state=config['seed']).split(fit, targets))
+        partitions = []
+        for index, (fitting, heldout) in enumerate(folds):
+            fitting_ids, heldout_ids = fit['id'].iloc[fitting].tolist(), fit['id'].iloc[heldout].tolist()
+            if set(fitting_ids) & set(heldout_ids) or (set(fitting_ids) | set(heldout_ids)) & set(validation['id']):
+                raise ValueError('OOF partition leakage')
+            partitions.append({'fold': index, 'fitting_ids': fitting_ids, 'heldout_ids': heldout_ids})
+        write_json(output / 'fitting_oof_folds.json', partitions)
+        oof, hashes, folds_report = [], {}, []
+        for member in config['members']:
+            checkpoint, blocks, component_hashes = load_component(member['component'], fit, validation, classes, metadata)
+            hashes.update(component_hashes)
+            values = blocks[0]
+            predictions = np.full((len(fit), len(classes)), np.nan)
+            coverage = np.zeros(len(fit), dtype=int)
+            for index, (fitting, heldout) in enumerate(folds):
+                print(f'OOF {member["name"]} fold {index + 1}/{len(folds)}', flush=True)
+                with warnings.catch_warnings(record=True) as captured, threadpool_limits(limits=config['cpu_threads']):
+                    warnings.simplefilter('always')
+                    if member['backend'] == 'sklearn':
+                        features = normalized_features([values]).double().numpy()
+                        model = build_classifier('linear_svm', config['seed'], 3)
+                        model.fit(features[fitting], targets[fitting])
+                        current = probabilities(model, features[heldout], len(classes))
+                        losses = []
+                    else:
+                        current, losses = neural_oof(values, targets, fitting, heldout,
+                                                     member['head_epochs'], len(classes), config['seed'])
+                if any(issubclass(item.category, ConvergenceWarning) for item in captured):
+                    raise ValueError('OOF SVM did not converge')
+                predictions[heldout] = current
+                coverage[heldout] += 1
+                folds_report.append({'model': member['name'], 'fold': index,
+                                     'heldout_accuracy': float((current.argmax(1) == targets[heldout]).mean()),
+                                     'training_losses': losses, 'warnings': [str(item.message) for item in captured]})
+                write_json(output / 'fold_results.json', folds_report)
+            if not np.isfinite(predictions).all() or not (coverage == 1).all():
+                raise ValueError('Incomplete OOF coverage')
+            frame = pd.DataFrame(predictions, columns=['p_' + label for label in classes])
+            frame.insert(0, 'true_label', fit['label'].tolist())
+            frame.insert(0, 'id', fit['id'].tolist())
+            frame.to_csv(output / f'{member["name"]}_fitting_oof_predictions.csv', index=False)
+            oof.append(predictions)
+            del checkpoint, blocks, values
+            gc.collect()
+        weights, quality = learn_weights(oof, targets, config['prior_strength'], config['power'])
+        # Persist all training-derived weights before reading validation predictions/diagnostics.
+        weight_data = {'classes': classes, 'members': [member['name'] for member in config['members']],
+                       'weights': weights.tolist(), 'quality': quality.tolist(),
+                       'scope': 'fitting_only_oof', 'prior_strength': config['prior_strength'], 'power': config['power']}
+        write_json(output / 'weights.json', weight_data)
+        pd.DataFrame(weights.T, index=classes, columns=weight_data['members']).rename_axis('category').to_csv(output / 'weights.csv')
+        write_json(output / 'input_sha256.json', hashes)
+        members = [{**member, 'checkpoint_sha256': sha256(repo_path(member['checkpoint'])),
+                    'predictions_sha256': sha256(repo_path(member['predictions']))} for member in config['members']]
+        manifest = {'classes': classes, 'split_metadata': metadata, 'config': config, 'members': members,
+                    'weights': weights.tolist(), 'weights_sha256': sha256(output / 'weights.json')}
+        write_json(output / 'manifest.json', manifest)
+        ids, y_val, arrays = load_prediction_arrays([repo_path(member['predictions']) for member in members], validation, classes)
+        results = save_comparison(output, ids, y_val, arrays, weights, classes)
+        diagnose(output, validation, classes, [(member['name'], repo_path(member['predictions'])) for member in members])
+        for mode, metrics in results.items():
+            row = result_row(f'{args.run_id}-{mode}', args.owner, provenance, f'category_voting_{mode}',
+                             ';'.join(weight_data['members']), 'D-E028')
+            row.update(status='completed', val_accuracy=metrics['val_accuracy'], val_examples=len(validation),
+                       notes_path=f'experiments/notes/{args.run_id}.md', artifacts_path=f'outputs/{args.run_id}/{mode}',
+                       config_path=f'outputs/{args.run_id}/config.json')
+            rows.append(row)
+        print(results, flush=True)
+    except Exception:
+        (output / 'failure.txt').write_text(traceback.format_exc())
+        rows = [result_row(args.run_id, args.owner, provenance, 'category_voting', str(args.config), 'D-E028')]
+        raise
+    finally:
+        for row in rows:
+            row['train_minutes'] = (time.perf_counter() - started) / 60
+            append_result(row)
+
+
+def verify_images(args):
+    manifest = json.loads(args.manifest.read_text())
+    if sha256(args.manifest.parent / 'weights.json') != manifest['weights_sha256']:
+        raise ValueError('Category weights changed')
+    _, records, classes, metadata = load_training_records(repo_path(manifest['config']['data_directory']),
+                                                         repo_path(manifest['config']['split_directory']))
+    if classes != manifest['classes'] or metadata != manifest['split_metadata']:
+        raise ValueError('Category ensemble split/classes differ')
+    if args.output_dir.exists():
+        raise ValueError('Verification output exists')
+    torch.set_num_threads(4)
+    arrays = infer_members(manifest, records, repo_path(manifest['config']['data_directory']) / 'images', args.batch_size)
+    paths = [repo_path(member['predictions']) for member in manifest['members']]
+    for member, path in zip(manifest['members'], paths):
+        if sha256(path) != member['predictions_sha256']:
+            raise ValueError('Member predictions changed')
+    ids, targets, cached = load_prediction_arrays(paths, records, classes)
+    for fresh, expected in zip(arrays, cached):
+        np.testing.assert_allclose(fresh, expected, rtol=0, atol=1e-5)
+        if not np.array_equal(fresh.argmax(1), expected.argmax(1)):
+            raise ValueError('Full-image member labels differ')
+    weights = np.asarray(manifest['weights'])
+    for method in [lambda values: np.mean(values, 0), lambda values: weighted_probabilities(values, weights)]:
+        if not np.array_equal(method(arrays).argmax(1), method(cached).argmax(1)):
+            raise ValueError('Full-image category ensemble labels differ')
+    results = save_comparison(args.output_dir, ids, targets, arrays, weights, classes)
+    np.savez_compressed(args.output_dir / 'member_probabilities.npz', probabilities=np.asarray(arrays),
+                        ids=np.asarray(ids), classes=np.asarray(classes),
+                        checkpoint_sha256=np.asarray([member['checkpoint_sha256'] for member in manifest['members']]))
+    write_json(args.output_dir / 'verification.json', {'all_member_labels_match': True, 'both_ensemble_labels_match': True,
+               'manifest_sha256': sha256(args.manifest), 'weights_sha256': manifest['weights_sha256'],
+               'member_probabilities_sha256': sha256(args.output_dir / 'member_probabilities.npz'),
+               'member_max_probability_differences': [float(np.abs(a-b).max()) for a,b in zip(arrays,cached)]})
+    print(results, flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    training = commands.add_parser('train')
+    training.add_argument('--config', type=Path, required=True)
+    training.add_argument('--run-id', required=True)
+    training.add_argument('--owner', required=True)
+    verifying = commands.add_parser('verify-images')
+    verifying.add_argument('--manifest', type=Path, required=True)
+    verifying.add_argument('--output-dir', type=Path, required=True)
+    verifying.add_argument('--batch-size', type=int, default=8)
+    args = parser.parse_args()
+    if args.command == 'train':
+        train(args)
+    else:
+        if args.batch_size < 1:
+            parser.error('Batch size must be positive')
+        verify_images(args)
+
+
+if __name__ == '__main__':
+    main()

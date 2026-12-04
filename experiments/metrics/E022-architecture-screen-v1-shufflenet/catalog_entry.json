@@ -1,0 +1,15 @@
+{
+  "authorized_substitution": false,
+  "backend": "torchvision",
+  "documentation": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.shufflenet_v2_x1_0.html",
+  "identifier": "shufflenet_v2_x1_0",
+  "name": "ShuffleNetV2",
+  "requested_identifier": "shufflenet_v2_x1_0",
+  "reviewed_on": "2026-12-03",
+  "slug": "shufflenet",
+  "status": "approved",
+  "training_dataset": "ImageNet-1k",
+  "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "url": "https://download.pytorch.org/models/shufflenetv2_x1-5666bf0f80.pth",
+  "weights": "ShuffleNet_V2_X1_0_Weights.IMAGENET1K_V1"
+}

@@ -1,0 +1,57 @@
+{
+  "authorized_substitution": false,
+  "backend": "timm",
+  "documentation": "https://huggingface.co/timm/efficientformerv2_s2.snap_dist_in1k/blob/1c56a76355000c79568559d34ba3fa24416b5107/README.md",
+  "file_sha256": {
+    "README.md": "7bdf8bf1fabe4c32d5f8fcb13c58f25c06b2786f445010055c142aca1e657b0a",
+    "config.json": "8ebf2049ef7053ff661241df9b7ad0500e77612a3eae6e8b8f837b55537dc268"
+  },
+  "identifier": "efficientformerv2_s2.snap_dist_in1k",
+  "model_config": {
+    "architecture": "efficientformerv2_s2",
+    "num_classes": 1000,
+    "num_features": 288,
+    "pretrained_cfg": {
+      "classifier": "head",
+      "crop_mode": "center",
+      "crop_pct": 0.95,
+      "custom_load": false,
+      "first_conv": null,
+      "fixed_input_size": true,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "num_classes": 1000,
+      "pool_size": null,
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tag": "snap_dist_in1k"
+    }
+  },
+  "name": "EfficientFormer V2",
+  "requested_identifier": "efficientformerv2_s2.snap_dist_in1k",
+  "reviewed_on": "2026-12-03",
+  "revision": "1c56a76355000c79568559d34ba3fa24416b5107",
+  "slug": "efficientformer",
+  "status": "approved",
+  "teacher": {
+    "architecture": "RegNetY-16GF",
+    "author_recipe": "https://github.com/snap-research/EfficientFormer/blob/main/main.py",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/deit/regnety_160-a5fe301d.pth",
+    "documentation": "https://huggingface.co/timm/regnety_160.deit_in1k",
+    "training_dataset": "ImageNet-1k"
+  },
+  "training_dataset": "ImageNet-1k with distillation from ImageNet-1k RegNetY-16GF teacher",
+  "weights_file": "model.safetensors"
+}

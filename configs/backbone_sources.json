@@ -1,0 +1,1070 @@
+[
+  {
+    "slug": "convnext",
+    "name": "ConvNeXt V1",
+    "identifier": "convnext_base.fb_in22k_ft_in1k",
+    "requested_identifier": "convnext_base.fb_in22k_ft_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "67758fcbcf9f007ec7630bf8636b74a8f24e52a0",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "convnext_base",
+      "num_classes": 1000,
+      "num_features": 1024,
+      "pretrained_cfg": {
+        "tag": "fb_in22k_ft_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "test_input_size": [
+          3,
+          288,
+          288
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 0.875,
+        "test_crop_pct": 1.0,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "stem.0",
+        "classifier": "head.fc"
+      }
+    },
+    "file_sha256": {
+      "config.json": "df37e92cec6ee325bc0051d897fda7b91af037fa89a20a5a5e4682a3d31e6067",
+      "README.md": "c2f8389368950074b8b97d39b04a636aacffaf8b4846f416703d3431f40eecad"
+    },
+    "documentation": "https://huggingface.co/timm/convnext_base.fb_in22k_ft_in1k/blob/67758fcbcf9f007ec7630bf8636b74a8f24e52a0/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-22k pretraining; ImageNet-1k fine-tuning"
+  },
+  {
+    "slug": "swinv2",
+    "name": "Swin Transformer V2",
+    "identifier": "swinv2_base_window8_256.ms_in1k",
+    "requested_identifier": "swinv2_base_window8_256.ms_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "62a4492913c5c64d5b14c9b10c7fd947be4f5a43",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "swinv2_base_window8_256",
+      "num_classes": 1000,
+      "num_features": 1024,
+      "global_pool": "avg",
+      "pretrained_cfg": {
+        "tag": "ms_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          256,
+          256
+        ],
+        "fixed_input_size": true,
+        "interpolation": "bicubic",
+        "crop_pct": 0.9,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          8,
+          8
+        ],
+        "first_conv": "patch_embed.proj",
+        "classifier": "head.fc",
+        "license": "mit"
+      }
+    },
+    "file_sha256": {
+      "config.json": "935dca13f8b8e69975c2ff7bb4fffaaa854dcee9cf5b1da1e6fbdd057138b41c",
+      "README.md": "dddceb6ee9f6df2c761b46462fec7dbd28c2b894ce6dd4464ffe0d226ca3bb92"
+    },
+    "documentation": "https://huggingface.co/timm/swinv2_base_window8_256.ms_in1k/blob/62a4492913c5c64d5b14c9b10c7fd947be4f5a43/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "efficientnetv2",
+    "name": "EfficientNetV2",
+    "identifier": "tf_efficientnetv2_m.in21k_ft_in1k",
+    "requested_identifier": "tf_efficientnetv2_m.in21k_ft_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "631698f40fee81ab20478c0724337f1b21c06b28",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "tf_efficientnetv2_m",
+      "num_classes": 1000,
+      "num_features": 1280,
+      "pretrained_cfg": {
+        "tag": "in21k_ft_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          384,
+          384
+        ],
+        "test_input_size": [
+          3,
+          480,
+          480
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 1.0,
+        "crop_mode": "squash",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          12,
+          12
+        ],
+        "first_conv": "conv_stem",
+        "classifier": "classifier"
+      }
+    },
+    "file_sha256": {
+      "config.json": "9f648526bdc9f3da7529bc5e2d19351315731d7d04c784f4b36d3c127c0dcc74",
+      "README.md": "0d2fb05d1c54e6aa407cb09644efbd1823420fb529cbeec18d0340e3c18fa0e4"
+    },
+    "documentation": "https://huggingface.co/timm/tf_efficientnetv2_m.in21k_ft_in1k/blob/631698f40fee81ab20478c0724337f1b21c06b28/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-21k pretraining; ImageNet-1k fine-tuning"
+  },
+  {
+    "slug": "maxvit",
+    "name": "MaxViT",
+    "identifier": "maxvit_base_tf_224.in1k",
+    "requested_identifier": "maxvit_base_tf_224.in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "5acb920172dae4dec544fd8e827570f91caddbc9",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "maxvit_base_tf_224",
+      "num_classes": 1000,
+      "num_features": 768,
+      "global_pool": "avg",
+      "pretrained_cfg": {
+        "tag": "in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": true,
+        "interpolation": "bicubic",
+        "crop_pct": 0.95,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "stem.conv1",
+        "classifier": "head.fc"
+      }
+    },
+    "file_sha256": {
+      "config.json": "4b90560ad1fc7ddc6cdd8bee683d85fdf4fd8e971b342186a6fa88eee0fcd35f",
+      "README.md": "407e759233e5c182e5ffe2fc177af7819fb36a67ae6980d7db0249f9cd9351e4"
+    },
+    "documentation": "https://huggingface.co/timm/maxvit_base_tf_224.in1k/blob/5acb920172dae4dec544fd8e827570f91caddbc9/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "deit224",
+    "name": "DeiT III 224",
+    "identifier": "deit3_base_patch16_224.fb_in1k",
+    "requested_identifier": "deit3_base_patch16_224.fb_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "19c7b54db6681c96466eaa67507afba7cf8db449",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "deit3_base_patch16_224",
+      "num_classes": 1000,
+      "num_features": 768,
+      "global_pool": "token",
+      "pretrained_cfg": {
+        "tag": "fb_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": true,
+        "interpolation": "bicubic",
+        "crop_pct": 0.9,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": null,
+        "first_conv": "patch_embed.proj",
+        "classifier": "head"
+      }
+    },
+    "file_sha256": {
+      "config.json": "833769af4b946494f5547199bb134ce6298659b459255d808ef4c72546740a61",
+      "README.md": "2b871d27ece922a7ee6e9d17f30c2e48faf8d6ab300b3239792fd4117b48757f"
+    },
+    "documentation": "https://huggingface.co/timm/deit3_base_patch16_224.fb_in1k/blob/19c7b54db6681c96466eaa67507afba7cf8db449/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "coatnet",
+    "name": "CoAtNet",
+    "identifier": "coatnet_1_rw_224.sw_in1k",
+    "requested_identifier": "coatnet_1_rw_224.sw_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "39eb489f432a7e7a09b96ba1a28d8a68a2747bce",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "coatnet_1_rw_224",
+      "num_classes": 1000,
+      "num_features": 768,
+      "global_pool": "avg",
+      "pretrained_cfg": {
+        "tag": "sw_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": true,
+        "interpolation": "bicubic",
+        "crop_pct": 0.95,
+        "crop_mode": "center",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "stem.conv1",
+        "classifier": "head.fc"
+      }
+    },
+    "file_sha256": {
+      "config.json": "3640a13734e88ac25d52df4085c5e85cc5867e1b936c1bbe347869740961473b",
+      "README.md": "6ff0856c9872b02e3fdcab50377f6e3fccf46a33b04ad7a198b989e23b9493cb"
+    },
+    "documentation": "https://huggingface.co/timm/coatnet_1_rw_224.sw_in1k/blob/39eb489f432a7e7a09b96ba1a28d8a68a2747bce/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "vit",
+    "name": "Vision Transformer",
+    "identifier": "vit_base_patch16_224.augreg_in21k_ft_in1k",
+    "requested_identifier": "vit_base_patch16_224.augreg_in21k_ft_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "2ec9fb3d7bb664aac471ac44582c94d18de33780",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "vit_base_patch16_224",
+      "num_classes": 1000,
+      "num_features": 768,
+      "global_pool": "token",
+      "pretrained_cfg": {
+        "tag": "augreg_in21k_ft_in1k",
+        "custom_load": true,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": true,
+        "interpolation": "bicubic",
+        "crop_pct": 0.9,
+        "crop_mode": "center",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "num_classes": 1000,
+        "pool_size": null,
+        "first_conv": "patch_embed.proj",
+        "classifier": "head"
+      }
+    },
+    "file_sha256": {
+      "config.json": "ddac93fc12e3a2bbc26f311f15c8caed35e76a5d4647826471e8f4998f6b0e2d",
+      "README.md": "dafb8714a8f47b45e0e8fed4a0d141116b30c1d0c356a132f85ddc51cdb166ee"
+    },
+    "documentation": "https://huggingface.co/timm/vit_base_patch16_224.augreg_in21k_ft_in1k/blob/2ec9fb3d7bb664aac471ac44582c94d18de33780/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-21k pretraining; ImageNet-1k fine-tuning"
+  },
+  {
+    "slug": "beit",
+    "name": "BEiT",
+    "identifier": "beit_base_patch16_224.in22k_ft_in22k_in1k",
+    "requested_identifier": "beit_base_patch16_224.in22k_ft_in22k_in1k",
+    "authorized_substitution": false,
+    "status": "deferred_provenance",
+    "backend": "timm",
+    "revision": "b3bf22e110de4332c9df8fe98497bdfe15ef5098",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "beit_base_patch16_224",
+      "num_classes": 1000,
+      "num_features": 768,
+      "global_pool": "avg",
+      "pretrained_cfg": {
+        "tag": "in22k_ft_in22k_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": true,
+        "interpolation": "bicubic",
+        "crop_pct": 0.9,
+        "crop_mode": "center",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "num_classes": 1000,
+        "pool_size": null,
+        "first_conv": "patch_embed.proj",
+        "classifier": "head"
+      }
+    },
+    "file_sha256": {
+      "config.json": "3b21b4b5544c08475b0c5faa02ec1e323fc81500158ca636373e43dea2de3678",
+      "README.md": "8f9f89f642379960bd1f9577791ba12db888c1a0125de6944393a633442e4f51"
+    },
+    "documentation": "https://huggingface.co/timm/beit_base_patch16_224.in22k_ft_in22k_in1k/blob/b3bf22e110de4332c9df8fe98497bdfe15ef5098/README.md",
+    "reviewed_on": "2026-12-03",
+    "reason": "ImageNet-22k encoder uses DALL-E dVAE tokenizer; external tokenizer training provenance needs course clarification"
+  },
+  {
+    "slug": "efficientnet",
+    "name": "EfficientNet V1",
+    "identifier": "tf_efficientnet_b4.in1k",
+    "requested_identifier": "tf_efficientnet_b4.in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "c474abe5a8689bd017e9a50b41aa72ac253a63e1",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "tf_efficientnet_b4",
+      "num_classes": 1000,
+      "num_features": 1792,
+      "pretrained_cfg": {
+        "tag": "in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          380,
+          380
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 0.922,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          12,
+          12
+        ],
+        "first_conv": "conv_stem",
+        "classifier": "classifier"
+      }
+    },
+    "file_sha256": {
+      "config.json": "7a84afacd1a4dc8c46f85ede24947a5b06caaf840bfd10a57fd0a6d739b333c1",
+      "README.md": "ccdc25cf5a3eb08ebc2798f6b0931269d7f37212df259e91795e165fa8773dba"
+    },
+    "documentation": "https://huggingface.co/timm/tf_efficientnet_b4.in1k/blob/c474abe5a8689bd017e9a50b41aa72ac253a63e1/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "resnet",
+    "name": "ResNet",
+    "identifier": "resnet50.a1_in1k",
+    "requested_identifier": "resnet50.a1_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "767268603ca0cb0bfe326fa87277f19c419566ef",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "resnet50",
+      "num_classes": 1000,
+      "num_features": 2048,
+      "pretrained_cfg": {
+        "tag": "a1_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "test_input_size": [
+          3,
+          288,
+          288
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 0.95,
+        "test_crop_pct": 1.0,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "conv1",
+        "classifier": "fc",
+        "origin_url": "https://github.com/huggingface/pytorch-image-models",
+        "paper_ids": "arXiv:2110.00476"
+      }
+    },
+    "file_sha256": {
+      "config.json": "ff00d936f02c3b5f9f80a169d651ed28f9b6dc9cb1fd0464f92da4761caaac50",
+      "README.md": "1bf90a24888cff1da80e2e7b2e341fad1e4e448c19d92eb5bc08468393251721"
+    },
+    "documentation": "https://huggingface.co/timm/resnet50.a1_in1k/blob/767268603ca0cb0bfe326fa87277f19c419566ef/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "resnext",
+    "name": "ResNeXt",
+    "identifier": "resnext101_32x8d.tv_in1k",
+    "requested_identifier": "resnext101_32x8d.tv_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "d92e95e07fb02fb6fcc15bfef8c5d93177142263",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "resnext101_32x8d",
+      "num_classes": 1000,
+      "num_features": 2048,
+      "pretrained_cfg": {
+        "tag": "tv_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bilinear",
+        "crop_pct": 0.875,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "conv1",
+        "classifier": "fc",
+        "license": "bsd-3-clause",
+        "origin_url": "https://github.com/pytorch/vision"
+      }
+    },
+    "file_sha256": {
+      "config.json": "ba8c47570f374b87c77cd00adb5895dea22e4dd865ba5861b303b68234ec651e",
+      "README.md": "aa5404185d63d3b6d1814ef745dc4bb5db62fc30255a7557512d7849c3d1e601"
+    },
+    "documentation": "https://huggingface.co/timm/resnext101_32x8d.tv_in1k/blob/d92e95e07fb02fb6fcc15bfef8c5d93177142263/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "regnet",
+    "name": "RegNet",
+    "identifier": "regnety_160.deit_in1k",
+    "requested_identifier": "regnety_160.sw_in1k",
+    "authorized_substitution": true,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "b4e9178b4ad26c90ec2bdc237e6ca563e0c15ba5",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "regnety_160",
+      "num_classes": 1000,
+      "num_features": 3024,
+      "pretrained_cfg": {
+        "tag": "deit_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "test_input_size": [
+          3,
+          288,
+          288
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 0.95,
+        "test_crop_pct": 1.0,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "stem.conv",
+        "classifier": "head.fc"
+      }
+    },
+    "file_sha256": {
+      "config.json": "a757264d4b0217aaf0537528e55825d07268868929c828bc88f62781ff36c340",
+      "README.md": "2208adff5eb91db427fc6b3efa5b03e798826563d57b70cac1501fb1be28453b"
+    },
+    "documentation": "https://huggingface.co/timm/regnety_160.deit_in1k/blob/b4e9178b4ad26c90ec2bdc237e6ca563e0c15ba5/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "densenet",
+    "name": "DenseNet",
+    "identifier": "densenet201.tv_in1k",
+    "requested_identifier": "densenet201.tv_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "8d2e0f14ef7363343a1a15d6535db01e161ab3a9",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "densenet201",
+      "num_classes": 1000,
+      "num_features": 1920,
+      "pretrained_cfg": {
+        "tag": "tv_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 0.875,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "features.conv0",
+        "classifier": "classifier"
+      }
+    },
+    "file_sha256": {
+      "config.json": "f3423c55c0aa4f50cf70f7762da3a1fd61bea16a2a7906ce5d0ac8648117c2f1",
+      "README.md": "614787f9963e9fbd8d17b3cc69b46ef518f358fe3eefe7e37c09252d368f9c16"
+    },
+    "documentation": "https://huggingface.co/timm/densenet201.tv_in1k/blob/8d2e0f14ef7363343a1a15d6535db01e161ab3a9/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "inception",
+    "name": "InceptionV3",
+    "identifier": "inception_v3.tv_in1k",
+    "requested_identifier": "inception_v3.tv_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "393d84cc85c467d8fbc0dc81a65c04e87a32572c",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "inception_v3",
+      "num_classes": 1000,
+      "num_features": 2048,
+      "pretrained_cfg": {
+        "tag": "tv_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          299,
+          299
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 0.875,
+        "crop_mode": "center",
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          8,
+          8
+        ],
+        "first_conv": "Conv2d_1a_3x3.conv",
+        "classifier": "fc"
+      }
+    },
+    "file_sha256": {
+      "config.json": "8c604829e2dfa57ed5a7202b9705ee7876ad04801050c4a721da0908cd8941c6",
+      "README.md": "225d62f6b61213e91b9d05df35877a8476ab4078dca1c81e149c55e89bc188a8"
+    },
+    "documentation": "https://huggingface.co/timm/inception_v3.tv_in1k/blob/393d84cc85c467d8fbc0dc81a65c04e87a32572c/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "mobilenet",
+    "name": "MobileNetV4",
+    "identifier": "mobilenetv4_conv_small.e2400_r224_in1k",
+    "requested_identifier": "mobilenetv4_conv_small.e2400_r224_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "331fb803779522b685cf942e15f914fb6741c1eb",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "mobilenetv4_conv_small",
+      "num_classes": 1000,
+      "num_features": 960,
+      "pretrained_cfg": {
+        "tag": "e2400_r224_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "test_input_size": [
+          3,
+          256,
+          256
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 0.875,
+        "test_crop_pct": 0.95,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "conv_stem",
+        "classifier": "classifier"
+      }
+    },
+    "file_sha256": {
+      "config.json": "ecd20bcf1287aaa88129a736d188904d0b134c96e152b55b241be895657fe41a",
+      "README.md": "864651a7a9c0457023728da202cb1119abf3fa0872ded374ba736efde6454eb7"
+    },
+    "documentation": "https://huggingface.co/timm/mobilenetv4_conv_small.e2400_r224_in1k/blob/331fb803779522b685cf942e15f914fb6741c1eb/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "efficientformer",
+    "name": "EfficientFormer V2",
+    "identifier": "efficientformerv2_s2.snap_dist_in1k",
+    "requested_identifier": "efficientformerv2_s2.snap_dist_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "1c56a76355000c79568559d34ba3fa24416b5107",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "efficientformerv2_s2",
+      "num_classes": 1000,
+      "num_features": 288,
+      "pretrained_cfg": {
+        "tag": "snap_dist_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": true,
+        "interpolation": "bicubic",
+        "crop_pct": 0.95,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": null,
+        "first_conv": null,
+        "classifier": "head"
+      }
+    },
+    "file_sha256": {
+      "config.json": "8ebf2049ef7053ff661241df9b7ad0500e77612a3eae6e8b8f837b55537dc268",
+      "README.md": "7bdf8bf1fabe4c32d5f8fcb13c58f25c06b2786f445010055c142aca1e657b0a"
+    },
+    "documentation": "https://huggingface.co/timm/efficientformerv2_s2.snap_dist_in1k/blob/1c56a76355000c79568559d34ba3fa24416b5107/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k with distillation from ImageNet-1k RegNetY-16GF teacher",
+    "teacher": {
+      "architecture": "RegNetY-16GF",
+      "checkpoint_url": "https://dl.fbaipublicfiles.com/deit/regnety_160-a5fe301d.pth",
+      "training_dataset": "ImageNet-1k",
+      "documentation": "https://huggingface.co/timm/regnety_160.deit_in1k",
+      "author_recipe": "https://github.com/snap-research/EfficientFormer/blob/main/main.py"
+    }
+  },
+  {
+    "slug": "repvit",
+    "name": "RepViT",
+    "identifier": "repvit_m2_3.dist_450e_in1k",
+    "requested_identifier": "repvit_m2_3.dist_in1k",
+    "authorized_substitution": true,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "4849e0914b6d4e692a558a51fe4c09698685d4cc",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "repvit_m2_3",
+      "num_classes": 1000,
+      "num_features": 640,
+      "global_pool": "avg",
+      "pretrained_cfg": {
+        "tag": "dist_450e_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 0.95,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "stem.conv1.c",
+        "classifier": [
+          "head.head.l",
+          "head.head_dist.l"
+        ]
+      }
+    },
+    "file_sha256": {
+      "config.json": "59691e0cac72ea5f9c7a3611f866c01507ba960170eb18abc59bbd2e40f01b24",
+      "README.md": "aaab89836a09ecee27a3e4fa480c9547a17d71b5776a8db258fc4f003729c349"
+    },
+    "documentation": "https://huggingface.co/timm/repvit_m2_3.dist_450e_in1k/blob/4849e0914b6d4e692a558a51fe4c09698685d4cc/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k with distillation from ImageNet-1k RegNetY-16GF teacher",
+    "teacher": {
+      "architecture": "RegNetY-16GF",
+      "checkpoint_url": "https://dl.fbaipublicfiles.com/deit/regnety_160-a5fe301d.pth",
+      "training_dataset": "ImageNet-1k",
+      "documentation": "https://huggingface.co/timm/regnety_160.deit_in1k",
+      "author_recipe": "https://github.com/THU-MIG/RepViT/blob/main/main.py"
+    }
+  },
+  {
+    "slug": "poolformer",
+    "name": "PoolFormer",
+    "identifier": "poolformer_m48.sail_in1k",
+    "requested_identifier": "poolformer_m48.sail_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "ebd26a3a907fd89a37b5ba6465fa006a9f94547d",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "poolformer_m48",
+      "num_classes": 1000,
+      "num_features": 768,
+      "pretrained_cfg": {
+        "tag": "sail_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 0.95,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "stem.conv",
+        "classifier": "head.fc"
+      }
+    },
+    "file_sha256": {
+      "config.json": "62868720498bffb03e7a9ed3d8f44c7b419975449c171ab5171f8528d3c615a0",
+      "README.md": "40c69980d63b672ffa2f7e7cabc4bf6c8c767fe19135d8c334fda4c74cf56431"
+    },
+    "documentation": "https://huggingface.co/timm/poolformer_m48.sail_in1k/blob/ebd26a3a907fd89a37b5ba6465fa006a9f94547d/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "shufflenet",
+    "name": "ShuffleNetV2",
+    "identifier": "shufflenet_v2_x1_0",
+    "requested_identifier": "shufflenet_v2_x1_0",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "torchvision",
+    "weights": "ShuffleNet_V2_X1_0_Weights.IMAGENET1K_V1",
+    "url": "https://download.pytorch.org/models/shufflenetv2_x1-5666bf0f80.pth",
+    "documentation": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.shufflenet_v2_x1_0.html",
+    "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  },
+  {
+    "slug": "vgg",
+    "name": "VGG",
+    "identifier": "vgg16.tv_in1k",
+    "requested_identifier": "vgg16.tv_in1k",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "revision": "b8d8aa2dd860af9233c8c67385a8097fd6c35d3f",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "vgg16",
+      "num_classes": 1000,
+      "num_features": 4096,
+      "pretrained_cfg": {
+        "tag": "tv_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bilinear",
+        "crop_pct": 0.875,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "features.0",
+        "classifier": "head.fc"
+      }
+    },
+    "file_sha256": {
+      "config.json": "2f504c53940e0fdec8898e2b846add0f540283d10c96ba8cd05024f672a1f9c5",
+      "README.md": "187484ca838f7e66b978f82d5128241fb5f92f3f0a0ce6acbf2bca3ebc9988aa"
+    },
+    "documentation": "https://huggingface.co/timm/vgg16.tv_in1k/blob/b8d8aa2dd860af9233c8c67385a8097fd6c35d3f/README.md",
+    "reviewed_on": "2026-12-03",
+    "training_dataset": "ImageNet-1k"
+  }
+]
