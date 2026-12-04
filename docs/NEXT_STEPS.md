@@ -45,11 +45,11 @@ The deeper-training and higher-resolution paths had separate conditional queues.
 
 | Work | Reserved experiments | Purpose | Current status |
 | --- | --- | --- | --- |
-| Earlier ConvNeXt activation caches | E035 | Allow more encoder layers to train | Later conditional step; not started |
-| Deeper ConvNeXt fine-tuning | E036 | Adapt the last six stage-2 blocks, stage 3 and scene head | Later conditional step; not started |
+| Earlier ConvNeXt activation caches | E035 | Allow more encoder layers to train | Explicitly approved; cache generation running |
+| Deeper ConvNeXt fine-tuning | E036 | Adapt the last six stage-2 blocks, stage 3 and scene head | Explicitly approved; waiting for caches/preflight |
 | Official 384-pixel ConvNeXt-Base initialization | E045 | Improve spatial features with the same architecture | Verified: 950/1,066 = 89.12%; not a new best |
-| Linear SVM on the new features | E046 | Select regularization and scaling using fitting-only CV | Running on completed E045 features |
-| Five-model category-weighted ensemble | E047 | Add the new SVM to E037's four members | Reauthorized conditionally on fitting evidence |
+| Linear SVM on the new features | E046 | Select regularization and scaling using fitting-only CV | Verified: 955/1,066 = 89.59%; matched fitting CV improves by 20 correct |
+| Five-model category-weighted ensemble | E047 | Add the new SVM to E037's four members | Verified: 90.81% equal / 90.71% weighted; new local best by 2 examples |
 | Calibrated three-crop combination | E042; retry E048 | Combine existing confidence calibration and crop views | Retry completed: 90.62%/90.43% validation; no improvement |
 
 The outstanding E023 architecture screen remains stopped, and BEiT remains
@@ -124,7 +124,10 @@ the predeclared blend. Budget roughly 15.5 GB for the new caches; real runtime
 is unmeasured. The D-R002 restart prerequisite is now implemented: future runs
 save an atomic epoch bundle with raw weights, optimizer, scheduler, EMA, random
 states, history and coherent selected-checkpoint bytes. Synthetic interrupted
-and uninterrupted training match; a real deeper run has not started yet.
+and uninterrupted training match; actual deeper training waits for its cache and
+deployment preflight. The fixed 50/50 blend now references the verified E047 equal
+ensemble (968/1,066), selected before deeper training in D-R004, rather than the
+older E028 ensemble. No blend-weight search is introduced.
 See [restart instructions](../README.md#epoch-restart-state-for-future-augmented-fine-tuning).
 
 This is lower priority because the completed final-stage mixup recovery reached

@@ -1,0 +1,26 @@
+{
+  "equal": {
+    "accuracy_difference": 0.001876172607879925,
+    "corrected": 8,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.004690431519699813,
+      0.009380863039399626
+    ],
+    "net_correct": 2,
+    "prediction_disagreements": 18,
+    "regressed": 6,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "weighted": {
+    "accuracy_difference": 0.0009380863039399625,
+    "corrected": 8,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.006566604127579738,
+      0.008442776735459663
+    ],
+    "net_correct": 1,
+    "prediction_disagreements": 20,
+    "regressed": 7,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  }
+}

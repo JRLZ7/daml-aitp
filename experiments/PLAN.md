@@ -258,3 +258,15 @@ E045 completed and verified950/1066 at epoch23, frozen encoder unchanged and
 all fresh-image labels match. Current ensemble966 remains best. E046 fitting-CV
 SVM is running on the completed384 feature cache, using the same six candidates
 and exact folds established before execution. No test-score claim.
+
+E046 subsequently verified955/1066 with exact probability/label reload parity.
+Matched fitting CV improves3776->3796/4261; all six converge, selectedC1 with
+standardization/L2. E047 is now fitting the unchanged five-member category
+ensemble to assess complementary errors. Existing E037966 remains the best.
+
+E047 completed/verified968equal/967weighted. Equal voting is the new local best
+by2 over E037966, below981; no test score is available for it. Following an
+automatic-review block, Spencer explicitly approved E035/E036 again. E035 is
+now generating the earlier-prefix caches; E036 waits for current deployment/
+restart preflight. Its fixed50/50 reference is now the pinned E047 equal968,
+chosen before deeper training. E023 stays stopped; BEiT stays deferred.

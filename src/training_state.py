@@ -54,7 +54,7 @@ def save_epoch_state(output, model, optimizer, scheduler, ema, generator, mixing
 def restore_epoch_state(spec, output, model, optimizer, scheduler, ema, generator,
                         mixing_rng, config, inputs, prefix_hash):
     path = repo_path(spec['path'])
-    if sha256(path) != spec['sha256']:
+    if sha256(path) != str(spec['sha256']).strip().lower():
         raise ValueError('Restart state differs from the explicitly pinned hash')
     state = torch.load(path, map_location='cpu', weights_only=True)
     if (state['format_version'] != 1 or state['runtime'] != runtime_signature() or

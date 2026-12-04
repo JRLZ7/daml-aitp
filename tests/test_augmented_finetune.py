@@ -180,7 +180,8 @@ class AugmentedFinetuneTests(unittest.TestCase):
                     state_path = interrupted/f'epoch{epoch}.pt'
                     shutil.copy2(root/f'epoch{epoch}.pt', state_path)
                     resumed_config = copy.deepcopy(config)
-                    resumed_config['resume_state'] = {'path': str(state_path), 'sha256': sha256(state_path)}
+                    digest = sha256(state_path).upper() if epoch == 1 else sha256(state_path)
+                    resumed_config['resume_state'] = {'path': str(state_path), 'sha256': digest}
                     with patch('src.augmented_finetune.load_checkpoint', side_effect=reload_model), \
                             patch('src.augmented_finetune.load_training_records', return_value=(fit, val, classes, metadata)):
                         resumed_metrics = run(resumed_config, resumed_output, {'commit': 'resumed-test', 'dirty': False})

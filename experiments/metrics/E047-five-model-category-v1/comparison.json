@@ -1,0 +1,24 @@
+{
+  "equal": {
+    "correct": 968,
+    "val_accuracy": 0.9080675422138836,
+    "val_examples": 1066
+  },
+  "weighted": {
+    "correct": 967,
+    "paired_vs_equal": {
+      "accuracy_difference": -0.0009380863039399625,
+      "corrected": 0,
+      "descriptive_paired_bootstrap_95pct": [
+        -0.0028142589118198874,
+        0.0
+      ],
+      "net_correct": -1,
+      "prediction_disagreements": 2,
+      "regressed": 1,
+      "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+    },
+    "val_accuracy": 0.9071294559099438,
+    "val_examples": 1066
+  }
+}

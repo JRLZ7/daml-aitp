@@ -1412,3 +1412,9 @@ record after tests of restart state and exact center/TTA/blend inference. Use a
 new controller without consumed recovery waits, CPU4 and temporary idle-sleep
 protection scoped to its lifetime. Codex implements, executes and verifies;
 Spencer authorized following the plan. New deeper gains remain unmeasured.
+
+D-R004 authorization: automatic approval review rejected preparation/launch
+twice, interpreting the earlier no-outstanding-models instruction as blocking
+the documented deeper fallback. No deeper job started during those denials.
+Spencer then explicitly replied Approved by me; the same operation was accepted
+and E035 started. E023 and BEiT remain excluded. E036 remains preflight-gated.
