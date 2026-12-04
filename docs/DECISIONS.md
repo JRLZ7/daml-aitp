@@ -1254,3 +1254,5 @@ All source/fold/CP/reload checks pass, actual fresh-output max differences
 5.022e-7/3.306e-7. No new best or92% claim. Preserve E037; the previously declared
 E042 combination remains conditional on E040 finishing below target and uses
 these exact unchanged parameters. No validation-weight fitting or new backbones.
+
+D-E040 measured E044: interrupted mixup best verifies953center/952TTA/962blend, all fresh labels match (max3.252e-7). No new best; keep E037966. Partial17-epoch source is explicitly recorded, not a completed20-epoch trial. E043 context remains active.

@@ -227,3 +227,5 @@ be relaunched. D-E041 prepares E045/E046, a targeted official384 initialization
 of the same ConvNeXt-Base architecture plus six-setting fitting-CV linear SVM,
 only after recovery below target. No bigger model or remaining-screen restart.
 All new source/model gains remain unmeasured until actual runs and image checks.
+
+E044 recovery verified953center/952TTA/962fixedblend after17 completed source epochs. E037966 remains best; E043 active and deeper/384 follow-ups conditional.
