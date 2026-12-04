@@ -1,4 +1,7 @@
 import unittest
+import tempfile
+from pathlib import Path
+import json
 
 import numpy as np
 
@@ -6,6 +9,36 @@ from src.category_voting import learn_weights, weighted_probabilities, local_cal
 
 
 class CategoryVotingTests(unittest.TestCase):
+    def test_reused_classifier_output_requires_unchanged_checkpoint_and_csv(self):
+        import joblib
+        import pandas as pd
+        from src.common import sha256, write_json
+        from src.category_voting import reused_verified_members
+        from src.evaluate import save_validation
+        from src.classifier_screen import build_classifier
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fresh = root/'full-image-recheck'
+            fresh.mkdir()
+            x = np.random.default_rng(4).normal(size=(20, 2)); y = np.arange(20) % 2
+            model = build_classifier('linear_svm'); model.fit(x, y)
+            checkpoint = root/'best_bundle.joblib'
+            joblib.dump({'classifier': model}, checkpoint)
+            digest = sha256(checkpoint)
+            values = model.predict_proba(x[:4])
+            records = pd.DataFrame({'id': ['a','b','c','d'], 'label': ['a','b','a','b']})
+            save_validation(fresh, records.id.tolist(), y[:4], values, ['a','b'])
+            write_json(root/'metrics.json', {'bundle_sha256': digest})
+            write_json(fresh/'verification.json', {'all_validation_labels_match': True, 'all_ids_targets_classes_match': True,
+                'bundle_sha256': digest, 'fresh_predictions_sha256': sha256(fresh/'val_predictions.csv')})
+            manifest = {'members': [{'checkpoint': str(checkpoint), 'checkpoint_sha256': digest}]}
+            actual, inputs = reused_verified_members([root], manifest, records, ['a','b'], {})
+            np.testing.assert_allclose(actual[0], values, rtol=0, atol=1e-15)
+            self.assertIn(str(checkpoint), inputs)
+            with (fresh/'val_predictions.csv').open('a') as stream: stream.write('\n')
+            with self.assertRaisesRegex(ValueError, 'verification differs'):
+                reused_verified_members([root], manifest, records, ['a','b'], {})
+
     def test_saved_svm_recipe_rebuilds_calibration_indices_for_outer_subset(self):
         from sklearn.calibration import CalibratedClassifierCV
         from src.svm_search import estimator

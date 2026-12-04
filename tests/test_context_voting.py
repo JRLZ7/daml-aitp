@@ -81,6 +81,8 @@ class ContextVotingTests(unittest.TestCase):
                 frame.insert(0, 'true_label', records.label.tolist())
                 frame.insert(0, 'id', records.id.tolist())
                 frame.to_csv(member['predictions'], index=False)
+                member['predictions_sha256'] = sha256(Path(member['predictions']))
+            write_json(source/'manifest.json', base)
             fresh_dir = source/'full-image-recheck'
             save_comparison(fresh_dir, records.id.tolist(), np.array([0, 1, 0]), center, weights, classes)
             np.savez_compressed(fresh_dir/'member_probabilities.npz', probabilities=center,
@@ -120,6 +122,15 @@ class ContextVotingTests(unittest.TestCase):
                 category_actual = pd.read_csv(category_args.output)
                 category_expected = pd.read_csv(fresh_dir/'weighted/val_predictions.csv').set_index('id').loc[['c', 'a', 'b']]
                 self.assertEqual(category_actual.label.tolist(), category_expected.pred_label.tolist())
+                from src.category_voting import verify_images as verify_category
+                verify_args = SimpleNamespace(manifest=source/'manifest.json', output_dir=root/'reused_category',
+                    cpu_threads=1, batch_size=2, reuse_verified_dirs=[source])
+                with patch('src.category_voting.load_training_records', return_value=(None, records, classes, metadata)), \
+                        patch('src.category_voting.infer_members', side_effect=AssertionError('must reuse verified image outputs')):
+                    verify_category(verify_args)
+                reused_proof = json.loads((verify_args.output_dir/'verification.json').read_text())
+                self.assertTrue(reused_proof['all_member_labels_match'])
+                self.assertTrue(reused_proof['reused_verified_source_sha256'])
                 recovered_output = root/'recovered'
                 recovered_output.mkdir()
                 recovered_config = {**config, 'completed_view_recovery': {'directory': str(output),

@@ -757,13 +757,19 @@ members with the same fitting-only category rule:
 
 ```powershell
 .venv/Scripts/python.exe -m src.category_voting train --config configs/five_model_category.yaml --run-id E047-five-model-category-v1 --owner Codex
-.venv/Scripts/python.exe -m src.category_voting verify-images --manifest outputs/E047-five-model-category-v1/manifest.json --output-dir outputs/E047-five-model-category-v1/full-image-recheck --cpu-threads 2 --batch-size 4
+.venv/Scripts/python.exe -m src.category_voting verify-images --manifest outputs/E047-five-model-category-v1/manifest.json --output-dir outputs/E047-five-model-category-v1/full-image-recheck --cpu-threads 2 --batch-size 4 --reuse-verified-dirs outputs/E037-four-model-category-v1 outputs/E046-convnext384-svm-v1
 ```
 
 `refit_saved_classifier: true` clones the saved calibrated single-encoder SVM
 recipe and rebuilds calibration indices inside each fitting fold. This preserves
 CV-selected scaling/C without reusing full-fitting indices on smaller subsets.
 E047 is predeclared and unmeasured until run and image verification finish.
+The optional reuse flag requires every member to be covered by unchanged,
+previously actual-image-verified checkpoint/output hashes with matching shared
+rows/classes. It records reused source hashes and identifies the verification
+as composition of existing image outputs. Omitting it runs all images again.
+The real E037 reuse check reproduced962equal/966weighted exactly; it is a
+verification-policy check, not a new trained-model result.
 
 Verified center-view category ensembles (including E037 and, once verified,
 E047) also support submission inference:

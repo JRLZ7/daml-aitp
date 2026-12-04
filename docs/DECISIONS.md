@@ -1254,6 +1254,16 @@ verified E047 use the same exact equal/weighted rule as validation. Synthetic
 actual-image/sample-order checks precede use; no real submission execution or
 upload is implied by the CLI addition. Preserve the existing S003 CSV.
 
+D-E041 verification efficiency, pre-execution: allow category verification to
+compose previously actual-image-verified member outputs instead of rerunning
+unchanged encoders. Require complete source proofs, exact current checkpoint
+hashes, manifest/weights/raw NPZ or classifier fresh-CSV hashes, shared rows,
+targets/classes, and full coverage of the new ensemble's members. Record every
+reused source hash and recheck after composition. Never reuse cached-only or
+incomplete/unverified results. The output states that image outputs were reused;
+it does not claim a new image pass. This can save four redundant E047 encoder
+passes while preserving the exact inference rule. Reject on any source change.
+
 2026-12-04 D-E039 measured E041: temperatures[.80214349,.86234265,1.17831983,
 1.38709147], fitted-only NLL improved for each member. Main validation temp-only
 962/1066, temp+global965, below E037966. Global optimization converged in7iterations.

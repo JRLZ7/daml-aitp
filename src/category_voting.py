@@ -271,6 +271,61 @@ def train(args):
             append_result(row)
 
 
+def reused_verified_members(directories, manifest, records, classes, metadata):
+    available, inputs = {}, {}
+    for directory in directories:
+        directory = Path(directory)
+        proof_path = directory/'full-image-recheck/verification.json'
+        proof = json.loads(proof_path.read_text())
+        inputs[str(proof_path)] = sha256(proof_path)
+        if (directory/'manifest.json').exists():
+            path = directory/'manifest.json'
+            base = json.loads(path.read_text())
+            weights_path = directory/'weights.json'
+            values_path = directory/'full-image-recheck/member_probabilities.npz'
+            if (not proof['all_member_labels_match'] or not proof['both_ensemble_labels_match'] or
+                    base['classes'] != classes or base['split_metadata'] != metadata or
+                    proof['manifest_sha256'] != sha256(path) or proof['weights_sha256'] != sha256(weights_path) or
+                    base['weights_sha256'] != sha256(weights_path) or
+                    proof['member_probabilities_sha256'] != sha256(values_path)):
+                raise ValueError('Reused category image verification differs')
+            with np.load(values_path, allow_pickle=False) as stored:
+                if (stored['ids'].tolist() != records.id.tolist() or stored['classes'].tolist() != classes or
+                        stored['checkpoint_sha256'].tolist() != [member['checkpoint_sha256'] for member in base['members']]):
+                    raise ValueError('Reused category rows/classes/checkpoints differ')
+                arrays = stored['probabilities'].copy()
+            weighted_probabilities(arrays, np.asarray(base['weights']))
+            for member, values in zip(base['members'], arrays):
+                checkpoint = repo_path(member['checkpoint'])
+                if sha256(checkpoint) != member['checkpoint_sha256']:
+                    raise ValueError('Reused category checkpoint changed')
+                inputs[str(checkpoint)] = member['checkpoint_sha256']
+                available[member['checkpoint_sha256']] = values
+            for source in [path, weights_path, values_path]:
+                inputs[str(source)] = sha256(source)
+        else:
+            checkpoint = directory/'best_bundle.joblib'
+            digest = sha256(checkpoint)
+            values_path = directory/'full-image-recheck/val_predictions.csv'
+            metrics_path = directory/'metrics.json'
+            metrics = json.loads(metrics_path.read_text())
+            if (not proof['all_validation_labels_match'] or not proof['all_ids_targets_classes_match'] or
+                    proof['bundle_sha256'] != digest or metrics['bundle_sha256'] != digest or
+                    proof['fresh_predictions_sha256'] != sha256(values_path)):
+                raise ValueError('Reused classifier image verification differs')
+            _, _, arrays = load_prediction_arrays([values_path], records, classes)
+            available[digest] = arrays[0]
+            for source in [checkpoint, values_path, metrics_path]:
+                inputs[str(source)] = sha256(source)
+    arrays = []
+    for member in manifest['members']:
+        digest = member['checkpoint_sha256']
+        if digest not in available or sha256(repo_path(member['checkpoint'])) != digest:
+            raise ValueError('Verified image sources do not cover unchanged ensemble members')
+        arrays.append(available[digest])
+    return arrays, inputs
+
+
 def verify_images(args):
     manifest = json.loads(args.manifest.read_text())
     if sha256(args.manifest.parent / 'weights.json') != manifest['weights_sha256']:
@@ -282,7 +337,11 @@ def verify_images(args):
     if args.output_dir.exists():
         raise ValueError('Verification output exists')
     torch.set_num_threads(args.cpu_threads)
-    arrays = infer_members(manifest, records, repo_path(manifest['config']['data_directory']) / 'images', args.batch_size)
+    reused = {}
+    if getattr(args, 'reuse_verified_dirs', None):
+        arrays, reused = reused_verified_members(args.reuse_verified_dirs, manifest, records, classes, metadata)
+    else:
+        arrays = infer_members(manifest, records, repo_path(manifest['config']['data_directory']) / 'images', args.batch_size)
     paths = [repo_path(member['predictions']) for member in manifest['members']]
     for member, path in zip(manifest['members'], paths):
         if sha256(path) != member['predictions_sha256']:
@@ -300,7 +359,11 @@ def verify_images(args):
     np.savez_compressed(args.output_dir / 'member_probabilities.npz', probabilities=np.asarray(arrays),
                         ids=np.asarray(ids), classes=np.asarray(classes),
                         checkpoint_sha256=np.asarray([member['checkpoint_sha256'] for member in manifest['members']]))
+    if any(sha256(Path(path)) != digest for path, digest in reused.items()):
+        raise ValueError('Reused image verification source changed during execution')
     write_json(args.output_dir / 'verification.json', {'all_member_labels_match': True, 'both_ensemble_labels_match': True,
+               'reused_verified_source_sha256': reused,
+               'scope': 'Reused unchanged actual-image-verified member outputs' if reused else 'Reloaded checkpoints on actual images',
                'manifest_sha256': sha256(args.manifest), 'weights_sha256': manifest['weights_sha256'],
                'member_probabilities_sha256': sha256(args.output_dir / 'member_probabilities.npz'),
                'member_max_probability_differences': [float(np.abs(a-b).max()) for a,b in zip(arrays,cached)]})
@@ -348,6 +411,7 @@ def main():
     verifying.add_argument('--output-dir', type=Path, required=True)
     verifying.add_argument('--batch-size', type=int, default=8)
     verifying.add_argument('--cpu-threads', type=int, default=4)
+    verifying.add_argument('--reuse-verified-dirs', type=Path, nargs='+')
     predicting = commands.add_parser('predict')
     predicting.add_argument('--manifest', type=Path, required=True)
     predicting.add_argument('--data-dir', type=Path)
