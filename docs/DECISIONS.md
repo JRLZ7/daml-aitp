@@ -1281,3 +1281,19 @@ D-E040 measured E044: interrupted mixup best verifies953center/952TTA/962blend, 
 D-S004 final experiment state: E043 verified963equal/966weighted, tying E037 weighted. E042 failed before scores because the recovery reference_predictions path still pointed at incomplete E040; preserve this Codex configuration failure, no retry. E035/E036/E045/E046/E047 cancelled unstarted by Spencer stop instruction. Target981/1066 was not reached. Existing E037966 remains selected for S004; no experiment process is running.
 
 D-S004 completed: S004 CSV1340 unique sample-ordered id,label rows; source/model/data hashes and old S003 unchanged. Best source remains E037966/1066. No new validation or Kaggle measurement/upload. All queued work cancelled by user; only final process-exit check remains.
+
+2026-12-04 follow-up: Spencer reports89.8% test accuracy for E037. Record this as
+user-reported external evaluation, separate from verified local966/1066=90.62%.
+Platform, evaluated subset size and exact uploaded file identity were not supplied;
+do not infer a test error count from the1340-row export. Preserve the historical
+export verification and validation scores. The dated report is stored in
+experiments/metrics/S004-E037-category-submission-v1/reported_test_result.json.
+The approximately0.82-percentage-point gap does not establish its cause.
+
+At Spencer's request, Codex wrote docs/NEXT_STEPS.md covering the cancelled
+deeper-training,384-feature/SVM/five-model plans and failed calibration retry.
+Proposed priority now favors stronger frozen features before another long fit,
+given the modest measured gains from prior fine-tuning/calibration. This is a
+planning recommendation without measured gains. Keep shared splits, fitting-only
+selection and exact source checks; test feedback must not become a tuning set.
+No model, controller, training or submission was restarted. The stop remains in force.

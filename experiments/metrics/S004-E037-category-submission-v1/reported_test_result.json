@@ -1,0 +1,17 @@
+{
+  "reported_on": "2026-12-04",
+  "reported_by": "Spencer",
+  "model_run": "E037-four-model-category-v1-weighted",
+  "associated_local_submission_run": "S004-E037-category-submission-v1",
+  "associated_local_csv_sha256": "8bb437c2c966ab5b4ba5f3a4f0a1117954b1d64f50c27c766208cac5e91cf545",
+  "reported_test_accuracy": 0.898,
+  "source": "User message: that model only received 89.8% test accuracy",
+  "verification_status": "user_reported_not_independently_reproduced",
+  "evaluation_platform": null,
+  "evaluated_examples": null,
+  "exact_submitted_file_independently_confirmed": false,
+  "local_validation_correct": 966,
+  "local_validation_examples": 1066,
+  "local_validation_accuracy": 0.9061913696060038,
+  "historical_export_verification_preserved": true
+}

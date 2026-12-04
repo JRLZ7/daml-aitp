@@ -726,6 +726,11 @@ See the integration review and run notes for actual execution/contribution recor
 review and understand the code and update this disclosure as work continues.
 # Recovering interrupted current-model experiments
 
+See [next steps](docs/NEXT_STEPS.md) for the planned continuation. Spencer reports
+**89.8% test accuracy** for E037, separately from **90.62% local validation**.
+The test result is user-reported; no new run or submission was performed to
+produce the handoff. All experiments remain stopped.
+
 Current status (2026-12-04): Spencer requested export of the best verified model
 and then stopping. E037's four-member category-weighted ensemble is selected
 at966/1066 (90.6191%) validation, tied with the costlier E043 three-crop variant.
