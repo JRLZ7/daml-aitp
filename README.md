@@ -792,6 +792,15 @@ linear SVM, verifying each on actual images. It does not depend on historical
 recovery completion/failure flags. Status is saved in
 `outputs/convnext384-resumed.schedule.json`; no other backbone is resumed. Configurations
 are `configs/convnext384_frozen.yaml` and `configs/convnext384_svm.yaml`.
+For an unattended current pipeline, `scripts/keep_pipeline_awake.ps1 -ControllerPid`
+accepts its actual PowerShell controller PID, verifies the command and binds to
+its creation time. It requests temporary system activity and releases it when
+that controller exits or authorization stops. The display may turn off and
+manual sleep remains available; no power-profile setting is changed. See
+[Microsoft's API documentation](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate).
+Activity is recorded in `outputs/pipeline-awake.status.json`. This helper was
+successfully activated for the resumed E045/E046 pipeline; it is not a startup
+service or a scheduled task.
 Each result requires an actual-image reload comparison. Neural `src.evaluate`
 now accepts `--cpu-threads` and `--reference-predictions` for that comparison.
 No real E045/E046 gain is measured yet; the outstanding backbone screen stays stopped.

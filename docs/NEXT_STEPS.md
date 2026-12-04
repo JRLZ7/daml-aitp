@@ -2,8 +2,9 @@
 
 Updated December 4, 2026. Spencer has explicitly authorized following this plan.
 The 384-pixel ConvNeXt and SVM are the first resumed candidates; the five-model
-ensemble depends on their fitting evidence. Deeper training and the calibration
-retry remain later conditional steps. E023 and BEiT remain stopped/deferred.
+ensemble depends on their fitting evidence. Deeper training remains conditional;
+the independent calibration retry has completed without improving the baseline.
+E023 and BEiT remain stopped/deferred.
 
 ## Current baseline and the reported test result
 
@@ -44,8 +45,8 @@ The deeper-training and higher-resolution paths had separate conditional queues.
 
 | Work | Reserved experiments | Purpose | Current status |
 | --- | --- | --- | --- |
-| Earlier ConvNeXt activation caches | E035 | Allow more encoder layers to train | Cancelled before execution |
-| Deeper ConvNeXt fine-tuning | E036 | Adapt the last six stage-2 blocks, stage 3 and scene head | Cancelled before execution |
+| Earlier ConvNeXt activation caches | E035 | Allow more encoder layers to train | Later conditional step; not started |
+| Deeper ConvNeXt fine-tuning | E036 | Adapt the last six stage-2 blocks, stage 3 and scene head | Later conditional step; not started |
 | Official 384-pixel ConvNeXt-Base initialization | E045 | Improve spatial features with the same architecture | Reauthorized; first candidate |
 | Linear SVM on the new features | E046 | Select regularization and scaling using fitting-only CV | Reauthorized after E045 |
 | Five-model category-weighted ensemble | E047 | Add the new SVM to E037's four members | Reauthorized conditionally on fitting evidence |
@@ -54,7 +55,7 @@ The deeper-training and higher-resolution paths had separate conditional queues.
 The outstanding E023 architecture screen remains stopped, and BEiT remains
 deferred. Neither is part of this proposed continuation.
 
-## Recommended order if work is explicitly resumed
+## Execution order
 
 ### 1. Strengthen the comparison process
 

@@ -1365,3 +1365,10 @@ D-R003 completed E048: temperature-only966/1066, temperature+global964/1066.
 Both verification checks pass with zero probability difference on the source-
 bound actual-image outputs. No new best; retain E037. No further calibration
 parameter search is scheduled. E045 remains the only heavy experiment.
+
+D-R001 operational support: a temporary idle-sleep request is bound to the
+verified current ConvNeXt controller PID and its creation time. The helper
+releases it at controller exit/stop authorization, allows display/manual sleep,
+and does not change the persistent power profile. Native API activation
+succeeded; no startup service/scheduled task is installed. This supports the
+authorized long CPU pipeline without changing any model or selection rule.
