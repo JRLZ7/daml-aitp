@@ -123,11 +123,15 @@ def diagnose(output, validation, classes, extra):
     for identifier in ['E015-convnext-independent-v1', 'E017-deit3-independent-v1',
                        'E024-linear-svm-search-v1', 'E026-finetuned-linear-svm-search-v1']:
         paths[identifier] = ROOT / 'outputs' / identifier / 'val_predictions.csv'
+    for mode in ['soft', 'hard']:
+        paths[f'E027-ensemble-{mode}'] = ROOT / 'outputs/E027-three-model-voting-v1' / mode / 'val_predictions.csv'
     targets = np.asarray([classes.index(label) for label in validation['label']])
     rows, confusions, summaries = [], [], []
+    seen_paths = set()
     for name, path in paths.items():
-        if not path.exists():
+        if not path.exists() or path.resolve() in seen_paths:
             continue
+        seen_paths.add(path.resolve())
         frame = pd.read_csv(path, dtype={'id': str})
         if not frame['id'].is_unique or set(frame['id']) != set(validation['id']):
             raise ValueError('Diagnostic IDs differ')
@@ -228,15 +232,17 @@ def train(args):
         diagnose(output, validation, classes, [(member['name'], repo_path(member['predictions'])) for member in members])
         for mode, metrics in results.items():
             row = result_row(f'{args.run_id}-{mode}', args.owner, provenance, f'category_voting_{mode}',
-                             ';'.join(weight_data['members']), 'D-E028')
+                             ';'.join(weight_data['members']), config.get('decision_id', 'D-E028'))
             row.update(status='completed', val_accuracy=metrics['val_accuracy'], val_examples=len(validation),
+                       reference_run=config.get('reference_run', 'E028-category-voting-v1-equal'),
+                       hypothesis='Fitting-only category weights combine completed frozen models',
                        notes_path=f'experiments/notes/{args.run_id}.md', artifacts_path=f'outputs/{args.run_id}/{mode}',
                        config_path=f'outputs/{args.run_id}/config.json')
             rows.append(row)
         print(results, flush=True)
     except Exception:
         (output / 'failure.txt').write_text(traceback.format_exc())
-        rows = [result_row(args.run_id, args.owner, provenance, 'category_voting', str(args.config), 'D-E028')]
+        rows = [result_row(args.run_id, args.owner, provenance, 'category_voting', str(args.config), config.get('decision_id', 'D-E028'))]
         raise
     finally:
         for row in rows:
@@ -254,7 +260,7 @@ def verify_images(args):
         raise ValueError('Category ensemble split/classes differ')
     if args.output_dir.exists():
         raise ValueError('Verification output exists')
-    torch.set_num_threads(4)
+    torch.set_num_threads(args.cpu_threads)
     arrays = infer_members(manifest, records, repo_path(manifest['config']['data_directory']) / 'images', args.batch_size)
     paths = [repo_path(member['predictions']) for member in manifest['members']]
     for member, path in zip(manifest['members'], paths):
@@ -291,12 +297,13 @@ def main():
     verifying.add_argument('--manifest', type=Path, required=True)
     verifying.add_argument('--output-dir', type=Path, required=True)
     verifying.add_argument('--batch-size', type=int, default=8)
+    verifying.add_argument('--cpu-threads', type=int, default=4)
     args = parser.parse_args()
     if args.command == 'train':
         train(args)
     else:
-        if args.batch_size < 1:
-            parser.error('Batch size must be positive')
+        if args.batch_size < 1 or args.cpu_threads < 1:
+            parser.error('Batch size and CPU threads must be positive')
         verify_images(args)
 
 

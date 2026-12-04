@@ -1,0 +1,2 @@
+method,val_accuracy,correct,val_examples
+logistic,0.8930581613508443,952,1066

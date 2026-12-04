@@ -1,0 +1,3 @@
+method,val_accuracy,correct,val_examples
+lda,0.8921200750469043,951,1066
+qda,0.8799249530956847,938,1066

@@ -1,0 +1,232 @@
+from pathlib import Path
+import json
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+import torch
+from PIL import Image
+import pandas as pd
+from torchvision.transforms import ToTensor
+
+from src.augmented_finetune import (MultiViewActivations, TrainableEMA, assert_frozen_state,
+                                    mix_training_batch, validate_cache_initialization)
+
+
+class AugmentedFinetuneTests(unittest.TestCase):
+    def test_tiny_real_encoder_training_export_tta_and_full_image_reload(self):
+        self._run_tiny_training(0.)
+
+    def test_mixup_training_export_tta_and_full_image_reload(self):
+        self._run_tiny_training(.4)
+
+    def test_deeper_cache_creation_training_and_full_image_reload(self):
+        self._run_tiny_training(.4, stage2_blocks=1)
+
+    def _run_tiny_training(self, mixup_alpha, stage2_blocks=0):
+        from timm.models.convnext import ConvNeXt
+        from src.augmented_finetune import run
+        from src.common import sha256
+        from src.evaluate import save_validation
+        from src.finetune import frozen_prefix
+        from src.timm_models import state_digest
+        from src.convnext_suffix import prefix_for_suffix
+        from src.deeper_cache import build_cache
+
+        class TinyScene(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.encoder = ConvNeXt(num_classes=0, depths=(1, 1, 1, 1), dims=(4, 8, 16, 32))
+                self.head = torch.nn.Linear(32, 2)
+
+            def forward(self, images):
+                return self.head(self.encoder(images))
+
+        torch.set_num_threads(1)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            images_root = root / 'data/images'
+            images_root.mkdir(parents=True)
+            generator = np.random.default_rng(42)
+            tensors = []
+            for index in range(6):
+                image = Image.fromarray(generator.integers(0, 255, (64, 64, 3), dtype=np.uint8))
+                image.save(images_root / f'{index}.png')
+                tensors.append(ToTensor()(image))
+            records = pd.DataFrame({'id': [f'i{i}' for i in range(6)],
+                                    'file_path': [f'{i}.png' for i in range(6)],
+                                    'label': ['left', 'right'] * 3})
+            fit, val = records.iloc[:4], records.iloc[4:]
+            classes, metadata, source = ['left', 'right'], {'split': 'test-only'}, {'source': 'test-only'}
+            policy = {'policy': 'test-only', 'data_config': {'input_size': [3, 64, 64],
+                                                          'mean': [0., 0., 0.], 'std': [1., 1., 1.]}}
+            initial_dir, cache_dir, output = root/'initial', root/'cache', root/'run'
+            for path in [initial_dir, cache_dir, output]:
+                path.mkdir()
+            model = TinyScene().eval()
+            checkpoint = {'architecture': 'convnext_base', 'classes': classes, 'split_metadata': metadata, 'preprocessing': policy,
+                          'pretrained_source': source, 'state_dict': model.state_dict()}
+            initial_path = initial_dir/'best.pt'
+            torch.save(checkpoint, initial_path)
+            with torch.inference_mode():
+                values = prefix_for_suffix(model.encoder, stage2_blocks)(torch.stack(tensors)).numpy()
+                initial_probs = model(torch.stack(tensors[4:])).softmax(1).numpy()
+            save_validation(initial_dir, val.id.tolist(), np.array([0, 1]), initial_probs, classes)
+            paths = []
+            for name, data in [('train0', values[:4]), ('train1', values[:4]),
+                               ('center', values[4:])]:
+                path = cache_dir/f'{name}.npy'
+                np.save(path, data)
+                paths.append(path)
+            with torch.inference_mode():
+                flipped = prefix_for_suffix(model.encoder, stage2_blocks)(torch.stack(tensors[4:]).flip(-1)).numpy()
+            np.save(cache_dir/'hflip.npy', flipped)
+            paths.append(cache_dir/'hflip.npy')
+            cache = {'complete': True, 'initial_checkpoint_sha256': sha256(initial_path),
+                     'classes': classes, 'split_metadata': metadata, 'preprocessing': policy,
+                     'pretrained_source': source,
+                     'augmentation': {'views': 1, 'scale': [.7, 1.], 'ratio': [.8, 1.25],
+                                      'horizontal_flip': .5, 'color_jitter': [.1, .1, .1, .03]}, 'seed': 42,
+                     'frozen_prefix_sha256': state_digest(prefix_for_suffix(model.encoder, stage2_blocks)),
+                     'stage2_trainable_blocks': stage2_blocks,
+                     'splits': {'train': {'ids': fit.id.tolist(), 'targets': [0, 1, 0, 1]},
+                                'validation': {'ids': val.id.tolist(), 'targets': [0, 1]}},
+                     'train_views': [str(paths[0]), str(paths[1])],
+                     'validation_views': {'center': str(paths[2]), 'hflip': str(paths[3])},
+                     'file_sha256': {str(path): sha256(path) for path in paths}}
+            (cache_dir/'augmentation_cache.json').write_text(json.dumps(cache))
+            for path in [root/'old/weighted', root/'old/full-image-recheck/weighted']:
+                path.mkdir(parents=True)
+                save_validation(path, val.id.tolist(), np.array([0, 1]), initial_probs, classes)
+            (root/'old/full-image-recheck/verification.json').write_text(json.dumps({'both_ensemble_labels_match': True}))
+            config = {'project': {'seed': 42}, 'data': {'directory': str(root/'data'), 'split_directory': str(root), 'batch_size': 2},
+                      'model': {'pretrained_weights': 'test-only'},
+                      'source': {'checkpoint': str(initial_path), 'augmentation_cache': str(cache_dir),
+                                 'expected_checkpoint_sha256': sha256(initial_path)},
+                      'augmentation': {'views': 1, 'scale': [.7, 1.], 'ratio': [.8, 1.25],
+                                       'horizontal_flip': .5, 'color_jitter': [.1, .1, .1, .03]},
+                      'experiment': {}, 'cache': {'batch_size': 2},
+                      'training': {'cpu_threads': 1, 'epochs': 1, 'label_smoothing': .1, 'final_lr_factor': .1,
+                                   'ema_decay': .5, 'mixup_alpha': mixup_alpha, 'encoder_learning_rate': 1e-5, 'head_learning_rate': 1e-4,
+                                   'stage2_trainable_blocks': stage2_blocks, 'stage2_learning_rate': 5e-6,
+                                   'weight_decay': .05, 'target_accuracy': 1., 'stop_on_target': True},
+                      'inference': {'old_ensemble_predictions': str(root/'old/weighted/val_predictions.csv'), 'new_tta_weight': .5}}
+
+            def reload_model(path, device):
+                saved = torch.load(path, map_location='cpu', weights_only=True)
+                restored = TinyScene().eval()
+                restored.load_state_dict(saved['state_dict'])
+                return restored, ToTensor(), saved
+
+            if stage2_blocks:
+                with patch('src.deeper_cache.load_checkpoint', side_effect=reload_model), \
+                        patch('src.deeper_cache.load_training_records', return_value=(fit, val, classes, metadata)):
+                    cache_verification = build_cache(config, cache_dir)
+                self.assertTrue(cache_verification['sampled_boundary_composition_matches'])
+            with patch('src.augmented_finetune.load_checkpoint', side_effect=reload_model), \
+                    patch('src.augmented_finetune.load_training_records', return_value=(fit, val, classes, metadata)):
+                metrics = run(config, output, {'commit': 'test-only', 'dirty': False})
+            self.assertTrue(metrics['full_image_labels_match_all_variants'])
+            self.assertEqual(set(metrics['variants']), {'center', 'tta', 'ensemble'})
+            self.assertEqual(metrics['epochs_completed'], 1)
+            self.assertTrue((output/'best.pt').exists())
+            for variant in ['center', 'tta', 'ensemble']:
+                self.assertTrue((output/'full-image-recheck'/variant/'val_predictions.csv').exists())
+                self.assertEqual(metrics['fresh_predictions_sha256'][variant],
+                                 sha256(output/'full-image-recheck'/variant/'val_predictions.csv'))
+            history = json.loads((output/'history.json').read_text())
+            key = 'train_mixed_target_accuracy_online' if mixup_alpha else 'train_view_accuracy_online'
+            self.assertTrue(0 <= history[0][key] <= 1)
+
+    def test_mixup_is_reproducible_preserves_inputs_and_rng(self):
+        values = torch.arange(16, dtype=torch.float32).reshape(4, 1, 2, 2)
+        labels = torch.arange(4)
+        original = values.clone()
+        state = torch.random.get_rng_state().clone()
+        mixed, paired, coefficient = mix_training_batch(values, labels, .4, np.random.default_rng(76))
+        again = mix_training_batch(values, labels, .4, np.random.default_rng(76))
+        self.assertTrue(0 < coefficient < 1)
+        torch.testing.assert_close(mixed, coefficient*values+(1-coefficient)*values[paired])
+        self.assertTrue(torch.equal(mixed, again[0]))
+        self.assertTrue(torch.equal(values, original))
+        self.assertTrue(torch.equal(torch.random.get_rng_state(), state))
+        for invalid in [0, -1, float('nan'), float('inf')]:
+            with self.assertRaises(ValueError):
+                mix_training_batch(values, labels, invalid, np.random.default_rng(1))
+
+    def test_cache_reuse_requires_opt_in_pinned_producer_and_identical_prefix(self):
+        from src.common import sha256
+        with tempfile.TemporaryDirectory() as directory:
+            checkpoint = Path(directory)/'control.pt'
+            checkpoint.write_bytes(b'independent control')
+            cache = {'complete': True, 'initial_checkpoint_sha256': 'producer', 'frozen_prefix_sha256': 'same-prefix'}
+            for source in [{}, {'allow_equivalent_frozen_prefix': True},
+                           {'allow_equivalent_frozen_prefix': True, 'cache_producer_checkpoint_sha256': 'wrong'}]:
+                with self.assertRaisesRegex(ValueError, 'does not match'):
+                    validate_cache_initialization(cache, checkpoint, source, 'same-prefix')
+            source = {'allow_equivalent_frozen_prefix': True, 'cache_producer_checkpoint_sha256': 'producer'}
+            validate_cache_initialization(cache, checkpoint, source, 'same-prefix')
+            with self.assertRaisesRegex(ValueError, 'prefix differs'):
+                validate_cache_initialization(cache, checkpoint, source, 'changed-prefix')
+            cache['initial_checkpoint_sha256'] = sha256(checkpoint)
+            validate_cache_initialization(cache, checkpoint, {}, 'same-prefix')
+            cache['complete'] = False
+            with self.assertRaisesRegex(ValueError, 'incomplete'):
+                validate_cache_initialization(cache, checkpoint, {}, 'same-prefix')
+
+    def test_ema_leaves_frozen_parameters_untouched_and_restores_raw_on_exception(self):
+        model = torch.nn.Sequential(torch.nn.Linear(2, 2), torch.nn.Linear(2, 2))
+        model[0].requires_grad_(False)
+        ema = TrainableEMA(model, .5)
+        self.assertEqual(set(ema.values), {'1.weight', '1.bias'})
+        frozen = model[0].weight.detach().clone()
+        initial = model[1].weight.detach().clone()
+        with torch.no_grad():
+            model[1].weight.add_(1)
+        ema.update(model)
+        raw = model[1].weight.detach().clone()
+        with self.assertRaisesRegex(RuntimeError, 'test restore'):
+            with ema.apply(model):
+                torch.testing.assert_close(model[1].weight, initial+.5)
+                self.assertTrue(torch.equal(model[0].weight, frozen))
+                raise RuntimeError('test restore')
+        self.assertTrue(torch.equal(model[1].weight, raw))
+        self.assertTrue(torch.equal(model[0].weight, frozen))
+
+    def test_each_image_cycles_all_views_without_target_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paths = []
+            for view in range(3):
+                path = Path(directory) / f'view{view}.npy'
+                np.save(path, np.full((4, 2, 3, 3), view, dtype=np.float32))
+                paths.append(path)
+            labels, ids = torch.tensor([0, 1, 0, 1]), ['a', 'b', 'c', 'd']
+            dataset = MultiViewActivations(paths, labels, ids, 42)
+            try:
+                observed = [set() for _ in ids]
+                for epoch in range(3):
+                    dataset.set_epoch(epoch)
+                    for index in range(4):
+                        values, target = dataset[index]
+                        observed[index].add(float(values[0, 0, 0]))
+                        self.assertEqual(target, labels[index])
+                self.assertEqual(observed, [{0., 1., 2.}] * 4)
+            finally:
+                dataset.close()
+
+    def test_raw_state_guard_rejects_accidental_prefix_or_normalization_changes(self):
+        initial = {'encoder.stem.weight': torch.ones(2), 'encoder.head.norm.weight': torch.ones(2),
+                   'encoder.stages.3.weight': torch.ones(2), 'head.weight': torch.ones(2)}
+        selected = {name: value.clone() for name, value in initial.items()}
+        selected['encoder.stages.3.weight'].add_(1)
+        selected['head.weight'].add_(1)
+        result = assert_frozen_state(initial, selected)
+        self.assertEqual(result['changed_final_stage_tensors'], 1)
+        selected['encoder.head.norm.weight'].add_(1)
+        with self.assertRaisesRegex(ValueError, 'Frozen state changed'):
+            assert_frozen_state(initial, selected)
+
+
+if __name__ == '__main__':
+    unittest.main()

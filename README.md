@@ -317,7 +317,7 @@ local validation** (950/1,066), verified full-image reload, and 1,340 test
 predictions in sample order. See [S003 provenance](experiments/notes/S003-convnext-finetuned-submission-v1.md).
 Later E015 training results do not change this CSV. Its Kaggle score is unknown.
 
-## Independent ConvNeXt fine-tuning and validation ensembles
+## Requested architecture screen
 
 The requested architecture screen uses the reviewed, pinned checkpoint catalog
 in `configs/backbone_sources.json`. E022 completed its bounded run; E023 is the
@@ -335,6 +335,8 @@ and verifies each saved checkpoint on full validation images. Read `status.json`
 and `comparison.csv` in the suite output for actual outcomes; pending, failed,
 and provenance-deferred entries have no accuracy claim. BEiT remains deferred
 pending permission for its tokenizer provenance. A suite cannot overwrite itself.
+
+## Independent ConvNeXt fine-tuning and validation ensembles
 
 The new final-stage trainer starts from the pinned ImageNet source and does not
 need another teammate's scene checkpoint. It first trains an independent frozen
@@ -380,6 +382,73 @@ accuracy, log loss, and corrections/regressions. Compact archived CSVs containin
 only predicted labels and confidence are insufficient and are rejected. This
 is a validation-analysis command; it does not create a standalone ensemble model
 or a test submission. No new score is implied by implementing these paths.
+
+## SVM searches, category voting and discriminant stacking
+
+These commands use locally generated checkpoints/features, which are not in Git.
+Reserve new run IDs and notes before running. The committed configs reference the
+actual independent E015/E017/E020/E022 artifacts; edit copies for other inputs.
+Do not rerun an existing ID or replace another run's outputs.
+
+Search linear-SVM regularization, scaling and class weighting using fitting-only
+three-fold CV, then sigmoid-calibrate the selected pipeline and evaluate the main
+validation once:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.svm_search --config configs/linear_svm_search.yaml --run-id NEW_SVM_ID --owner "YOUR NAME"
+```
+
+For fine-tuned features, first extract a new cache from the exact saved E015
+checkpoint and verified unchanged-prefix activations:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.tuned_features --checkpoint outputs/E015-convnext-independent-v1/best.pt --activation-directory outputs/E015-convnext-independent-v1 --data-dir data --run-id NEW_CACHE_ID --owner "YOUR NAME"
+```
+
+Copy `configs/finetuned_linear_svm_search.yaml`, point its `cache_directory` at
+`outputs/NEW_CACHE_ID`, then use that config with `src.svm_search`. The cache must
+match the exact encoder checkpoint hash. A fine-tuned encoder has seen all fitting
+labels: its head-only CV scores are conditional diagnostics, not an unbiased
+end-to-end performance estimate. Saved SVM bundles use `src.classifier_screen
+evaluate` / `predict` (see `--help`); no new test inference is part of these searches.
+
+Compare fixed majority voting and equal-probability averaging:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.voting combine --config configs/three_model_voting.yaml --run-id NEW_VOTING_ID --owner "YOUR NAME"
+.\.venv\Scripts\python.exe -m src.voting verify-images --manifest outputs/NEW_VOTING_ID/manifest.json --output-dir outputs/NEW_VOTING_ID/full-image-recheck --batch-size 8
+```
+
+The manifest pins checkpoint and prediction hashes. Hard ties use mean probability
+among tied classes, then class order. Hard vote fractions are not calibrated
+probabilities. These commands evaluate validation images; they do not submit to Kaggle.
+
+Learn category weights from fitting-only OOF predictions of the three frozen
+backbones and compare against the exact same members with equal weights:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.category_voting train --config configs/category_voting.yaml --run-id NEW_CATEGORY_ID --owner "YOUR NAME"
+.\.venv\Scripts\python.exe -m src.category_voting verify-images --manifest outputs/NEW_CATEGORY_ID/manifest.json --output-dir outputs/NEW_CATEGORY_ID/full-image-recheck --batch-size 8
+```
+
+Outputs include `weights.csv`, fitting-fold IDs/OOF predictions, per-category
+validation precision/recall/F1, confusion pairs and model strengths/weaknesses.
+Validation category reports are descriptive; they do not fit the weights. The
+verification writes hashed fresh full-image member probabilities for stacking.
+
+Train both fixed discriminant stackers (shrinkage LDA and PCA20/regularized QDA)
+on the OOF model probabilities, with scalers/PCA fitted only on fitting data:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.discriminant_stack train --oof-directory outputs/NEW_CATEGORY_ID --run-id NEW_STACK_ID --owner "YOUR NAME"
+.\.venv\Scripts\python.exe -m src.discriminant_stack verify --checkpoint outputs/NEW_STACK_ID/lda/bundle.joblib --member-probabilities outputs/NEW_CATEGORY_ID/full-image-recheck/member_probabilities.npz --output-dir outputs/NEW_STACK_ID/lda/full-image-recheck
+```
+
+Repeat verification with `qda` in both paths. It runs the reloaded meta-model on
+verified fresh image outputs without repeating unchanged encoders. No method here
+fits on test images or labels. This shared validation has guided many experiments;
+its scores are not independent test confirmation. See D-E024 through D-E029 and
+their per-run notes for actual outcomes, failures and limitations.
 
 ## Compare center cropping with whole-image padding
 
@@ -482,6 +551,101 @@ models; save configs, individual validation predictions, timing, and outcomes.
 `experiments/results.csv` is the index of measured runs, including failed runs.
 See `experiments/results.csv` and run notes for measured results; planned runs
 have no score until execution completes.
+
+## Completed-model diversity and joint-feature SVM
+
+The four-member category recipe adds the already completed ViT AugReg to the
+E028 members. Its verified validation is966/1066 (90.62%); all four fresh-image
+members and both ensemble outputs match. Fit weights on fitting-only OOF
+predictions and verify image inference:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.category_voting train --config configs/four_model_category.yaml --run-id NEW_FOUR_MODEL_ID --owner "YOUR NAME"
+.\.venv\Scripts\python.exe -m src.category_voting verify-images --manifest outputs/NEW_FOUR_MODEL_ID/manifest.json --output-dir outputs/NEW_FOUR_MODEL_ID/full-image-recheck --batch-size 4 --cpu-threads 2
+```
+
+The joint-feature SVM (E038, verified961/1066)
+normalizes each encoder's embedding per image, concatenates in config order,
+selects C/scaling using fitting-only CV, and exports all encoders with the head.
+Existing single-encoder bundles remain compatible. Synthetic fitting/export/image
+reload checks pass, including component order/dimension checks.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.svm_search --config configs/multifeature_svm.yaml --run-id NEW_MULTI_SVM_ID --owner "YOUR NAME"
+.\.venv\Scripts\python.exe -m src.classifier_screen evaluate --checkpoint outputs/NEW_MULTI_SVM_ID/best_bundle.joblib --data-dir data --split-dir splits --output-dir outputs/NEW_MULTI_SVM_ID/full-image-recheck --batch-size 4 --cpu-threads 2 --device cpu --reference-predictions outputs/NEW_MULTI_SVM_ID/val_predictions.csv
+```
+
+The optional reference argument requires matching IDs/classes/targets, all
+prediction labels and probabilities within1e-5, and saves hashed verification.
+Multi-encoder evaluation also preserves source-bound fresh pooled features for
+later declared comparisons without repeating unchanged image encoders.
+
+E038 selected C1/no scaling with fitting-only CV and verified961/1066. The fixed
+E039 comparison applied shrinkage LDA to all four full embeddings, scoring943/1066
+with all fresh-output checks passing. Neither improves E037966. This differs
+from E029's LDA on class probabilities. Reproduction requires
+E038's successfully verified fresh-feature cache and checks all source hashes,
+IDs/classes/split and ordered dimensions before evaluating the reloaded head:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.embedding_lda --config configs/embedding_lda.yaml --run-id NEW_EMBEDDING_LDA_ID --owner "YOUR NAME"
+```
+
+The next inference test, E040 (unmeasured), uses fixed low/center/high crop
+positions along each resized image's long axis, preserving each published input
+size/resize/normalization and E037 weights. Average complete per-view ensembles
+equally; no view or weight search. It reuses hash-verified center outputs and
+computes the extra views from actual images, reusing identical square views only
+where the deployed crop_pct1 policy proves equivalence. Synthetic image
+evaluation/prediction and63 project checks pass; actual four-policy crop shapes
+were preflighted. This needs the E037 artifacts and archived fitting-context audit.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.context_voting evaluate --config configs/context_voting.yaml --run-id NEW_CONTEXT_ID --owner "YOUR NAME"
+# Implemented and tested on synthetic images; no new course test submission yet.
+.\.venv\Scripts\python.exe -m src.context_voting predict --manifest outputs/NEW_CONTEXT_ID/manifest.json --data-dir data --mode weighted --batch-size 4 --cpu-threads 2 --output submissions/context_candidate.csv
+```
+
+## Augmented training of the current ConvNeXt
+
+The outstanding E023 backbone screen is paused by Spencer's instruction. Current
+best verified validation is E037 category voting,966/1066 (90.62%);92% requires
+981/1066. The main validation has been used repeatedly for model selection.
+
+E031 completed five fitting activation views (center plus four deterministic
+augmentations), with all provenance/ID/hash checks. E032 finished20epochs of
+final-stage/head label smoothing and EMA, retaining epoch0:951center/950TTA/
+959fixedblend, all image checks pass. It did not improve center validation.
+E034 is now running manifold mixup from the independent frozen control; the deeper
+fallback remains conditional. Their gains remain unmeasured until verification.
+The implementation has synthetic end-to-end training/export/TTA/reload checks.
+
+```powershell
+# Only to reconstruct missing caches; use new unique IDs and update config paths.
+.\.venv\Scripts\python.exe -m src.augmentation_cache --config configs/augmented_finetune.yaml --run-id NEW_CACHE_ID --owner "YOUR NAME"
+# Requires the completed E031 cache paths in the selected config.
+.\.venv\Scripts\python.exe -m src.augmented_finetune --config configs/augmented_finetune.yaml --run-id NEW_AUGMENTED_ID --owner "YOUR NAME"
+.\.venv\Scripts\python.exe -m src.augmented_finetune --config configs/manifold_mixup.yaml --run-id NEW_MIXUP_ID --owner "YOUR NAME"
+```
+
+Run these large fits sequentially. Each retains epoch0, selects raw/EMA weights
+by center validation, then checks fixed center/flip TTA and a fixed equal blend
+with E028. No blend search. Outputs include per-epoch history, a standalone
+`best.pt`, validation predictions, source snapshots and fresh full-image parity.
+Mixed-target training accuracy is a weighted diagnostic. Cache reuse with a
+different trainable tail requires explicit pinned-producer opt-in and identical
+frozen-prefix/source/split/policy checks. No test data enter fitting.
+
+The conditional deeper fallback (D-E034, not yet measured) moves the cache
+boundary before the final six stage2 blocks, allowing those blocks to train too.
+Its boundary composition, gradients and complete cache/train/reload path are
+tested on synthetic images; it needs fresh caches and more CPU time.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.deeper_cache --config configs/deeper_mixup.yaml --run-id NEW_DEEP_CACHE_ID --owner "YOUR NAME"
+# Update source.augmentation_cache in a new config to the completed cache above.
+.\.venv\Scripts\python.exe -m src.augmented_finetune --config configs/deeper_mixup.yaml --run-id NEW_DEEP_TRAIN_ID --owner "YOUR NAME"
+```
 
 ## Project layout
 

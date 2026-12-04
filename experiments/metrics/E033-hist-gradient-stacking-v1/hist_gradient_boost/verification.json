@@ -1,0 +1,7 @@
+{
+  "all_validation_labels_match": true,
+  "checkpoint_sha256": "50a6337b5349bad18d7978a33426c6359b1531b03086c317c5b26669bc0c94c2",
+  "max_probability_difference": 0.0,
+  "member_probabilities_sha256": "a8658943c7c7079a05e3bb63cd711a505487f3bf9c6f4df1bb765559ffe94edb",
+  "scope": "Reloaded meta-model on freshly reloaded full-image base-model outputs"
+}

@@ -10,3 +10,7 @@ Bind bundles to OOF/source/checkpoint hashes; verify on E028's fresh full-image
 member outputs and joblib round-trip. Preserve class and ID order, no test fitting
 or inference, no independent test claim. Resume E023 after requested ensemble
 work. No assumed gain.
+
+## Completed outcome
+
+Both fixed methods converged without warnings. LDA951/1066 (89.2120%); QDA938/1066 (87.9925%); neither beat E028 weighted958. Both bundles round-trip exactly and reproduce all validation labels on the SHA-verified fresh full-image member outputs. Individual verification files record probability differences and source hashes. No parameter search or test data. Codex implemented, fitted and verified.

@@ -1,0 +1,11 @@
+{
+  "all_member_labels_match": true,
+  "both_voting_labels_match": true,
+  "manifest_sha256": "724f68345ffde5b5bffc1e3320a5446957cd56a7674d3236491216ebc2863db3",
+  "member_max_probability_differences": [
+    4.440892098500626e-16,
+    5.883731842293294e-07,
+    2.083705215427667e-06
+  ],
+  "validation_examples": 1066
+}

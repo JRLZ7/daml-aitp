@@ -1,0 +1,45 @@
+{
+  "best_epoch": 18,
+  "checkpoint_sha256": "4d6b493e6b4c32bf3efe19f9ef039bbfb6c0b9754cc508f22bbc5aeeac63c0b1",
+  "correct": 838,
+  "encoder_verification": {
+    "final_sha256": "3d7653c8a616426df526e957ec1f0539a77a17795ef628c7c9ffd1acfbc1b09f",
+    "initial_sha256": "3d7653c8a616426df526e957ec1f0539a77a17795ef628c7c9ffd1acfbc1b09f",
+    "unchanged": true
+  },
+  "epochs": 30,
+  "feature_device": "cpu",
+  "feature_extraction_seconds": 677.7220643002074,
+  "head_device": "cpu",
+  "head_training_seconds": 1.6479280998464674,
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "center",
+      "crop_pct": 0.95,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "pretrained_sha256": "ef617b9c8bfdb3e054e42f9681ccb4023b7be33fb76e69e6388a4ae22b135fbc",
+  "pretrained_source": "https://huggingface.co/timm/coatnet_1_rw_224.sw_in1k/blob/39eb489f432a7e7a09b96ba1a28d8a68a2747bce/model.safetensors",
+  "train_accuracy": 0.9861534833908081,
+  "val_accuracy": 0.7861163227016885,
+  "val_examples": 1066,
+  "val_loss": 0.726056694984436
+}

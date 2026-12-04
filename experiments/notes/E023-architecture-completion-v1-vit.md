@@ -8,3 +8,7 @@ Same committed split/classes and fixed 30-epoch E013 head recipe; frozen encoder
 CPU threads 4, extraction batch 8.
 Profile estimate 1446.50s; hard deadline None.
 No test fitting/inference. Save all results, source hashes and full validation reload.
+
+## Outcome
+
+Completed and full-image reload verified: 927/1066. Codex executed and verified. Compact metrics and verification are in experiments/metrics/E023-architecture-completion-v1-vit. No test fitting/inference.

@@ -1,0 +1,45 @@
+{
+  "best_epoch": 11,
+  "checkpoint_sha256": "c95319e46c7acafc038f57bedb50036048530c5c8aee179db336a8f8bf6aec41",
+  "correct": 797,
+  "encoder_verification": {
+    "final_sha256": "dad0402c0f0861e9bcedd70a2f9e6cf3f6c1823cddca64577b96029875665e09",
+    "initial_sha256": "dad0402c0f0861e9bcedd70a2f9e6cf3f6c1823cddca64577b96029875665e09",
+    "unchanged": true
+  },
+  "epochs": 30,
+  "feature_device": "cpu",
+  "feature_extraction_seconds": 1041.9173168998677,
+  "head_device": "cpu",
+  "head_training_seconds": 2.4453720999881625,
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "center",
+      "crop_pct": 0.875,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bilinear",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "pretrained_sha256": "71c7427e233904ad828b768b9683876dc71f143876cbadaa26428bfea3560fc3",
+  "pretrained_source": "https://huggingface.co/timm/resnext101_32x8d.tv_in1k/blob/d92e95e07fb02fb6fcc15bfef8c5d93177142263/model.safetensors",
+  "train_accuracy": 0.9666745066642761,
+  "val_accuracy": 0.7476547842401501,
+  "val_examples": 1066,
+  "val_loss": 0.9169813394546509
+}

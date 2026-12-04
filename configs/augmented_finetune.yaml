@@ -1,0 +1,39 @@
+project:
+  seed: 42
+data:
+  directory: data
+  split_directory: splits
+  batch_size: 16
+  num_workers: 0
+model:
+  architecture: convnext_base
+  pretrained_weights: convnext_base.fb_in22k_ft_in1k
+  preprocessing: timm_published_eval
+source:
+  checkpoint: outputs/E015-convnext-independent-v1/best.pt
+  activation_directory: outputs/E015-convnext-independent-v1
+  augmentation_cache: outputs/E031-augmented-prefix-cache-v1
+augmentation:
+  views: 4
+  scale: [0.7, 1.0]
+  ratio: [0.8, 1.25]
+  horizontal_flip: 0.5
+  color_jitter: [0.1, 0.1, 0.1, 0.03]
+training:
+  device: cpu
+  cpu_threads: 4
+  epochs: 20
+  encoder_learning_rate: 0.00001
+  head_learning_rate: 0.0001
+  weight_decay: 0.05
+  label_smoothing: 0.1
+  ema_decay: 0.999
+  final_lr_factor: 0.1
+  target_accuracy: 0.92
+  stop_on_target: true
+inference:
+  old_ensemble_predictions: outputs/E028-category-voting-v1/weighted/val_predictions.csv
+  new_tta_weight: 0.5
+experiment:
+  decision_id: D-E031
+  reference_run: E015-convnext-independent-v1

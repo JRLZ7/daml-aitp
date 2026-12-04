@@ -1,0 +1,45 @@
+{
+  "best_epoch": 12,
+  "checkpoint_sha256": "6fad0a5a68ced4b7a8483c316f7bbd25c86b38e759c9a369c30f563b1631cf55",
+  "correct": 870,
+  "encoder_verification": {
+    "final_sha256": "a2f361c54212f061150f00ed68f744169ec9cb3a4287de31f1ed0d52f1e2390b",
+    "initial_sha256": "a2f361c54212f061150f00ed68f744169ec9cb3a4287de31f1ed0d52f1e2390b",
+    "unchanged": true
+  },
+  "epochs": 30,
+  "feature_device": "cpu",
+  "feature_extraction_seconds": 1250.2521367999725,
+  "head_device": "cpu",
+  "head_training_seconds": 1.3499129000119865,
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "center",
+      "crop_pct": 0.9,
+      "input_size": [
+        3,
+        256,
+        256
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "pretrained_sha256": "8af636334fb7dfcdf090da7eb787cb94e23325984f48f30523586d86265d7921",
+  "pretrained_source": "https://huggingface.co/timm/swinv2_base_window8_256.ms_in1k/blob/62a4492913c5c64d5b14c9b10c7fd947be4f5a43/model.safetensors",
+  "train_accuracy": 0.9448486566543579,
+  "val_accuracy": 0.8161350844277674,
+  "val_examples": 1066,
+  "val_loss": 0.6288970708847046
+}

@@ -144,3 +144,64 @@ versus frozen ResNet50 77.77%. Both pass saved-checkpoint and unchanged-encoder
 verification. Keep ConvNeXt; a separately predeclared equal-weight ensemble
 and fresh-split confirmation are sensible next questions. No ensemble, extra
 resolution sweep, fine-tuning, test inference or leaderboard upload ran here.
+
+## Current priority override - 2026-12-03
+
+Spencer explicitly instructed not to resume outstanding E023 backbones. Keep its
+worker suspended (resume_authorized=false in the local pause record). This
+supersedes earlier resume-after-SVM/ensemble notes. BEiT remains provenance-deferred.
+The target is >=92% on the committed validation split, >=981/1066 correct.
+
+Completed: E015 fine-tuning and E020 SVM both951; E024 settings950; E026 tuned-feature
+SVM946; E027 fixed hard/soft voting956; E028 fitting-OOF category weights958
+(matched equal952); E029 LDA951/QDA938; E030 fixed logistic952. Full-image or fresh
+image-output verification passed. Main validation is repeatedly inspected, not an
+independent test estimate. No test fitting or new submission was performed here.
+
+Active next: E031 four reproducible fitting augmentations plus original center
+prefix cache; E032 regularized stage3/head training, at most20 epochs with target
+stop, followed by fixed center/flip TTA and fixed 50/50 combination with E028.
+D-E031 documents recipe, target, tradeoffs and no-resume override. These new gains
+are unmeasured until the runs execute. Codex performs implementation/execution.
+
+2026-12-04: E031 cache completed with five fitting views and center/flip validation
+views; all source/hash/parity checks pass. E032 is running. E033 bounded nonlinear
+OOF stacking completed938/1066, below E028958, and passed fresh-output verification.
+Prepare sequential E034 manifold mixup from the independent frozen control (D-E033)
+after E032, unless E032 already reaches the verified92% target. Do not overlap
+large fits in limited physical memory. Keep E023 paused. E034 is unmeasured.
+
+Conditional fallback D-E034: E035 fresh earlier-boundary caches, then E036 deeper
+mixup, unfreezing last6 stage2 blocks in the same existing ConvNeXt. Execute only
+if E032/E034 finish below verified981/1066. No new/resumed backbones. This deeper
+implementation must pass boundary/gradient/frozen-state and synthetic full-path
+checks before scheduling; real results remain unmeasured until execution.
+
+Completed-model diversity: E037 adds the already trained ViT to E028's three
+frozen members, with the same fitting-only OOF category-weight rule. Cached
+validation: equal962/1066, weighted966/1066; full-image verification is running.
+E037 full-image verification subsequently passed:966/1066 is the current best.
+E038 is now fitting after that verification:
+a joint four-encoder embedding SVM with six fitting-only CV candidates (D-E036).
+Both use completed checkpoints; E023 stays paused and the deeper training queue
+is unchanged. No test fitting or submission.
+
+E038 fitting-only CV selected C1,no scaling,no class weighting; cached main
+validation961/1066 (90.15%), below E037966. Image verification is running and
+will preserve source-bound fresh pooled features. E039 is queued afterward:
+one fixed shrinkage LDA on all3840 frozen embedding coordinates, fitting only
+training rows and verifying the reloaded head on those hashed fresh image
+features. No parameter sweep, no new/resumed backbones (D-E037).
+
+E032 completed20epochs, retained epoch0:951center/950TTA/959fixedblend, all
+fresh-image checks pass; no augmentation training gain. E034 is now running from
+the independently reproduced frozen control947 with manifold mixup. E023 remains
+paused. E037966 stays best; goal981notreached. E039 remains queued behind E038.
+
+Subsequent completion: E038 verified961/1066, E039 verified943/1066; neither beats
+E037966. E034 mixup is running. E040 is ready for execution after63 checks and
+actual four-policy crop-shape preflight: three fixed long-axis crop positions on
+the completed E037 models, immutable category weights, hashed fresh-center reuse
+and actual additional image views. Exact crop_pct1 square views reuse identical
+center outputs; ViT crop_pct.9 still computes them. See D-E038 and the fitting-only
+context audit. No new/resumed backbones; target981stillunmet.

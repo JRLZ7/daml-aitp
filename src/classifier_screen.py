@@ -23,7 +23,9 @@ import torch
 from torch.utils.data import DataLoader
 
 from .common import ROOT, choose_device, load_config, repo_path, sha256, write_json
+from .context_views import context_transform
 from .dataset import SceneDataset, load_training_records
+from .ensemble import load_prediction_arrays
 from .evaluate import save_validation
 from .finetune import reserve_run, result_row, snapshot_sources
 from .fusion import load_component, normalized_features
@@ -159,22 +161,58 @@ def train(args):
 
 
 @torch.inference_mode()
-def infer(bundle, records, image_root, device, batch_size):
-    if bundle['normalization'] != 'per_image_l2':
+def infer(bundle, records, image_root, device, batch_size, feature_output_path=None, crop_view=None):
+    if feature_output_path is not None and crop_view is not None:
+        raise ValueError('Fresh feature exports require the original center policy')
+    if bundle['normalization'] not in ('per_image_l2', 'per_image_per_component_l2'):
         raise ValueError('Unsupported classifier feature normalization')
-    checkpoint = bundle['encoder_checkpoint']
-    if checkpoint['classes'] != bundle['classes'] or checkpoint['split_metadata'] != bundle['split_metadata']:
-        raise ValueError('Classifier and encoder metadata differ')
-    model, transform, _ = restore(checkpoint, device)
-    dataset = SceneDataset(records, image_root, bundle['classes'], transform)
-    features, _, ids = extract_features(model.encoder, DataLoader(dataset, batch_size=batch_size, num_workers=0),
-                                        device, 'Classifier features')
-    if ids != records['id'].tolist() or features.shape[1] != bundle['feature_dimensions']:
+    multi = bundle['normalization'] == 'per_image_per_component_l2'
+    checkpoints = bundle['encoder_checkpoints'] if multi else [bundle['encoder_checkpoint']]
+    if not checkpoints or (multi and len(checkpoints) != len(bundle['component_dimensions'])):
+        raise ValueError('Classifier component metadata is incomplete')
+    blocks = []
+    for checkpoint in checkpoints:
+        if checkpoint['classes'] != bundle['classes'] or checkpoint['split_metadata'] != bundle['split_metadata']:
+            raise ValueError('Classifier and encoder metadata differ')
+        model, transform, _ = restore(checkpoint, device)
+        transform = context_transform(transform, crop_view)
+        dataset = SceneDataset(records, image_root, bundle['classes'], transform)
+        features, _, ids = extract_features(model.encoder, DataLoader(dataset, batch_size=batch_size, num_workers=0),
+                                            device, 'Classifier features')
+        if ids != records['id'].tolist():
+            raise ValueError('Classifier feature IDs/dimensions differ')
+        blocks.append(features)
+        del model
+    if (sum(block.shape[1] for block in blocks) != bundle['feature_dimensions'] or
+            multi and [block.shape[1] for block in blocks] != bundle['component_dimensions']):
         raise ValueError('Classifier feature IDs/dimensions differ')
-    values = normalized_features([features]).double().numpy()
+    if feature_output_path is not None:
+        specs = bundle['config'].get('components') or [bundle['config']['component']]
+        if len(specs) != len(checkpoints) or feature_output_path.exists():
+            raise ValueError('Fresh feature output or source metadata is invalid')
+        torch.save({'blocks': blocks, 'ids': records.id.tolist(),
+                    'targets': [bundle['classes'].index(label) for label in records.label],
+                    'classes': bundle['classes'], 'split_metadata': bundle['split_metadata'],
+                    'component_dimensions': [block.shape[1] for block in blocks],
+                    'source_checkpoint_sha256': [bundle['input_sha256'][str(repo_path(spec['checkpoint']))]
+                                                  for spec in specs]}, feature_output_path)
+    values = normalized_features(blocks).double().numpy()
     with threadpool_limits(limits=2):
         predicted = probabilities(bundle['classifier'], values, len(bundle['classes']))
     return ids, predicted
+
+
+def verify_prediction_reload(reference_path, actual_path, records, classes, bundle_path):
+    _, _, arrays = load_prediction_arrays([reference_path, actual_path], records, classes)
+    expected, actual = arrays
+    np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-5)
+    if not np.array_equal(actual.argmax(1), expected.argmax(1)):
+        raise ValueError('Reloaded classifier labels differ from cached predictions')
+    return {'all_validation_labels_match': True, 'all_ids_targets_classes_match': True,
+            'max_probability_difference': float(np.abs(actual-expected).max()),
+            'bundle_sha256': sha256(bundle_path),
+            'reference_predictions_sha256': sha256(reference_path),
+            'fresh_predictions_sha256': sha256(actual_path)}
 
 
 def main():
@@ -190,18 +228,20 @@ def main():
         command.add_argument('--data-dir', type=Path, default=ROOT / 'data')
         command.add_argument('--device', choices=['auto', 'cpu', 'cuda', 'mps'], default='auto')
         command.add_argument('--batch-size', type=int, default=8)
+        command.add_argument('--cpu-threads', type=int, default=4)
         if name == 'evaluate':
             command.add_argument('--split-dir', type=Path, default=ROOT / 'splits')
             command.add_argument('--output-dir', type=Path, required=True)
+            command.add_argument('--reference-predictions', type=Path)
         else:
             command.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.command == 'train':
         train(args)
         return
-    if args.batch_size < 1:
-        parser.error('Batch size must be positive')
-    torch.set_num_threads(4)
+    if args.batch_size < 1 or args.cpu_threads < 1:
+        parser.error('Batch size and CPU threads must be positive')
+    torch.set_num_threads(args.cpu_threads)
     bundle = joblib.load(args.checkpoint)
     classes = bundle['classes']
     if args.command == 'evaluate':
@@ -219,11 +259,20 @@ def main():
         if (list(sample.columns) != ['id', 'label'] or not records['id'].is_unique or
                 not sample['id'].is_unique or set(records['id']) != set(sample['id'])):
             raise ValueError('Invalid test/sample IDs or schema')
-    ids, predicted = infer(bundle, records, args.data_dir / 'images', choose_device(args.device), args.batch_size)
+    feature_output = (args.output_dir/'fresh_features.pt' if args.command == 'evaluate' and
+                      bundle['normalization'] == 'per_image_per_component_l2' else None)
+    ids, predicted = infer(bundle, records, args.data_dir / 'images', choose_device(args.device), args.batch_size,
+                           feature_output_path=feature_output)
     if args.command == 'evaluate':
         targets = np.asarray([classes.index(label) for label in records['label']])
         metrics = save_validation(args.output_dir, ids, targets, predicted, classes)
         write_json(args.output_dir / 'evaluation.json', {**metrics, 'bundle_sha256': sha256(args.checkpoint)})
+        if args.reference_predictions:
+            verification = verify_prediction_reload(args.reference_predictions, args.output_dir/'val_predictions.csv',
+                                                     records, classes, args.checkpoint)
+            if feature_output is not None:
+                verification['fresh_feature_cache_sha256'] = sha256(feature_output)
+            write_json(args.output_dir/'verification.json', verification)
         print(metrics)
     else:
         labels = pd.Series([classes[i] for i in predicted.argmax(1)], index=ids)

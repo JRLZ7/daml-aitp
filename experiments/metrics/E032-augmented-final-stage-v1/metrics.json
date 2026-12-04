@@ -1,0 +1,53 @@
+{
+  "all_other_tensors_unchanged": true,
+  "any_variant_reaches_target": false,
+  "best_epoch": 0,
+  "best_weight_source": "initial",
+  "changed_final_stage_tensors": 0,
+  "changed_scene_head_tensors": 0,
+  "checkpoint_sha256": "1e69d4d16025f1cb793698b2df869c30d3c423be4c7cdda10cd6b45403d93080",
+  "correct": 951,
+  "epochs_completed": 20,
+  "existing_ensemble_predictions_sha256": "82e46493d45b8a30089c044a0dcd61467b01c747640902dbd50d223d146823e1",
+  "existing_fresh_ensemble_predictions_sha256": "f174855339864be313eb3844e1599841eb7e336aa6a32f7cfb2701274d1fa9f4",
+  "full_image_labels_match_all_variants": true,
+  "initial_checkpoint_sha256": "2cd8dc0f3415d338b84f7085e363075831a576e0995996ea651245675c90cc16",
+  "initial_correct": 951,
+  "max_probability_differences": {
+    "center": 0.0,
+    "ensemble": 3.251362502287858e-07,
+    "tta": 0.0
+  },
+  "paired_ensemble_vs_E028": {
+    "accuracy_difference": 0.0009380863039399625,
+    "corrected": 24,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.012195121951219513,
+      0.013133208255159476
+    ],
+    "net_correct": 1,
+    "prediction_disagreements": 55,
+    "regressed": 23,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "target_correct": 981,
+  "val_accuracy": 0.8921200750469043,
+  "val_examples": 1066,
+  "variants": {
+    "center": {
+      "correct": 951,
+      "val_accuracy": 0.8921200750469043,
+      "val_examples": 1066
+    },
+    "ensemble": {
+      "correct": 959,
+      "val_accuracy": 0.899624765478424,
+      "val_examples": 1066
+    },
+    "tta": {
+      "correct": 950,
+      "val_accuracy": 0.8911819887429644,
+      "val_examples": 1066
+    }
+  }
+}

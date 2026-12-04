@@ -13,3 +13,6 @@ remains explicitly deferred until resolved. No assumed accuracy improvement.
 
 User clarification: no explicit course permission for the BEiT tokenizer; leave BEiT deferred. All other approved entries remain authorized without a time limit.
 
+
+Priority override: Spencer explicitly instructed not to resume outstanding backbones and to focus current-model improvement toward 92%. This supersedes all earlier resume-after-SVM/ensemble notes. Worker remains suspended; pause record now has resume_authorized=false. Preserve completed results and unrun entries.
+

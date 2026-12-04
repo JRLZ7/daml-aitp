@@ -1,0 +1,27 @@
+{
+  "all_ids_targets_classes_match": true,
+  "all_validation_labels_match": true,
+  "bundle_sha256": "043b02b7298b09ef565985fd387af7eb0ed4fedb366af88fd59697b8f5f18d30",
+  "correct": 943,
+  "feature_dimensions": 3840,
+  "fresh_feature_cache_sha256": "ddf7ad3b6ea9db3b15960463acb0f29f29bd8f84444ca160f813780fb94565f2",
+  "max_probability_difference": 2.6051333117671494e-06,
+  "origin_bundle_sha256": "3bcfc6f5277545ac4673af85adb74bb292c2c21368780e7cbffe1819691fd003",
+  "origin_verification_sha256": "6c79f32b6f5825ad8dcc7d78594175e07a1c223544fdf5edabc5d8b981c4237c",
+  "paired_vs_reference": {
+    "accuracy_difference": -0.021575984990619138,
+    "corrected": 16,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.03564727954971857,
+      -0.008442776735459663
+    ],
+    "net_correct": -23,
+    "prediction_disagreements": 68,
+    "regressed": 39,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "scope": "Reloaded head on hashed actual fresh-image outputs of identical frozen encoders",
+  "val_accuracy": 0.8846153846153846,
+  "val_examples": 1066,
+  "warnings": []
+}

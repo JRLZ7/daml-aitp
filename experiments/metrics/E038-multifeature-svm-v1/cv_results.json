@@ -1,0 +1,98 @@
+[
+  {
+    "C": 0.1,
+    "candidate_index": 0,
+    "class_weight": null,
+    "converged": true,
+    "cv_accuracy": 0.8925134944848627,
+    "cv_correct": 3803,
+    "cv_examples": 4261,
+    "fold_accuracies": [
+      0.8958479943701618,
+      0.8873239436619719,
+      0.8943661971830986
+    ],
+    "scaling": "none",
+    "warnings": []
+  },
+  {
+    "C": 0.1,
+    "candidate_index": 1,
+    "class_weight": null,
+    "converged": true,
+    "cv_accuracy": 0.884064773527341,
+    "cv_correct": 3767,
+    "cv_examples": 4261,
+    "fold_accuracies": [
+      0.8852920478536243,
+      0.8788732394366198,
+      0.8880281690140845
+    ],
+    "scaling": "standardize_l2",
+    "warnings": []
+  },
+  {
+    "C": 1.0,
+    "candidate_index": 2,
+    "class_weight": null,
+    "converged": true,
+    "cv_accuracy": 0.8962684815770946,
+    "cv_correct": 3819,
+    "cv_examples": 4261,
+    "fold_accuracies": [
+      0.8951442646023927,
+      0.895774647887324,
+      0.897887323943662
+    ],
+    "scaling": "none",
+    "warnings": []
+  },
+  {
+    "C": 1.0,
+    "candidate_index": 3,
+    "class_weight": null,
+    "converged": true,
+    "cv_accuracy": 0.8939216146444496,
+    "cv_correct": 3809,
+    "cv_examples": 4261,
+    "fold_accuracies": [
+      0.8916256157635468,
+      0.893661971830986,
+      0.8964788732394366
+    ],
+    "scaling": "standardize_l2",
+    "warnings": []
+  },
+  {
+    "C": 10.0,
+    "candidate_index": 4,
+    "class_weight": null,
+    "converged": true,
+    "cv_accuracy": 0.8920441210983338,
+    "cv_correct": 3801,
+    "cv_examples": 4261,
+    "fold_accuracies": [
+      0.8866995073891626,
+      0.895774647887324,
+      0.893661971830986
+    ],
+    "scaling": "none",
+    "warnings": []
+  },
+  {
+    "C": 10.0,
+    "candidate_index": 5,
+    "class_weight": null,
+    "converged": true,
+    "cv_accuracy": 0.8915747477118048,
+    "cv_correct": 3799,
+    "cv_examples": 4261,
+    "fold_accuracies": [
+      0.8881069669247009,
+      0.8929577464788733,
+      0.893661971830986
+    ],
+    "scaling": "standardize_l2",
+    "warnings": []
+  }
+]

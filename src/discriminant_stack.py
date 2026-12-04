@@ -1,4 +1,4 @@
-"""Shrinkage LDA / reduced regularized QDA fitted on out-of-fold model predictions."""
+"""Regularized discriminant/discriminative stackers on out-of-fold predictions."""
 
 import argparse
 import json
@@ -12,6 +12,9 @@ import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis, QuadraticDiscriminantAnalysis
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
@@ -26,13 +29,13 @@ from .regularization import paired_comparison
 from .train import append_result
 
 
-def prediction_features(arrays):
+def prediction_features(arrays, drop_last=True):
     values = np.asarray(arrays, dtype=np.float64)
     if (values.ndim != 3 or values.shape[0] < 2 or values.shape[2] < 2 or
             not np.isfinite(values).all() or (values < 0).any() or (values > 1).any() or
             not np.allclose(values.sum(2), 1., atol=1e-5, rtol=0)):
         raise ValueError('Invalid probability features')
-    return np.concatenate([array[:, :-1] for array in values], axis=1)
+    return np.concatenate([array[:, :-1] if drop_last else array for array in values], axis=1)
 
 
 def estimator(name):
@@ -42,6 +45,14 @@ def estimator(name):
     if name == 'qda':
         return Pipeline([('scale', StandardScaler()), ('pca', PCA(n_components=20, svd_solver='full')),
                          ('discriminant', QuadraticDiscriminantAnalysis(reg_param=.5))])
+    if name == 'logistic':
+        return Pipeline([('scale', StandardScaler()),
+                         ('discriminant', LogisticRegression(C=.1, solver='lbfgs',
+                                                             max_iter=2000, tol=1e-4, random_state=42))])
+    if name == 'hist_gradient_boost':
+        return HistGradientBoostingClassifier(learning_rate=.05, max_iter=60, max_leaf_nodes=7,
+                                              max_depth=3, min_samples_leaf=20, l2_regularization=2.,
+                                              max_bins=63, early_stopping=False, random_state=42)
     raise ValueError('Unknown discriminant model')
 
 
@@ -61,20 +72,26 @@ def train(args):
                          for member in manifest['members']]
         validation_paths = [ROOT / member['predictions'] for member in manifest['members']]
         fit_ids, y_fit, oof = load_prediction_arrays(fitting_paths, fit, classes)
-        x_fit = prediction_features(oof)
-        write_json(output / 'config.json', {'oof_directory': str(args.oof_directory), 'methods': ['lda', 'qda'],
-                                           'feature_rule': 'concatenate_member_probabilities_drop_last_class',
+        write_json(output / 'config.json', {'oof_directory': str(args.oof_directory), 'methods': args.methods,
+                                           'feature_rules': {name: ('concatenate_member_probabilities' if name == 'hist_gradient_boost'
+                                                            else 'concatenate_member_probabilities_drop_last_class') for name in args.methods},
                                            'cpu_threads': args.cpu_threads, 'selection': 'none; evaluate both fixed methods'})
         write_json(output / 'input_sha256.json', {str(path): sha256(path)
                                                  for path in [manifest_path, *fitting_paths, *validation_paths]})
         rows = []
-        for name in ['lda', 'qda']:
+        for name in args.methods:
+            drop_last = name != 'hist_gradient_boost'
+            feature_rule = ('concatenate_member_probabilities_drop_last_class' if drop_last
+                            else 'concatenate_member_probabilities')
+            x_fit = prediction_features(oof, drop_last=drop_last)
             folder = output / name
             folder.mkdir()
             row = result_row(f'{args.run_id}-{name}', args.owner, provenance, f'discriminant_{name}',
-                             ';'.join(member['name'] for member in manifest['members']), 'D-E029')
+                             ';'.join(member['name'] for member in manifest['members']), args.decision_id)
             row.update(notes_path=f'experiments/notes/{args.run_id}.md', artifacts_path=f'outputs/{args.run_id}/{name}',
-                       config_path=f'outputs/{args.run_id}/config.json')
+                       config_path=f'outputs/{args.run_id}/config.json',
+                       hypothesis=f'{name} stacking of fitting-only OOF probabilities improves the matched ensemble',
+                       reference_run='E028-category-voting-v1-equal')
             current_started = time.perf_counter()
             try:
                 model = estimator(name)
@@ -82,13 +99,15 @@ def train(args):
                 with warnings.catch_warnings(record=True) as captured, threadpool_limits(limits=args.cpu_threads):
                     warnings.simplefilter('always')
                     model.fit(x_fit, y_fit)
+                if any(issubclass(item.category, ConvergenceWarning) for item in captured):
+                    raise ValueError('Stacking classifier did not converge')
                 # Fit completed before validation member predictions enter the model.
                 ids, targets, arrays = load_prediction_arrays(validation_paths, validation, classes)
-                x_val = prediction_features(arrays)
+                x_val = prediction_features(arrays, drop_last=drop_last)
                 with threadpool_limits(limits=args.cpu_threads):
                     predicted = probabilities(model, x_val, len(classes))
                 bundle = {'classifier': model, 'classes': classes, 'split_metadata': metadata,
-                          'feature_rule': 'concatenate_member_probabilities_drop_last_class',
+                          'feature_rule': feature_rule,
                           'members': manifest['members'], 'source_manifest_sha256': sha256(manifest_path),
                           'oof_directory': str(args.oof_directory), 'method': name, 'provenance': provenance}
                 joblib.dump(bundle, folder / 'bundle.joblib', compress=0)
@@ -119,7 +138,7 @@ def train(args):
                 append_result(row)
             pd.DataFrame(rows).to_csv(output / 'comparison.csv', index=False)
         if not any('val_accuracy' in item for item in rows):
-            raise ValueError('Both discriminant models failed')
+            raise ValueError('All requested stackers failed')
     except Exception:
         (output / 'failure.txt').write_text(traceback.format_exc())
         raise
@@ -147,7 +166,9 @@ def verify(args):
             fresh['checkpoint_sha256'].tolist() != [member['checkpoint_sha256'] for member in bundle['members']] or
             classes != bundle['classes'] or metadata != bundle['split_metadata']):
         raise ValueError('Full-image feature provenance differs')
-    features = prediction_features(fresh['probabilities'])
+    if bundle['feature_rule'] not in ('concatenate_member_probabilities', 'concatenate_member_probabilities_drop_last_class'):
+        raise ValueError('Unknown stacking feature rule')
+    features = prediction_features(fresh['probabilities'], drop_last=bundle['feature_rule'].endswith('drop_last_class'))
     with threadpool_limits(limits=4):
         predicted = probabilities(bundle['classifier'], features, len(classes))
     saved = pd.read_csv(args.checkpoint.parent / 'val_predictions.csv', dtype={'id': str})
@@ -173,6 +194,8 @@ def main():
     training.add_argument('--run-id', required=True)
     training.add_argument('--owner', required=True)
     training.add_argument('--cpu-threads', type=int, default=4)
+    training.add_argument('--methods', nargs='+', choices=['lda', 'qda', 'logistic', 'hist_gradient_boost'], default=['lda', 'qda'])
+    training.add_argument('--decision-id', default='D-E029')
     verifying = commands.add_parser('verify')
     verifying.add_argument('--checkpoint', type=Path, required=True)
     verifying.add_argument('--member-probabilities', type=Path, required=True)

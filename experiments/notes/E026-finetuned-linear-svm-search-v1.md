@@ -11,3 +11,7 @@ E024 950/1066; preserve both. CV is conditional on an encoder trained on all fit
 labels, and E015 selected its epoch on this main validation: no independent or
 unbiased end-to-end estimate is claimed. No test fitting/inference. Resume E023
 after verification, as requested. No presumed improvement.
+
+## Completed outcome
+
+All 28 candidates converged; conditional head CV selected C=10, StandardScaler then L2, no class weights. Main validation 946/1066 (88.74296%), versus E020 951 and E024 950. Corrected 13/regressed 18 versus E020. Training accuracy 100%; conditional fitting-CV accuracy 93.8043% is not held-out model performance because the encoder saw all fitting labels. This did not improve the SVM. Full-image reload verified through E027: all labels match, maximum probability difference 4.4409e-16; checkpoint/source hashes are in verification.json. Preserve stronger E020/E015 models. Codex implemented, executed, verified; no test inference.

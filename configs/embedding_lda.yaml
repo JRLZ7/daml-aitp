@@ -1,0 +1,8 @@
+feature_config: configs/multifeature_svm.yaml
+cpu_threads: 2
+decision_id: D-E037
+reference_run: E037-four-model-category-v1-weighted
+reference_predictions: outputs/E037-four-model-category-v1/weighted/val_predictions.csv
+fresh_features: outputs/E038-multifeature-svm-v1/full-image-recheck/fresh_features.pt
+fresh_verification: outputs/E038-multifeature-svm-v1/full-image-recheck/verification.json
+origin_bundle: outputs/E038-multifeature-svm-v1/best_bundle.joblib

@@ -1,0 +1,34 @@
+{
+  "C_values": [
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0,
+    10.0,
+    30.0
+  ],
+  "class_weights": [
+    null,
+    "balanced"
+  ],
+  "component": {
+    "cache_directory": "outputs/E025-finetuned-features-v3",
+    "cache_format": "features_pt",
+    "checkpoint": "outputs/E015-convnext-independent-v1/best.pt",
+    "require_checkpoint_hash": true
+  },
+  "cpu_threads": 4,
+  "data": {
+    "directory": "data",
+    "split_directory": "splits"
+  },
+  "decision_id": "D-E025",
+  "folds": 3,
+  "reference_predictions": "outputs/E020-classifier-screen-v1/E020-classifier-screen-v1-linear_svm/val_predictions.csv",
+  "scaling": [
+    "none",
+    "standardize_l2"
+  ],
+  "seed": 42
+}

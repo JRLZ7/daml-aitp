@@ -18,8 +18,8 @@ def load_prediction_arrays(paths, validation, classes):
     labels = validation['label'].tolist()
     columns = ['p_' + label for label in classes]
     arrays = []
-    if len(paths) < 2:
-        raise ValueError('Supply at least two probability CSVs')
+    if not paths:
+        raise ValueError('Supply at least one probability CSV')
     for path in paths:
         frame = pd.read_csv(path, dtype={'id': str})
         if not {'id', 'true_label', *columns} <= set(frame.columns):
@@ -42,6 +42,8 @@ def load_prediction_arrays(paths, validation, classes):
 
 
 def average_predictions(paths, validation, classes):
+    if len(paths) < 2:
+        raise ValueError('Supply at least two probability CSVs')
     ids, targets, arrays = load_prediction_arrays(paths, validation, classes)
     averaged = np.mean(arrays, axis=0)
     baseline = arrays[0].argmax(1) == targets

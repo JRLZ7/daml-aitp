@@ -846,3 +846,311 @@ This avoids repeating unchanged expensive encoders while executing the new meta
 models on actual reloaded-image outputs. Prior base-model/epoch choices reused
 main validation, so results are not independent test confirmation. No test data.
 Codex implements, executes and verifies. Resume remaining E023 models afterward.
+## D-E030 - One strongly regularized discriminative probability stacker
+
+2026-12-03, predeclared/unmeasured. Spencer asked for further improvement based on
+E028 category weighting (958/1066) and E029 LDA/QDA (951/938). Test one fixed
+StandardScaler + multinomial LogisticRegression(C=0.1, solver=lbfgs,
+max_iter=2000, tol=1e-4, random_state=42) on the exact E028 fitting-only OOF
+probability features, dropping each member's last redundant probability as E029.
+Strong L2 regularization limits capacity with 198 inputs / 67 classes. Unlike the
+Gaussian discriminants this directly fits conditional class probabilities.
+No regularization, feature or threshold search on main validation; fit scalers
+and classifier only on fitting OOF rows and evaluate once. No claimed gain yet.
+
+Extend the existing stacker CLI to select a declared method and decision ID,
+preserving LDA/QDA defaults and old artifacts. E030-logistic-stacking-v1 reuses
+E028's fresh verified member-probability file for reload verification, avoiding
+new encoder passes. Treat convergence warnings as failed training, not measured
+improvement. Preserve the stronger category ensemble unless this test improves
+it. Prior main-validation model selection remains a limitation. Codex implements,
+executes and verifies. No test data; resume E023 after the requested stack checks.
+## D-E031 - Prioritize current-model training toward at least 92 percent
+
+2026-12-03. Spencer explicitly revoked resuming outstanding backbones and requested
+continuing improvement of current models to at least 92% on the committed split.
+Keep E023 suspended; do not follow older notes that say to resume it. At 1066
+validation examples this means at least 981 correct, 23 above current E028's 958.
+No change to validation membership/labels, test fitting, or validation-derived
+weight/threshold search is authorized by the target. Report actual results;
+92% is a target, not a promised outcome.
+
+Evidence: E015 center-view fine-tuning drove fitting loss from .057 to .0015 but
+validation peaked at 951/1066 and subsequently plateaued. E024/E026 SVM settings,
+LDA/QDA/logistic stacking did not beat category weighting (958/1066). Focus on
+augmentation and regularized representation training, not more small combiner
+variants. Preserve all completed models and the fixed E028 ensemble.
+
+Proposed CPU-feasible next experiment: create four reproducible augmented fitting
+views through the unchanged ConvNeXt prefix (random resized crop at published
+288px, scale .7-1, ratio .8-1.25, horizontal flip .5, mild color jitter). Keep
+original center cache as a fifth view. Cache one deterministic flipped validation
+view for inference-only TTA. Never augment fitting from main-validation IDs.
+Validate frozen-prefix digest, source/checkpoint/input policy, IDs/targets and
+sampled image/cache parity, with hashes. Sample one cached view per fitting image
+per epoch (deterministic cycling with per-image offsets), avoiding five times
+training cost. Start from our E015 epoch-5 checkpoint, train only stage 3 and head
+for 20 epochs: AdamW stage/head LR 1e-5/1e-4, decay .05, label smoothing .1,
+cosine decay to .1 of initial LR, batch16, CPU4, float32. Select center-validation
+accuracy including epoch0; ties keep earliest. After selection, evaluate fixed
+center/flip mean and a predeclared 50/50 mean with E028's category ensemble.
+No inference-weight search. Fixed cached views limit diversity versus fresh
+per-epoch augmentation; this is the CPU/storage tradeoff (about 12GB new cache).
+Choices remain proposed until actual runs. Codex implements, executes and verifies.
+Revisit deeper trainable layers only if this regularized augmented run plateaus.
+
+D-E031 training clarification before execution: maximum20 epochs, with early stopping only when center validation reaches >=981/1066 (the user's explicit target). Complete verification even if stopping early. The predeclared fixed blend is 50% selected-checkpoint center/flip TTA and 50% immutable E028 weighted predictions. No new blend or inference-parameter search.
+
+
+2026-12-04 D-E031 pre-training refinement: add trainable-parameter-only exponential
+moving average (decay .999, update after each optimizer step). Evaluate raw and
+EMA center checkpoints each epoch, selecting highest center accuracy; ties keep
+earliest epoch, then raw within an epoch. This is declared before any E032 fitting.
+EMA touches only stage3 and scene-head parameters, preserving exact frozen-prefix
+bytes/cache validity. It stabilizes updates at little extra CPU cost; gain is
+unmeasured. Do not average frozen tensors or buffers. Full-image checks still
+apply to whichever state wins. The old config-hash-guarded waiting launcher was
+stopped before cache completion (no training had begun) and will be replaced with
+a launcher guarding the updated declared config. The augmentation cache recipe
+and active cache job are unchanged. No validation-derived EMA decay search.
+
+2026-12-04 measured E028-E030 update: category weighting958/1066 (89.8687%),
+matched equal952, versus E027's different-member ensemble956. LDA951, QDA938,
+and the single fixed logistic stacker952 did not improve it. All reload/fresh
+image-output checks passed. Preserve E028 as current best; no 92% claim. Exact
+weights, category evidence, diagnostics and verification are archived under
+experiments/metrics/E028-category-voting-v1 through E030-logistic-stacking-v1.
+The E031/E032 augmentation/EMA implementation passes51 tests, including synthetic
+end-to-end training/export/TTA/reload; real E032 fitting has not started yet.
+
+## D-E032 - One bounded nonlinear stacking test during cache preparation
+
+2026-12-04, proposed/unmeasured. Under Spencer's >=92% current-model objective,
+use spare CPU2 while E031 caches on CPU4. Test E033-hist-gradient-stacking-v1:
+HistGradientBoostingClassifier(learning_rate=.05, max_iter=60, max_leaf_nodes=7,
+max_depth=3, min_samples_leaf=20, l2_regularization=2, max_bins=63,
+early_stopping=False, random_state=42). Fit only E028 fitting OOF predictions;
+no parameter search, main-validation fitting or test data. Unlike Gaussian or
+linear meta-models it can condition trust on interactions between confidences.
+Keep all 67 probabilities per member (201 features): tree splits benefit from
+the redundant last-class score; covariance-based methods keep their original
+198-coordinate rule. Preserve member/class ordering and explicit feature-rule
+metadata. Verify on the same hashed fresh full-image member outputs; no new
+encoder inference. Augmentation cache and queued E032 recipe stay unchanged.
+Record a negative result honestly; no gain is assumed. Do not resume E023.
+Codex implements, fits and verifies this bounded concurrent experiment.
+
+## D-E033 - Stronger feature-space regularization from the independent control
+
+2026-12-04, proposed before execution. E032's first three epochs classify
+99.65-99.98% of augmented fitting views correctly, yet raw center validation is
+932/938/941 and EMA 949/950/948, below the initial951 and best ensemble958.
+Let its declared20-epoch experiment finish. Prepare E034-manifold-mixup-v1 as a
+sequential follow-up, keeping E023 suspended. Avoid concurrent fits because only
+about2GB physical memory was free with E032 active.
+
+Hypothesis: starting from the independent frozen-backbone control, rather than
+the already fitting-label-adapted E015 final stage, and interpolating cached
+activations/targets will discourage memorization. Use the same five E031 views,
+one/image/epoch, batch16,20epochs, AdamW stage/head LR1e-5/1e-4, weight_decay.05,
+cosine final factor.1, EMA.999, CPU4. Apply manifold mixup before stage3 on every
+batch: lambda~Beta(.4,.4), one fitting-batch permutation, weighted cross-entropy
+of its two fitting targets; label_smoothing0. Report weighted mixed-target
+accuracy as a training diagnostic, not ordinary image accuracy. Seed mixing
+independently from view/loader RNG. Retain epoch0, raw/EMA selection and target
+stop, then fixed center/flip mean and 50/50 E028 blend exactly as E032. No new
+validation weight search. This combined training recipe is not an isolated
+causal estimate of mixup; gains remain unmeasured. Alternatives are deeper
+unfreezing (more CPU and a new cache) or continued head/combiner searches (recent
+negative evidence). Revisit deeper training if both augmented recipes plateau.
+
+Cache reuse with a different initial final stage is permitted only by an explicit
+config opt-in and pinned cache-producer checkpoint hash, plus exact equality of
+frozen-prefix digest, pretrained source, preprocessing, class order, split,
+augmentation policy, IDs/targets and every cache file hash. The independent
+control was previously verified to preserve the same prefix. Check its own
+initial predictions, not E015's. Preserve both initial checkpoint hashes in
+artifacts and verify all non-stage3/head tensors unchanged after training.
+No Jason-trained checkpoints, new external weights, test fitting or test labels.
+Codex implements, executes and verifies at Spencer's >=92% request; repeated main
+validation inspection limits generalization claims. Never report92% without981
+correct and successful fresh-image verification.
+
+## D-E034 - Conditional deeper adaptation of the existing ConvNeXt
+
+2026-12-04, planned/unmeasured. Prepare a deeper training path while E032 runs;
+execute only if E032 and queued E034 finish verification below981/1066. Both use
+only the final three ConvNeXt blocks, so they cannot adapt the preceding scene
+representation. E035-deeper-prefix-cache-v1 / E036-deeper-mixup-v1 will start from
+the same independent E015 frozen control and unfreeze the last6 of27 stage2
+blocks plus stage3 and scene head. This is the same approved ImageNet checkpoint,
+not a resumed/new backbone. No Jason-trained weights or test data.
+
+Build fresh caches after stem/stages0-1/stage2 downsample/first21 blocks; the old
+post-stage2 cache cannot support gradients through those last6 blocks. Reuse the
+declared four fitting augmentation policies and original center view, center/flip
+validation, deterministic ID/view seeds, exact class/split/source/hash checks and
+sampled first/last image parity. Cache shapes remain512x18x18; expect~16GB new
+storage and substantially more CPU time. Old caches/artifacts remain intact.
+
+Predeclare20max epochs, CPU4, batch8 (reduce deeper backward activation memory),
+AdamW stage2-tail/stage3/head LR5e-6/1e-5/1e-4, decay.05, cosine final factor.1,
+manifold mixup Beta(.4,.4), label smoothing0, trainable-only EMA.999. Raw/EMA center
+selection includes epoch0, earliest ties; stop at981correct. Fixed center/flip
+TTA and50/50 E028 blend follow selection. Guard exact trainable parameter names,
+leaving all earlier parameters/buffers byte-identical. Verify exported fresh-image
+center/TTA/ensemble outputs. This combined deeper recipe is exploratory, no
+attribution or measured improvement claimed. More costly than E034, but directly
+addresses a representation bottleneck; use only after the cheaper queued run.
+Codex implements/tests/executes at Spencer's request. Revisit on actual completed
+training evidence; repeated validation selection remains a limitation.
+
+## D-E035 - Add the already completed ViT as an ensemble diversity test
+
+2026-12-04, predeclared/unmeasured. E037-four-model-category-v1 adds the completed
+E023 ViT-Base AugReg ImageNet21k->1k (927/1066, verified frozen encoder) to E028's
+three members. This tests additional encoder information, rather than another
+meta-classifier on the same three outputs. No outstanding backbone is resumed.
+Reuse the exact category-weight rule (prior32,power4,three fitting-only folds,
+seed42); refit the same frozen-feature heads/OOF SVM and add a ViT head with
+25fixed epochs (its previously selected epoch, not selected on outer-heldout
+folds). Original heads remain unchanged. No new parameter/member subset search.
+Export matched four-member equal and category-weighted predictions, compare
+descriptively against E028958, and verify all member and combined full-image
+outputs. Member/epoch choices reused main validation, so results are not an
+independent test estimate. No test fitting or new weights/data.
+
+Use CPU2 for these small fitting-OOF head fits and CPU2,batch4 for image reload
+verification (one encoder resident at a time), alongside E032CPU4. This is a
+bounded completed-model diversity check; the sequential E034/E035/E036 training
+plan and fixed E028 blends stay unchanged. Gains are unknown. Codex implements,
+executes and verifies at Spencer's ongoing improvement request. Retain stronger
+previous artifacts if the addition regresses; revisit only on training evidence.
+
+## D-E036 - Linear SVM on complementary completed-model embeddings
+
+2026-12-04, proposed before fitting E038-multifeature-svm-v1. E037's four-member
+cached validation966 versus E028958 suggests the completed ViT adds information
+(fresh-image verification is still running). Test a richer feature classifier:
+concatenate per-image unit-L2 embeddings from the same four frozen encoders,
+in E037 member order. A joint linear SVM can exploit information discarded by
+each67-class probability vector. Unlike E019's two-member logistic fusion, use
+all four completed frozen models and choose regularization on fitting folds.
+
+Predeclare C[.1,1,10] x scaling[none,StandardScaler+rowL2], class_weightNone,
+three stratified fitting-only folds seed42, same converged-only accuracy/smallerC
+tie rules and sigmoid calibration as E024. No encoder adaptation, main-validation
+fitting or validation-selected hyperparameters. Report six fitting-CV results,
+selected settings and one main-validation score; retain old models on regression.
+Extend existing SVM bundle/inference to ordered component checkpoints and
+dimensions while preserving old single-encoder bundles. Verify fresh-image
+features, probabilities and labels plus reload hashes. CPU2, imagebatch4;
+execute after E037 verification to avoid three concurrent memory-heavy jobs.
+No outstanding backbone resumes; E032/E034/deeper queue unchanged. Codex
+implements, executes and verifies. Gain is unmeasured and repeatedly inspected
+validation is not an independent test. Revisit on actual fitting/validation evidence.
+
+2026-12-04 artifact refinement for upcoming E034/E036: preserve the actual fresh
+center/TTA/ensemble prediction CSVs and hashes after image parity checks, in
+addition to cached predictions and maximum differences. This allows subsequent
+declared comparisons to reuse verified image outputs without re-running unchanged
+encoders. It changes no training, selection, inference or weighting settings.
+The already running E032 retains its original source snapshot/verification format.
+
+E038 artifact refinement before fitting: its multi-encoder evaluation also saves
+fresh pooled feature blocks with IDs/targets/classes/split, ordered component
+dimensions and source-checkpoint hashes. Bind that file's SHA256 to the successful
+reload-verification report/bundle hash. This enables later declared heads to reuse
+actual image outputs from identical frozen encoders without repeating expensive
+passes. No changes to training, selection or classifier predictions; no test
+feature export. Single-encoder inference remains compatible.
+
+2026-12-04 D-E035 measured outcome: E037 weighted966/1066 (90.6191%), equal962.
+All four fresh-image member labels and both ensemble labels match; max difference
+2.856e-6. Relative to E028958:20 corrections,12 regressions, net8. Preserve E037
+as the current verified best; the target remains981correct. Archive exact source,
+weights, fitting folds and verification. This supports adding completed-model
+diversity, not an independent test or causal claim about ViT alone. E038 is fitting
+the declared four-embedding SVM; no measured gain from that run yet.
+
+## D-E037 - Shrinkage discriminant analysis on full frozen embeddings
+
+2026-12-04, proposed/unmeasured. E039-embedding-lda-v1 applies the already tested
+StandardScaler + LDA(solver=lsqr,shrinkage=auto) directly to E038's four normalized
+embedding blocks. E029 used198 probability coordinates from three members;
+this comparison retains all3840 feature coordinates from four completed frozen
+encoders. Shared within-class covariance can model correlated embedding noise
+that a linear max-margin head handles differently. One fixed method, no
+validation parameter search or PCA/regularization sweep. Fit only4261 fitting
+embeddings/labels, never validation/test. Preserve explicit component order,
+dimensions, class/split/input hashes and standalone classifier bundle compatibility.
+
+Run CPU2 after E038 completes full-image verification, avoiding a third concurrent
+large job. Reuse E038's actual fresh-image feature file only after checking its
+SHA256 against the successful verifier, originating bundle hash, exact ordered
+source checkpoint hashes, IDs/targets/classes/split and dimensions. Apply the
+reloaded new LDA head to those fresh blocks, require probability/label parity
+against cached validation, and record actual outcomes (including warnings/failure).
+This avoids repeating unchanged image encoders, not the new classifier check.
+Archive source/environment/metrics. Earlier head choices used main validation;
+no independent test claim or assumed gain. E023 remains paused and the declared
+fine-tuning queue stays intact. Codex implements, executes and verifies.
+
+2026-12-04 D-E031 measured E032 outcome:20epochs completed, epoch0 retained.
+Center951,TTA950,fixed E028 blend959/1066. No learned update improved the initial
+model, so do not attribute the blend's net1correct to augmentation training.
+All variants pass fresh-image parity; selected raw state unchanged, checkpoint
+1e69d4d16025f1cb793698b2df869c30d3c423be4c7cdda10cd6b45403d93080.
+Total119.70minutes. Preserve newer best E037966. E034 mixup has started from the
+frozen control947 after exact producer/prefix/hash/ID/policy checks passed.
+
+## D-E038 - Add image context with fixed long-axis three-crop inference
+
+2026-12-04, proposed/unmeasured. E040-context-crop-ensemble-v1 uses the existing
+E037 four completed checkpoints. A fitting-only header audit (4261 images,
+outputs/fitting_crop_context_audit.json) found2561landscape/461portrait/1239square;
+nominal square center crops at crop_pct1 retain80.82% mean/75% median image area,
+and59.19% lose at least25% (ignoring resize rounding). Missing room context is a
+different information limitation from classifier settings. E032 augmentation
+retained epoch0; E038 full-feature SVM961 trails E037966. Test additional image
+content while the more expensive current-model training continues.
+
+Keep each member's exact published resize/interpolation/normalization/input size.
+Replace only its CenterCrop position: low end, center and high end of the longer
+resized-image axis; center the shorter axis, ties choose horizontal. No flips,
+resolution changes, new backbones, test fitting or weight search. Fixed three
+views, no view selection. For each view compute the original E037 equal ensemble
+and its frozen fitting-OOF category-weighted ensemble, then average those complete
+per-view distributions equally (normalization occurs within each view first).
+The weight estimates remain those of center-view members; no claim they were
+re-estimated for this inference policy. Report both predeclared equal/weighted
+three-crop outputs against their matched center controls; retain stronger models.
+
+Reuse only E037's hash-verified actual fresh center probabilities with exact
+IDs/classes/split/checkpoint order and immutable weights/manifest checks. Run
+both additional views through reloaded checkpoints and actual images, save raw
+member outputs/hashes and a reproducible view-policy manifest. All three-crop
+predictions therefore use actual image outputs. CPU2,batch4 after E039 completes
+or records failure, unless a verified current model already reaches981correct.
+This costs two extra image passes/member, but no new fitting or cached training
+views. Main validation has been repeatedly inspected, so no independent-test
+claim. Codex implements/tests/executes at Spencer's >=92% request; E023 stays paused.
+
+D-E038 exact computation reuse before execution: for square original images and
+members whose actual deployed checkpoint policy is timm_published_eval with
+square input,crop_modecenter,crop_pct1, all three crop positions are identical.
+Reuse that member's verified center probabilities for those rows only; compute
+every other image/view normally. Check the deployed member file hash before
+reading policy metadata, including embedded encoder policies for SVM bundles.
+Record per-member/view computed and reused counts. ViT's crop_pct.9 square views
+are different and must still run. This changes no probabilities mathematically;
+synthetic prediction re-evaluation computes all views to check the optimized path.
+
+2026-12-04 measured E038/E039: joint-feature SVM961/1066, chosen entirely by fitting
+CV; full-image labels match, max difference5.320e-7. Fixed full-embedding LDA943,
+no warnings, reloaded head on provenance-checked fresh image features matches all
+labels, max difference2.606e-6. These do not beat E037966. Preserve negative
+outcomes and all bundles/reports. E040 context pipeline passes synthetic image
+evaluation/prediction tests, normalization-order and source/geometry guards; all
+63 project checks pass. Actual published-policy low/high shapes preflight passes:
+ConvNeXt288,EfficientNetV2-M480,DeiT384,ViT224. Real E040 gains remain unmeasured.

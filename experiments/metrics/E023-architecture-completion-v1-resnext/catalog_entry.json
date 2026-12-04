@@ -1,0 +1,55 @@
+{
+  "authorized_substitution": false,
+  "backend": "timm",
+  "documentation": "https://huggingface.co/timm/resnext101_32x8d.tv_in1k/blob/d92e95e07fb02fb6fcc15bfef8c5d93177142263/README.md",
+  "file_sha256": {
+    "README.md": "aa5404185d63d3b6d1814ef745dc4bb5db62fc30255a7557512d7849c3d1e601",
+    "config.json": "ba8c47570f374b87c77cd00adb5895dea22e4dd865ba5861b303b68234ec651e"
+  },
+  "identifier": "resnext101_32x8d.tv_in1k",
+  "model_config": {
+    "architecture": "resnext101_32x8d",
+    "num_classes": 1000,
+    "num_features": 2048,
+    "pretrained_cfg": {
+      "classifier": "fc",
+      "crop_mode": "center",
+      "crop_pct": 0.875,
+      "custom_load": false,
+      "first_conv": "conv1",
+      "fixed_input_size": false,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bilinear",
+      "license": "bsd-3-clause",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "num_classes": 1000,
+      "origin_url": "https://github.com/pytorch/vision",
+      "pool_size": [
+        7,
+        7
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tag": "tv_in1k"
+    }
+  },
+  "name": "ResNeXt",
+  "requested_identifier": "resnext101_32x8d.tv_in1k",
+  "reviewed_on": "2026-12-03",
+  "revision": "d92e95e07fb02fb6fcc15bfef8c5d93177142263",
+  "slug": "resnext",
+  "status": "approved",
+  "training_dataset": "ImageNet-1k",
+  "weights_file": "model.safetensors"
+}

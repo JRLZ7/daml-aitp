@@ -1,0 +1,10 @@
+{
+  "all_ids_targets_match": true,
+  "fitting_examples": 4261,
+  "frozen_prefix_unchanged": true,
+  "manifest_sha256": "24b2c70d454610393f9cb62f7126ae718e7f7f3efd41a3becfed6e6d6c87d891",
+  "sampled_source_images_match": true,
+  "scope": "Cache construction only; no trained-model accuracy claim",
+  "training_views": 5,
+  "validation_examples": 1066
+}

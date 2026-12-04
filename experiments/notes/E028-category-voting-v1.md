@@ -14,3 +14,7 @@ main validation, so final scores are not independent confirmation. No test data.
 Save source/model/weight hashes, OOF IDs and predictions, per-class quality,
 precision/recall/F1/confusions, both outcomes and full-image parity. Preserve
 E027 (different ConvNeXt member); keep models intact, then resume E023.
+
+## Completed outcome
+
+Fitting-only OOF weights were saved before validation reporting. Matched equal mean: 952/1066 (89.3058%); category weighting: 958/1066 (89.8687%), six corrections and zero regressions. E027 used a different ConvNeXt member and scored956; the two-example best-score increase is not the matched six-example weighting effect. Full-image reload preserved every member and both ensemble labels; fresh member probabilities and SHA-bound verification are retained for stack checks. Per-category validation precision/recall/F1 and confusions cover 19 completed models/ensembles; fitting-only category evidence has 201 model/category rows. These are not independent test estimates. Codex implemented, fitted, analyzed and verified; no test data.

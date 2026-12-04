@@ -1,0 +1,54 @@
+{
+  "authorized_substitution": false,
+  "backend": "timm",
+  "documentation": "https://huggingface.co/timm/coatnet_1_rw_224.sw_in1k/blob/39eb489f432a7e7a09b96ba1a28d8a68a2747bce/README.md",
+  "file_sha256": {
+    "README.md": "6ff0856c9872b02e3fdcab50377f6e3fccf46a33b04ad7a198b989e23b9493cb",
+    "config.json": "3640a13734e88ac25d52df4085c5e85cc5867e1b936c1bbe347869740961473b"
+  },
+  "identifier": "coatnet_1_rw_224.sw_in1k",
+  "model_config": {
+    "architecture": "coatnet_1_rw_224",
+    "global_pool": "avg",
+    "num_classes": 1000,
+    "num_features": 768,
+    "pretrained_cfg": {
+      "classifier": "head.fc",
+      "crop_mode": "center",
+      "crop_pct": 0.95,
+      "custom_load": false,
+      "first_conv": "stem.conv1",
+      "fixed_input_size": true,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "num_classes": 1000,
+      "pool_size": [
+        7,
+        7
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "tag": "sw_in1k"
+    }
+  },
+  "name": "CoAtNet",
+  "requested_identifier": "coatnet_1_rw_224.sw_in1k",
+  "reviewed_on": "2026-12-03",
+  "revision": "39eb489f432a7e7a09b96ba1a28d8a68a2747bce",
+  "slug": "coatnet",
+  "status": "approved",
+  "training_dataset": "ImageNet-1k",
+  "weights_file": "model.safetensors"
+}

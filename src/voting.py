@@ -15,6 +15,7 @@ from torch.utils.data import DataLoader
 
 from .classifier_screen import infer as infer_sklearn
 from .common import ROOT, load_config, repo_path, sha256, write_json
+from .context_views import context_transform
 from .dataset import SceneDataset, load_training_records
 from .ensemble import load_prediction_arrays
 from .evaluate import predict_probabilities, save_validation
@@ -112,7 +113,7 @@ def combine(args):
 
 
 @torch.inference_mode()
-def infer_members(manifest, records, image_root, batch_size=8):
+def infer_members(manifest, records, image_root, batch_size=8, crop_view=None):
     arrays = []
     for member in manifest['members']:
         path = repo_path(member['checkpoint'])
@@ -124,10 +125,11 @@ def infer_members(manifest, records, image_root, batch_size=8):
             metadata = bundle
             if metadata['classes'] != manifest['classes'] or metadata['split_metadata'] != manifest['split_metadata']:
                 raise ValueError('SVM member class order or split differs')
-            ids, probabilities = infer_sklearn(bundle, records, image_root, torch.device('cpu'), batch_size)
+            ids, probabilities = infer_sklearn(bundle, records, image_root, torch.device('cpu'), batch_size, crop_view=crop_view)
             del bundle
         elif member['backend'] == 'neural':
             model, transform, metadata = load_checkpoint(path, torch.device('cpu'))
+            transform = context_transform(transform, crop_view)
             if metadata['classes'] != manifest['classes'] or metadata['split_metadata'] != manifest['split_metadata']:
                 raise ValueError('Neural member class order or split differs')
             dataset = SceneDataset(records, image_root, manifest['classes'], transform)

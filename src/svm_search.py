@@ -82,10 +82,12 @@ def main():
     parser.add_argument('--owner', required=True)
     args = parser.parse_args()
     config = load_config(args.config)
+    specs = config.get('components') or [config['component']]
     output, provenance = reserve_run(args.run_id)
-    row = result_row(args.run_id, args.owner, provenance, 'linear_svm_search',
-                     config['component']['checkpoint'], config.get('decision_id', 'D-E024'))
-    row.update(reference_run='E020-classifier-screen-v1-linear_svm',
+    row = result_row(args.run_id, args.owner, provenance,
+                     'multifeature_linear_svm_search' if len(specs) > 1 else 'linear_svm_search',
+                     ';'.join(spec['checkpoint'] for spec in specs), config.get('decision_id', 'D-E024'))
+    row.update(reference_run=config.get('reference_run', 'E020-classifier-screen-v1-linear_svm'),
                hypothesis='Fitting-only CV selects better SVM regularization, scaling and class weights')
     started = time.perf_counter()
     try:
@@ -95,8 +97,14 @@ def main():
         torch.set_num_threads(config['cpu_threads'])
         fit, val, classes, metadata = load_training_records(
             repo_path(config['data']['directory']), repo_path(config['data']['split_directory']))
-        encoder, blocks, hashes = load_component(config['component'], fit, val, classes, metadata)
-        x_fit = normalized_features([blocks[0]]).double().numpy()
+        encoders, fitting_blocks, validation_blocks, hashes = [], [], [], {}
+        for spec in specs:
+            encoder, blocks, sources = load_component(spec, fit, val, classes, metadata)
+            encoders.append(encoder)
+            fitting_blocks.append(blocks[0])
+            validation_blocks.append(blocks[1])
+            hashes.update(sources)
+        x_fit = normalized_features(fitting_blocks).double().numpy()
         y_fit = np.asarray([classes.index(label) for label in fit['label']])
         splitter = StratifiedKFold(n_splits=config['folds'], shuffle=True, random_state=config['seed'])
         folds = list(splitter.split(x_fit, y_fit))
@@ -128,14 +136,19 @@ def main():
                 model.fit(x_fit, y_fit)
             if any(issubclass(item.category, ConvergenceWarning) for item in captured):
                 raise ValueError('Selected calibrated SVM did not converge')
-            x_val = normalized_features([blocks[1]]).double().numpy()
+            x_val = normalized_features(validation_blocks).double().numpy()
             y_val = np.asarray([classes.index(label) for label in val['label']])
             predicted = probabilities(model, x_val, len(classes))
             train_accuracy = float(model.score(x_fit, y_fit))
             bundle = {'classifier': model, 'classes': classes, 'split_metadata': metadata,
-                      'normalization': 'per_image_l2', 'feature_dimensions': x_fit.shape[1],
-                      'encoder_checkpoint': encoder, 'input_sha256': hashes,
+                      'normalization': 'per_image_per_component_l2' if len(specs) > 1 else 'per_image_l2',
+                      'feature_dimensions': x_fit.shape[1], 'input_sha256': hashes,
                       'config': config, 'provenance': provenance}
+            if len(specs) > 1:
+                bundle.update(encoder_checkpoints=encoders,
+                              component_dimensions=[block.shape[1] for block in fitting_blocks])
+            else:
+                bundle['encoder_checkpoint'] = encoders[0]
             joblib.dump(bundle, output / 'best_bundle.joblib', compress=0)
             restored = joblib.load(output / 'best_bundle.joblib')
             reloaded = probabilities(restored['classifier'], x_val, len(classes))
@@ -148,7 +161,9 @@ def main():
                        train_accuracy=train_accuracy, warnings=[str(item.message) for item in captured],
                        bundle_sha256=sha256(output / 'best_bundle.joblib'),
                        round_trip_max_probability_difference=float(np.abs(reloaded - predicted).max()),
-                       paired_vs_E020=paired_comparison(reference, current))
+                       paired_vs_reference=paired_comparison(reference, current))
+        if row['reference_run'] == 'E020-classifier-screen-v1-linear_svm':
+            metrics['paired_vs_E020'] = metrics['paired_vs_reference']
         write_json(output / 'metrics.json', metrics)
         row.update(status='completed', val_accuracy=metrics['val_accuracy'], val_examples=len(val))
         print(metrics, flush=True)
