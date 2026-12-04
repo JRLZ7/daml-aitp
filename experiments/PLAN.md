@@ -248,3 +248,8 @@ rows and exact shared folds/feature hashes verified before execution. E047
 depends on fitting evidence; deeper training/calibration retry remain later
 conditional work. E023 stays stopped and BEiT deferred. Test89.8% is external
 feedback, not a tuning input. No new gains measured yet.
+
+Independent optional E048 calibrated-context retry completed while E045 extracts
+features:966temperature-only/964temperature+global, verified with zero difference
+on source-bound actual-image outputs. No improvement over E037; calibration
+retry is finished. Continue the384 representation/SVM sequence.

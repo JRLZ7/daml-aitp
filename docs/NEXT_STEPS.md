@@ -49,7 +49,7 @@ The deeper-training and higher-resolution paths had separate conditional queues.
 | Official 384-pixel ConvNeXt-Base initialization | E045 | Improve spatial features with the same architecture | Reauthorized; first candidate |
 | Linear SVM on the new features | E046 | Select regularization and scaling using fitting-only CV | Reauthorized after E045 |
 | Five-model category-weighted ensemble | E047 | Add the new SVM to E037's four members | Reauthorized conditionally on fitting evidence |
-| Calibrated three-crop combination | E042 | Combine existing confidence calibration and crop views | Failed on an outdated file path; retry cancelled |
+| Calibrated three-crop combination | E042; retry E048 | Combine existing confidence calibration and crop views | Retry completed: 90.62%/90.43% validation; no improvement |
 
 The outstanding E023 architecture screen remains stopped, and BEiT remains
 deferred. Neither is part of this proposed continuation.
@@ -136,8 +136,13 @@ E042 failed because `reference_predictions` still referenced incomplete E040
 outputs. A future retry needs a new run ID and both reference fields corrected
 to the completed E043 weighted result in
 [the recovery config](../configs/calibrated_context_recovery.yaml).
-No fix or retry has been executed. Its priority is low: center-view calibration
-already scored below E037, and three-crop inference only tied E037 locally.
+This optional check has now completed as E048 using
+[the corrected configuration](../configs/calibrated_context_retry.yaml),
+independently alongside feature extraction. Temperature-only scored966/1066
+(90.62%), while temperature+global scored964/1066 (90.43%). Both verified with
+zero probability difference on the source-bound actual-image outputs. It did
+not improve E037; retain the original failed E042 record and schedule no further
+calibration search from these results.
 
 ## Conditions for continuing
 

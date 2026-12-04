@@ -1360,3 +1360,8 @@ E042 record. No new fitting or encoder pass; source-bound actual image outputs
 are reused. CPU1 allows this optional array-only check alongside E045 without
 changing the heavy-job sequence. Both predeclared variants reported, gains
 unknown. No test-score fitting, new architectures or external submission.
+
+D-R003 completed E048: temperature-only966/1066, temperature+global964/1066.
+Both verification checks pass with zero probability difference on the source-
+bound actual-image outputs. No new best; retain E037. No further calibration
+parameter search is scheduled. E045 remains the only heavy experiment.

@@ -13,3 +13,10 @@ temperature-only and temperature-plus-global variants with reloaded manifests,
 source/row/class/checkpoint hash checks and paired comparisons to E043. New gains
 are unmeasured. Retain stronger existing candidates; no external upload. E023
 remains stopped and BEiT deferred.
+
+Completed December4: temperature-only966/1066=90.6191%; temperature+global
+964/1066=90.4315%. Both reloaded-manifest/source-image-output checks pass with
+zero probability difference. Temperature-only ties the E043/E037 best; global
+weights correct8/regress10 versus E043. No new best and no test-score claim.
+Codex corrected the configuration, ran the check and archived compact reports.
+Retain E037 as the selected baseline; E045 feature extraction continues.

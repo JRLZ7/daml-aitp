@@ -1,0 +1,12 @@
+{
+  "base_manifest": "outputs/E037-four-model-category-v1/manifest.json",
+  "calibration_directory": "outputs/E041-temperature-voting-v1",
+  "center_probabilities": "outputs/E037-four-model-category-v1/full-image-recheck/member_probabilities.npz",
+  "center_verification": "outputs/E037-four-model-category-v1/full-image-recheck/verification.json",
+  "context_directory": "outputs/E043-context-recovery-v1",
+  "cpu_threads": 1,
+  "data_directory": "data",
+  "reference_predictions": "outputs/E043-context-recovery-v1/weighted/val_predictions.csv",
+  "reference_run": "E043-context-recovery-v1-weighted",
+  "split_directory": "splits"
+}
