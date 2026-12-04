@@ -59,11 +59,14 @@ def main():
     parser.add_argument('--device', choices=('auto', 'cpu', 'mps', 'cuda'), default='auto')
     parser.add_argument('--batch-size', type=int, default=32,
                         help='Image batch size; reduce for larger backbones or limited memory')
+    parser.add_argument('--cpu-threads', type=int, default=4)
+    parser.add_argument('--reference-predictions', type=Path,
+                        help='Require reloaded image probabilities and labels to match this saved CSV')
     args = parser.parse_args()
-    if args.batch_size < 1:
-        parser.error('--batch-size must be positive')
+    if min(args.batch_size, args.cpu_threads) < 1:
+        parser.error('Batch size and CPU threads must be positive')
     device = choose_device(args.device)
-    torch.set_num_threads(4)
+    torch.set_num_threads(args.cpu_threads)
     model, transform, checkpoint = load_checkpoint(args.checkpoint, device)
     _, val, classes, metadata = load_training_records(args.data_dir, args.split_dir)
     if classes != checkpoint['classes'] or metadata != checkpoint['split_metadata']:
@@ -75,6 +78,12 @@ def main():
     metrics = save_validation(args.output_dir, ids, targets, probabilities, classes)
     write_json(args.output_dir / 'evaluation.json', {
         **metrics, 'checkpoint_sha256': sha256(args.checkpoint), 'device': str(device)})
+    if args.reference_predictions:
+        from .classifier_screen import verify_prediction_reload
+        verification = verify_prediction_reload(args.reference_predictions, args.output_dir/'val_predictions.csv',
+                                                 val, classes, args.checkpoint)
+        verification['checkpoint_sha256'] = verification.pop('bundle_sha256')
+        write_json(args.output_dir/'verification.json', verification)
     print(metrics)
 
 

@@ -101,7 +101,7 @@ def prepare_model(identifier, num_classes):
              for name in ('config.json', 'model.safetensors', 'README.md')}
     model_config = json.loads(files['config.json'].read_text())
     expected_hashes = SOURCE_DETAILS.get(identifier, {}).get('file_sha256', {})
-    for name in ('config.json', 'README.md'):
+    for name in ('config.json', 'README.md', 'model.safetensors'):
         if name in expected_hashes and sha256(files[name]) != expected_hashes[name]:
             raise ValueError(f'Pinned {name} differs from audited source hash')
     model = TimmSceneClassifier(identifier, model_config, num_classes)

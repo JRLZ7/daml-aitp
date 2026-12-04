@@ -1,0 +1,22 @@
+data:
+  directory: data
+  split_directory: splits
+reference_predictions: outputs/E037-four-model-category-v1/weighted/val_predictions.csv
+reference_run: E037-four-model-category-v1-weighted
+decision_id: D-E041
+seed: 42
+cpu_threads: 2
+folds: 3
+C_values:
+- 0.1
+- 1.0
+- 10.0
+scaling:
+- none
+- standardize_l2
+class_weights:
+- null
+component:
+  checkpoint: outputs/E045-convnext384-frozen-v1/best.pt
+  cache_directory: outputs/E045-convnext384-frozen-v1
+  cache_format: features_pt

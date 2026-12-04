@@ -218,3 +218,12 @@ E041 subsequently completed/verified:962temperature-only/965temperature+global,
 both below E037966. Parameters immutable; E042 is queued behind actual E040 view
 completion, with no refitting. E034/E040 are the active CPU jobs; deeper E035/E036
 remain conditional. All66 checks pass. Still need981correct for92%.
+
+Restart recovery D-E040: original E034/E040 interrupted by Windows boot04:52:51.
+E043 reuses the hash-pinned complete low crop and recomputes high; E044 verifies
+the saved epoch10 mixup checkpoint from17 completed epochs. E042 consumes E043
+with unchanged rules. E035/E036 remain conditional; E023 is stopped and must not
+be relaunched. D-E041 prepares E045/E046, a targeted official384 initialization
+of the same ConvNeXt-Base architecture plus six-setting fitting-CV linear SVM,
+only after recovery below target. No bigger model or remaining-screen restart.
+All new source/model gains remain unmeasured until actual runs and image checks.

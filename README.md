@@ -742,3 +742,12 @@ and the predeclared calibrated combination; `-Phase training` verifies mixup,
 waits for context results, then runs E035/E036 only while below the target.
 These controllers never restart the outstanding backbone screen. Logs are
 `outputs/<run-id>.console.log`; failures stop the affected controller.
+
+The conditional same-architecture384 upgrade (D-E041) is run with
+`scripts/run_convnext384_upgrade.ps1`. It waits for recovery, skips at a verified
+92%, pins the ImageNet-only source including the actual weights checksum, and
+fits E045's frozen head followed by E046's fitting-CV linear SVM. Configurations
+are `configs/convnext384_frozen.yaml` and `configs/convnext384_svm.yaml`.
+Each result requires an actual-image reload comparison. Neural `src.evaluate`
+now accepts `--cpu-threads` and `--reference-predictions` for that comparison.
+No real E045/E046 gain is measured yet; the outstanding backbone screen stays stopped.

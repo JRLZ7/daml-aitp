@@ -19,6 +19,32 @@ from src.predict import main as predict_main
 
 
 class PipelineTests(unittest.TestCase):
+    def test_neural_evaluation_image_reload_checks_reference_and_cpu_budget(self):
+        from src.evaluate import main as evaluate_main, save_validation
+        import numpy as np
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'images').mkdir()
+            Image.new('RGB', (8, 8), 'red').save(root/'images/a.png')
+            records = pd.DataFrame({'id': ['a'], 'file_path': ['a.png'], 'label': ['red']})
+            classes, metadata = ['red', 'blue'], {'split': 'synthetic'}
+            model = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(3, 2, bias=False))
+            with torch.no_grad():
+                model[2].weight.copy_(torch.tensor([[2., 0., 0.], [0., 0., 2.]]))
+            checkpoint = root/'model.pt'
+            torch.save(model.state_dict(), checkpoint)
+            values = model(ToTensor()(Image.open(root/'images/a.png')).unsqueeze(0)).softmax(1).detach().numpy()
+            save_validation(root, ['a'], np.array([0]), values, classes)
+            argv = ['evaluate', '--checkpoint', str(checkpoint), '--data-dir', str(root), '--output-dir', str(root/'fresh'),
+                    '--reference-predictions', str(root/'val_predictions.csv'), '--cpu-threads', '1', '--device', 'cpu']
+            with patch('sys.argv', argv), patch('src.evaluate.load_training_records', return_value=(None, records, classes, metadata)), \
+                    patch('src.evaluate.load_checkpoint', return_value=(model, ToTensor(), {'classes': classes, 'split_metadata': metadata})):
+                evaluate_main()
+            proof = json.loads((root/'fresh/verification.json').read_text())
+            self.assertTrue(proof['all_validation_labels_match'])
+            self.assertEqual(proof['checkpoint_sha256'], sha256(checkpoint))
+            self.assertEqual(torch.get_num_threads(), 1)
+
     def test_result_register_preserves_rows_and_rejects_duplicate_ids(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

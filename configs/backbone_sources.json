@@ -1066,5 +1066,59 @@
     "documentation": "https://huggingface.co/timm/vgg16.tv_in1k/blob/b8d8aa2dd860af9233c8c67385a8097fd6c35d3f/README.md",
     "reviewed_on": "2026-12-03",
     "training_dataset": "ImageNet-1k"
+  },
+  {
+    "identifier": "convnext_base.fb_in22k_ft_in1k_384",
+    "revision": "2b2698d86523262ca8065d0957c7f80d963bb43f",
+    "weights_file": "model.safetensors",
+    "model_config": {
+      "architecture": "convnext_base",
+      "num_classes": 1000,
+      "num_features": 1024,
+      "pretrained_cfg": {
+        "tag": "fb_in22k_ft_in1k_384",
+        "custom_load": false,
+        "input_size": [
+          3,
+          384,
+          384
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 1.0,
+        "crop_mode": "squash",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          12,
+          12
+        ],
+        "first_conv": "stem.0",
+        "classifier": "head.fc"
+      }
+    },
+    "file_sha256": {
+      "config.json": "ba572efafc631c04aa8abff34c5824e52247916fa8bd93a6d138726358139227",
+      "README.md": "402776a2dfa17b9dd416ab9a9fe4aa14496a551a0f0f93d1dfb70eca9f41e13a",
+      "model.safetensors": "bc0cfafc7d7755e8271f51343c4374725bf6409c0434e64028a863c4aca7d9fe"
+    },
+    "documentation": "https://huggingface.co/timm/convnext_base.fb_in22k_ft_in1k_384/blob/2b2698d86523262ca8065d0957c7f80d963bb43f/README.md",
+    "slug": "convnext384",
+    "name": "Targeted ConvNeXt Base384 upgrade",
+    "requested_identifier": "convnext_base.fb_in22k_ft_in1k_384",
+    "authorized_substitution": false,
+    "status": "approved",
+    "backend": "timm",
+    "reviewed_on": "2026-12-04",
+    "training_dataset": "ImageNet-22k pretraining; ImageNet-1k fine-tuning"
   }
 ]

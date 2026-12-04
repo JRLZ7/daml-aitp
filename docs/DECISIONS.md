@@ -1209,6 +1209,32 @@ if no verified variant reaches981. E023 stays stopped; never relaunch it.
 Codex performs recovery at Spencer's request. No new data/checkpoints or gains
 claimed. Revisit only after actual verification or another interruption.
 
+## D-E041 - Targeted384 initialization of the current ConvNeXt-Base
+
+2026-12-04 proposed, no gain measured. E045-convnext384-frozen-v1 uses the same
+88.6M-parameter ConvNeXt-Base architecture, with the authors' ImageNet22k->1k
+checkpoint fine-tuned at384. This changes initialization and published inference
+policy (384 squash), not just resizing the old224-trained checkpoint. Exact
+timm source convnext_base.fb_in22k_ft_in1k_384, revision
+2b2698d86523262ca8065d0957c7f80d963bb43f. Public config/card audited locally;
+weights must hash bc0cfafc7d7755e8271f51343c4374725bf6409c0434e64028a863c4aca7d9fe
+before deserialization. Card explicitly lists ImageNet22k pretraining/1k fine-
+tuning. No external-image/self-distilled/BEiT sources, no Jason scene checkpoints.
+
+Reason: existing low-capacity voting/SVM/calibration gains have plateaued below
+981/1066; better spatial representation may help without increasing parameter
+count or CPU-only full-backbone training. Alternative larger architectures cost
+more CPU/RAM and the outstanding architecture screen remains stopped. Extract
+published-policy fitting/validation pooled features; train the existing seeded
+frozen head for30epochs, AdamW lr.001/decay.0001/batch128, earliest validation-best.
+CPU2,imagebatch4. E046-convnext384-svm-v1 searches six settings on fitting-only
+3fold CV: C[.1,1,10],scaling[none,standardize_l2],no class weighting. Reuse exact
+shared splits/classes. Verify actual reloaded images before claiming either score.
+Retain E037 if worse. Runtime/gain unknown; same architecture still introduces
+a new pretrained initialization and repeated-validation selection remains a
+limitation. Codex implements/executes at Spencer's >=92% request. Execute only
+after current recovery completes below target; no E023 model is resumed.
+
 2026-12-04 D-E039 measured E041: temperatures[.80214349,.86234265,1.17831983,
 1.38709147], fitted-only NLL improved for each member. Main validation temp-only
 962/1066, temp+global965, below E037966. Global optimization converged in7iterations.

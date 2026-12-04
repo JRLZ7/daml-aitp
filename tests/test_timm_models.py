@@ -1,4 +1,7 @@
 import copy
+import json
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -7,10 +10,33 @@ import torch
 from torch import nn
 
 from src.timm_models import (SOURCES, TimmSceneClassifier, input_policy,
-                             restore, state_digest)
+                             restore, state_digest, prepare_model)
 
 
 class TimmCheckpointTests(unittest.TestCase):
+    def test_targeted384_policy_and_weight_hash_gate(self):
+        from src.timm_models import SOURCE_DETAILS
+        from src.common import sha256
+        identifier = 'convnext_base.fb_in22k_ft_in1k_384'
+        audited = SOURCE_DETAILS[identifier]
+        self.assertEqual(SOURCES[identifier], '2b2698d86523262ca8065d0957c7f80d963bb43f')
+        model = TimmSceneClassifier(identifier, audited['model_config'], 2)
+        transform, spec = input_policy(model)
+        self.assertEqual(spec['data_config']['crop_mode'], 'squash')
+        self.assertEqual(tuple(transform(Image.new('RGB', (333, 190))).shape), (3, 384, 384))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'config.json').write_text(json.dumps(audited['model_config']))
+            (root/'README.md').write_text('synthetic source metadata')
+            (root/'model.safetensors').write_bytes(b'corrupt weights')
+            details = {**audited, 'file_sha256': {name: sha256(root/name) for name in ['config.json', 'README.md']}}
+            details['file_sha256']['model.safetensors'] = '0'*64
+            with patch.dict(SOURCE_DETAILS, {identifier: details}), \
+                    patch('huggingface_hub.hf_hub_download', side_effect=lambda repo, name, **kwargs: str(root/name)), \
+                    patch('safetensors.torch.load_file', side_effect=AssertionError('must not deserialize')):
+                with self.assertRaisesRegex(ValueError, 'Pinned model.safetensors'):
+                    prepare_model(identifier, 2)
+
     def test_convnextv2_restores_offline_with_its_pinned_source_and_policy(self):
         identifier = 'convnextv2_base.fcmae_ft_in22k_in1k'
         config = {'architecture': 'convnextv2_base', 'num_classes': 1000,
