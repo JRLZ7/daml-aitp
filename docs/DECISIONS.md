@@ -1191,3 +1191,28 @@ Export exact inference manifests for both variants. This tests the joint effect
 of complementary context and confidence calibration, not another validation-tuned
 weight. Codex implements, executes and verifies at Spencer's request. Keep E023
 paused; repeated main-validation inspection limits generalization claims.
+
+## D-E040 - Recover interrupted current-model work after machine restart
+
+2026-12-04. Windows booted at04:52:51, terminating E034 after17 completed
+epochs and E040 after the complete low crop. Record these original runs as
+interrupted/failed; preserve their artifacts. E043-context-recovery-v1 repeats
+the unchanged E040 policy, reusing only its completed low-view file after pinned
+file/progress/input hashes, exact config, IDs/classes/checkpoint order checks.
+Recompute the incomplete high view. No validation-driven policy changes.
+E044-mixup-recovery-v1 verifies E034's saved epoch10 raw best (953 cached correct)
+with the unchanged cached/full-image center, flip and50/50 E028 blend checks.
+No optimizer/EMA state was saved, so this is verification of a partial run,
+not exact resumed training or a completed20-epoch run. Conditional E042 will
+use the recovered context run. Deeper E035/E036 remain the next training method
+if no verified variant reaches981. E023 stays stopped; never relaunch it.
+Codex performs recovery at Spencer's request. No new data/checkpoints or gains
+claimed. Revisit only after actual verification or another interruption.
+
+2026-12-04 D-E039 measured E041: temperatures[.80214349,.86234265,1.17831983,
+1.38709147], fitted-only NLL improved for each member. Main validation temp-only
+962/1066, temp+global965, below E037966. Global optimization converged in7iterations.
+All source/fold/CP/reload checks pass, actual fresh-output max differences
+5.022e-7/3.306e-7. No new best or92% claim. Preserve E037; the previously declared
+E042 combination remains conditional on E040 finishing below target and uses
+these exact unchanged parameters. No validation-weight fitting or new backbones.

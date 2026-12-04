@@ -606,12 +606,14 @@ were preflighted. This needs the E037 artifacts and archived fitting-context aud
 .\.venv\Scripts\python.exe -m src.context_voting predict --manifest outputs/NEW_CONTEXT_ID/manifest.json --data-dir data --mode weighted --batch-size 4 --cpu-threads 2 --output submissions/context_candidate.csv
 ```
 
-The lightweight E041 calibration test (unmeasured) fits four temperatures on
+The lightweight E041 calibration test fits four temperatures on
 E037's fitting-only OOF predictions, then optionally learns four regularized
 global model factors. It saves parameters before validation reads and verifies
 both policies on hashed fresh-image outputs. E042 predeclares applying those
 same policies to E040's three views without refitting. Synthetic fitting,
-manifest reload, actual image prediction and66 project checks pass.
+manifest reload, actual image prediction and66 project checks pass. E041 verified
+962temperature-only/965temperature+global, below E037966; E042 remains queued
+with exactly those fitted parameters and no refitting.
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.temperature_voting train --config configs/temperature_voting.yaml --run-id NEW_TEMPERATURE_ID --owner "YOUR NAME"
@@ -722,3 +724,21 @@ training/evaluation/inference code and checks, regularization experiments, branc
 feature/SVM method; Codex adapted it to the shared loader and reusable module.
 See the integration review and run notes for actual execution/contribution records. Team members should
 review and understand the code and update this disclosure as work continues.
+# Recovering interrupted current-model experiments
+
+After the 2026-12-04 Windows restart, configs/context_recovery.yaml binds the
+completed E040 low crop by hash, and configs/mixup_recovery.yaml binds E034's
+selected partial-run checkpoint. Recovery keeps the shared split and exact
+inference policies. The mixup recovery verifies saved weights; optimizer/EMA
+state was not saved, so it does not resume training. Run IDs are single use:
+
+```powershell
+.venv/Scripts/python.exe -m src.context_voting evaluate --config configs/context_recovery.yaml --run-id E043-context-recovery-v1 --owner Codex
+.venv/Scripts/python.exe -m src.augmented_finetune --config configs/mixup_recovery.yaml --run-id E044-mixup-recovery-v1 --owner Codex
+```
+
+`scripts/continue_current_improvements.ps1 -Phase context` runs context recovery
+and the predeclared calibrated combination; `-Phase training` verifies mixup,
+waits for context results, then runs E035/E036 only while below the target.
+These controllers never restart the outstanding backbone screen. Logs are
+`outputs/<run-id>.console.log`; failures stop the affected controller.

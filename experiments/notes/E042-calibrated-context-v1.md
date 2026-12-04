@@ -1,5 +1,10 @@
 # E042-calibrated-context-v1
 
+2026-12-04 restart recovery: use configs/calibrated_context_recovery.yaml,
+whose sole change is the context artifact directory E043-context-recovery-v1.
+The original E040 low crop is hash-verified; its incomplete high crop is recomputed.
+All calibration parameters and combination rules remain unchanged (D-E040).
+
 Pre-run,2026-12-04, before E041 fitting/E040 validation outcomes. D-E039. Codex at
 Spencer's request. Conditional on source trials finishing below981correct, apply
 both fixed E041 calibration variants to each E040 raw-member center/low/high view,

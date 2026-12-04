@@ -13,3 +13,5 @@ fresh center outputs; compute both new views from reloaded actual images.
 CPU2,batch4 after E039 ends; skip if verified target981already achieved. No fitting
 or test labels. Save source hashes/view outputs/manifest/metrics, preserve oldbest.
 No gain assumed; repeated validation is not independent test confirmation.
+
+2026-12-04 interrupted by Windows restart at04:52:51. No final verification completed. Artifacts preserved; D-E040 reserves new recovery IDs.

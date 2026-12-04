@@ -113,6 +113,14 @@ class ContextVotingTests(unittest.TestCase):
                 expected = pd.read_csv(output/'weighted/val_predictions.csv').set_index('id').loc[['c', 'a', 'b']]
                 self.assertEqual(actual.id.tolist(), ['c', 'a', 'b'])
                 self.assertEqual(actual.label.tolist(), expected.pred_label.tolist())
+                recovered_output = root/'recovered'
+                recovered_output.mkdir()
+                recovered_config = {**config, 'completed_view_recovery': {'directory': str(output),
+                    'progress_sha256': sha256(output/'progress.json'),
+                    'view_sha256': {'low': sha256(output/'low_member_probabilities.npz')}}}
+                recovered_metrics = evaluate(recovered_config, recovered_output, {'commit': 'recovery-test', 'dirty': False})
+                self.assertEqual(recovered_metrics['variants']['weighted']['correct'], metrics['variants']['weighted']['correct'])
+                self.assertEqual(sha256(recovered_output/'low_member_probabilities.npz'), sha256(output/'low_member_probabilities.npz'))
                 from src.temperature_voting import train as train_temperature, combine_context
                 fitting = pd.DataFrame({'id': [f'f{i}' for i in range(30)], 'file_path': ['unused']*30,
                                         'label': [classes[i % 2] for i in range(30)]})

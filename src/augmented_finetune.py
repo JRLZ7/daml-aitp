@@ -6,6 +6,7 @@ from functools import partial
 from itertools import chain
 import json
 import math
+import shutil
 from importlib.metadata import version
 from pathlib import Path
 import subprocess
@@ -220,10 +221,33 @@ def run(config, output, provenance):
         np.testing.assert_allclose(initial_probabilities, expected_initial, rtol=0, atol=1e-5)
         if not np.array_equal(initial_probabilities.argmax(1), expected_initial.argmax(1)):
             raise ValueError('Initial cached prediction labels differ')
-        initial_metrics = save_validation(output, validation['id'].tolist(), y_val, initial_probabilities, classes)
+        recovery = config.get('selected_recovery')
+        initial_metrics = ({'correct': int((initial_probabilities.argmax(1) == y_val).sum()),
+                            'val_accuracy': float((initial_probabilities.argmax(1) == y_val).mean())} if recovery else
+                           save_validation(output, validation['id'].tolist(), y_val, initial_probabilities, classes))
         best = initial_metrics['val_accuracy']
         config['experiment']['selected_weight_source'] = 'initial'
-        save_checkpoint(model, output, config, provenance, classes, metadata, source, policy, 0)
+        if recovery:
+            recovered_path = repo_path(recovery['checkpoint'])
+            if sha256(recovered_path) != recovery['checkpoint_sha256']:
+                raise ValueError('Interrupted selected checkpoint changed')
+            recovered = torch.load(recovered_path, map_location='cpu', weights_only=True, mmap=True)
+            recovered_config = recovered['config']
+            for section in ['training', 'augmentation', 'data', 'model']:
+                if recovered_config[section] != config[section]:
+                    raise ValueError('Interrupted training recipe differs')
+            if (recovered['classes'] != classes or recovered['split_metadata'] != metadata or
+                    recovered_config['source']['checkpoint_sha256'] != sha256(initial_path) or
+                    recovered_config['source']['augmentation_manifest_sha256'] != sha256(cache_path)):
+                raise ValueError('Interrupted checkpoint provenance differs')
+            best_epoch = recovered['best_epoch']
+            best_source = recovered_config['experiment']['selected_weight_source']
+            epochs_completed = recovery['epochs_completed']
+            shutil.copy2(recovered_path, output/'best.pt')
+            write_json(output/'recovery.json', recovery)
+            del recovered
+        else:
+            save_checkpoint(model, output, config, provenance, classes, metadata, source, policy, 0)
         groups = [
             {'params': model.encoder.stages[-1].parameters(), 'lr': training['encoder_learning_rate']},
             {'params': model.head.parameters(), 'lr': training['head_learning_rate']}]
@@ -241,7 +265,7 @@ def run(config, output, provenance):
         goal_correct = math.ceil(training['target_accuracy'] * len(validation))
         print({'initial_correct': initial_metrics['correct'], 'target_correct': goal_correct,
                'train_views': len(cache['train_views']), 'max_epochs': training['epochs']}, flush=True)
-        for epoch in range(1, training['epochs'] + 1):
+        for epoch in ([] if recovery else range(1, training['epochs'] + 1)):
             started = time.perf_counter()
             train_dataset.set_epoch(epoch - 1)
             model.eval()  # Prefix stays fixed; augmentation is already in the caches.
@@ -369,6 +393,7 @@ def run(config, output, provenance):
                     'existing_fresh_ensemble_predictions_sha256': sha256(old_fresh_path)}
     write_json(output / 'verification.json', verification)
     summary = {**results['center'], 'variants': results, 'best_epoch': best_epoch,
+               'verification_only_partial_run': bool(recovery),
                'epochs_completed': epochs_completed, 'best_weight_source': best_source,
                'initial_correct': initial_metrics['correct'],
                'target_correct': goal_correct, 'any_variant_reaches_target': any(item['correct'] >= goal_correct for item in results.values()),

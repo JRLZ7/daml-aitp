@@ -16,3 +16,5 @@ Training mixed-target accuracy is a weighted diagnostic, not image accuracy.
 No main-validation or test rows enter fitting/mixing. No gain claimed before
 execution; main validation has guided previous choices. This combined recipe
 does not isolate the mixup effect. Preserve stronger previous artifacts.
+
+2026-12-04 interrupted by Windows restart at04:52:51. No final verification completed. Artifacts preserved; D-E040 reserves new recovery IDs.

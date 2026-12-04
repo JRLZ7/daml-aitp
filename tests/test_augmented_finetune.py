@@ -138,6 +138,16 @@ class AugmentedFinetuneTests(unittest.TestCase):
             history = json.loads((output/'history.json').read_text())
             key = 'train_mixed_target_accuracy_online' if mixup_alpha else 'train_view_accuracy_online'
             self.assertTrue(0 <= history[0][key] <= 1)
+            recovered_output = root/'recovery'
+            recovered_output.mkdir()
+            recovered_config = {**config, 'selected_recovery': {'checkpoint': str(output/'best.pt'),
+                'checkpoint_sha256': sha256(output/'best.pt'), 'epochs_completed': 1}}
+            with patch('src.augmented_finetune.load_checkpoint', side_effect=reload_model), \
+                    patch('src.augmented_finetune.load_training_records', return_value=(fit, val, classes, metadata)):
+                recovered_metrics = run(recovered_config, recovered_output, {'commit': 'recovery-test', 'dirty': False})
+            self.assertTrue(recovered_metrics['verification_only_partial_run'])
+            self.assertEqual(recovered_metrics['variants'], metrics['variants'])
+            self.assertEqual(sha256(recovered_output/'best.pt'), sha256(output/'best.pt'))
 
     def test_mixup_is_reproducible_preserves_inputs_and_rng(self):
         values = torch.arange(16, dtype=torch.float32).reshape(4, 1, 2, 2)

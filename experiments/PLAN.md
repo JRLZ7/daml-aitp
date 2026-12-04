@@ -213,3 +213,8 @@ context views. No new images/encoders or validation fitting. Both variants and
 their fixed context combinations are defined before either outcome.66 checks
 pass, including fold-leakage guards and synthetic fit/export/image-prediction
 paths. New calibration gains remain unmeasured; E037966 stays best.
+
+E041 subsequently completed/verified:962temperature-only/965temperature+global,
+both below E037966. Parameters immutable; E042 is queued behind actual E040 view
+completion, with no refitting. E034/E040 are the active CPU jobs; deeper E035/E036
+remain conditional. All66 checks pass. Still need981correct for92%.

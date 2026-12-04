@@ -115,6 +115,39 @@ def evaluate(config, output, provenance):
     reusable = [identical_square_views(member) for member in base['members']]
     for view in VIEWS[1:]:
         started = time.perf_counter()
+        recovery = config.get('completed_view_recovery')
+        if recovery and view in recovery['view_sha256']:
+            source = repo_path(recovery['directory'])
+            source_config = json.loads((source/'config.json').read_text())
+            if source_config != {key: value for key, value in config.items() if key != 'completed_view_recovery'}:
+                raise ValueError('Recovered context configuration differs')
+            progress_path = source/'progress.json'
+            if sha256(progress_path) != recovery['progress_sha256']:
+                raise ValueError('Recovered context progress changed')
+            progress = json.loads(progress_path.read_text())
+            original_inputs = json.loads((source/'input_sha256.json').read_text())
+            if original_inputs != inputs or any(sha256(Path(path)) != digest for path, digest in original_inputs.items()):
+                raise ValueError('Recovered context inputs differ')
+            path = source/f'{view}_member_probabilities.npz'
+            digest = recovery['view_sha256'][view]
+            if view not in progress['completed_views'] or progress['view_outputs_sha256'][view] != digest or sha256(path) != digest:
+                raise ValueError('Recovered context view changed or incomplete')
+            with np.load(path, allow_pickle=False) as stored:
+                if (stored['ids'].tolist() != records.id.tolist() or stored['classes'].tolist() != classes or
+                        stored['checkpoint_sha256'].tolist() != [member['checkpoint_sha256'] for member in base['members']]):
+                    raise ValueError('Recovered context rows/classes/checkpoints differ')
+                arrays = stored['probabilities'].copy()
+            weighted_probabilities(arrays, weights)
+            import shutil
+            shutil.copy2(path, output/path.name)
+            views.append(arrays)
+            view_hashes[view] = digest
+            reuse_report.extend(item for item in json.loads((source/'identical_view_reuse.json').read_text()) if item['view'] == view)
+            inputs[str(path)] = digest
+            inputs[str(progress_path)] = recovery['progress_sha256']
+            write_json(output/'recovered_views.json', recovery)
+            print({'recovered_verified_view': view}, flush=True)
+            continue
         print(f'Computing full-image context view {view}', flush=True)
         arrays = []
         for index, member in enumerate(base['members']):
