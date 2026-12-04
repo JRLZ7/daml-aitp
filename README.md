@@ -764,3 +764,15 @@ members with the same fitting-only category rule:
 recipe and rebuilds calibration indices inside each fitting fold. This preserves
 CV-selected scaling/C without reusing full-fitting indices on smaller subsets.
 E047 is predeclared and unmeasured until run and image verification finish.
+
+Verified center-view category ensembles (including E037 and, once verified,
+E047) also support submission inference:
+
+```powershell
+.venv/Scripts/python.exe -m src.category_voting predict --manifest outputs/E037-four-model-category-v1/manifest.json --output submissions/E037-category-weighted.csv --mode weighted --cpu-threads 2 --batch-size 4
+```
+
+This requires the unchanged full-image verification proof and writes one label
+per sample-submission ID, in sample order. It refuses to overwrite an existing
+CSV and does not upload anything. The real E037 submission command has not yet
+been run; synthetic image inference and sample-order checks cover this path.

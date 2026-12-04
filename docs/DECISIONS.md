@@ -1247,6 +1247,13 @@ weight diagnostics are conditional on that selection, not nested-CV estimates.
 Main validation/test rows never enter fitting. Verify actual fresh image outputs
 for every member/ensemble. Retain E037 on regression. New ensemble gain unknown.
 
+D-E041 inference implementation: category ensembles now expose center-only
+sample-ordered submission prediction, requiring the immutable manifest/weights
+and completed actual-image verification proof. Both original E037 and future
+verified E047 use the same exact equal/weighted rule as validation. Synthetic
+actual-image/sample-order checks precede use; no real submission execution or
+upload is implied by the CLI addition. Preserve the existing S003 CSV.
+
 2026-12-04 D-E039 measured E041: temperatures[.80214349,.86234265,1.17831983,
 1.38709147], fitted-only NLL improved for each member. Main validation temp-only
 962/1066, temp+global965, below E037966. Global optimization converged in7iterations.

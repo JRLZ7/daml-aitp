@@ -307,6 +307,35 @@ def verify_images(args):
     print(results, flush=True)
 
 
+def predict(args):
+    manifest = json.loads(args.manifest.read_text())
+    proof = json.loads((args.manifest.parent/'full-image-recheck/verification.json').read_text())
+    if (not proof['all_member_labels_match'] or not proof['both_ensemble_labels_match'] or
+            proof['manifest_sha256'] != sha256(args.manifest) or
+            proof['weights_sha256'] != manifest['weights_sha256'] or
+            sha256(args.manifest.parent/'weights.json') != manifest['weights_sha256']):
+        raise ValueError('Category prediction requires unchanged, image-verified manifest/weights')
+    data = args.data_dir or repo_path(manifest['config']['data_directory'])
+    classes = pd.read_csv(data/'classes.csv')['label'].tolist()
+    if classes != manifest['classes'] or args.output.exists():
+        raise ValueError('Category prediction classes or output differ')
+    records = pd.read_csv(data/'test.csv', dtype=str)[['id', 'file_path']]
+    sample = pd.read_csv(data/'sample_submission.csv', dtype=str)
+    if (list(sample.columns) != ['id', 'label'] or not records.id.is_unique or not sample.id.is_unique or
+            set(records.id) != set(sample.id)):
+        raise ValueError('Invalid category prediction test/sample IDs')
+    torch.set_num_threads(args.cpu_threads)
+    arrays = infer_members(manifest, records, data/'images', args.batch_size)
+    values = weighted_probabilities(arrays, np.asarray(manifest['weights'])) if args.mode == 'weighted' else np.mean(arrays, 0)
+    labels = pd.Series([classes[index] for index in values.argmax(1)], index=records.id)
+    result = pd.DataFrame({'id': sample.id, 'label': sample.id.map(labels)})
+    if result.isna().any().any():
+        raise ValueError('Incomplete category predictions')
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    result.to_csv(args.output, index=False)
+    print(f'Saved {len(result)} predictions to {args.output}; nothing uploaded.', flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -319,13 +348,20 @@ def main():
     verifying.add_argument('--output-dir', type=Path, required=True)
     verifying.add_argument('--batch-size', type=int, default=8)
     verifying.add_argument('--cpu-threads', type=int, default=4)
+    predicting = commands.add_parser('predict')
+    predicting.add_argument('--manifest', type=Path, required=True)
+    predicting.add_argument('--data-dir', type=Path)
+    predicting.add_argument('--output', type=Path, required=True)
+    predicting.add_argument('--mode', choices=['equal', 'weighted'], default='weighted')
+    predicting.add_argument('--batch-size', type=int, default=4)
+    predicting.add_argument('--cpu-threads', type=int, default=2)
     args = parser.parse_args()
     if args.command == 'train':
         train(args)
     else:
         if args.batch_size < 1 or args.cpu_threads < 1:
             parser.error('Batch size and CPU threads must be positive')
-        verify_images(args)
+        predict(args) if args.command == 'predict' else verify_images(args)
 
 
 if __name__ == '__main__':

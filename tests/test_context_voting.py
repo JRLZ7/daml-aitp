@@ -113,6 +113,13 @@ class ContextVotingTests(unittest.TestCase):
                 expected = pd.read_csv(output/'weighted/val_predictions.csv').set_index('id').loc[['c', 'a', 'b']]
                 self.assertEqual(actual.id.tolist(), ['c', 'a', 'b'])
                 self.assertEqual(actual.label.tolist(), expected.pred_label.tolist())
+                from src.category_voting import predict as predict_category
+                category_args = SimpleNamespace(manifest=source/'manifest.json', data_dir=root,
+                    output=root/'category_prediction.csv', mode='weighted', batch_size=2, cpu_threads=1)
+                predict_category(category_args)
+                category_actual = pd.read_csv(category_args.output)
+                category_expected = pd.read_csv(fresh_dir/'weighted/val_predictions.csv').set_index('id').loc[['c', 'a', 'b']]
+                self.assertEqual(category_actual.label.tolist(), category_expected.pred_label.tolist())
                 recovered_output = root/'recovered'
                 recovered_output.mkdir()
                 recovered_config = {**config, 'completed_view_recovery': {'directory': str(output),
