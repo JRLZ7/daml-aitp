@@ -14,3 +14,5 @@ CP order, classes/split/IDs and all source/file hashes. Export both exact infere
 manifests and actual paired main-validation results. Fitting data remain E041 OOF
 only; test labels never used. No gain assumed; repeated validation is not an
 independent test. Keep E023 paused and stronger completed artifacts intact.
+
+2026-12-04 final status: Failed before producing variant scores: recovery configuration changed context_directory to E043 but reference_predictions still pointed at incomplete E040/weighted/val_predictions.csv. This was a Codex configuration oversight. Failure preserved, not retried because Spencer explicitly requested best CSV and stop.

@@ -1,0 +1,8 @@
+{
+  "accuracy": 0.9061913696060038,
+  "correct": 966,
+  "examples": 1066,
+  "run": "E037-four-model-category-v1-weighted",
+  "selection": "Highest verified validation accuracy; earliest and fewer passes on tie with E043",
+  "verification_sha256": "e61b6cd96ec50d580ddd7ff9ae8228258fcaa9ad963fac254da10624096bfb4e"
+}

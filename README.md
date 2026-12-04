@@ -726,6 +726,14 @@ See the integration review and run notes for actual execution/contribution recor
 review and understand the code and update this disclosure as work continues.
 # Recovering interrupted current-model experiments
 
+Current status (2026-12-04): Spencer requested export of the best verified model
+and then stopping. E037's four-member category-weighted ensemble is selected
+at966/1066 (90.6191%) validation, tied with the costlier E043 three-crop variant.
+S004 exports `submissions/final/E037_category_weighted_S004.csv`. Deeper training,
+the384 upgrade/SVM and five-model ensemble are cancelled unstarted. E042 failed
+on an obsolete reference path and will not be retried. The commands below are
+historical/reproducibility instructions, not an active queue or permission to resume.
+
 After the 2026-12-04 Windows restart, configs/context_recovery.yaml binds the
 completed E040 low crop by hash, and configs/mixup_recovery.yaml binds E034's
 selected partial-run checkpoint. Recovery keeps the shared split and exact
@@ -780,5 +788,9 @@ E047) also support submission inference:
 
 This requires the unchanged full-image verification proof and writes one label
 per sample-submission ID, in sample order. It refuses to overwrite an existing
-CSV and does not upload anything. The real E037 submission command has not yet
-been run; synthetic image inference and sample-order checks cover this path.
+CSV and does not upload anything. S004 executed the real E037 pipeline with
+CPU6,batch8 and wrote `submissions/final/E037_category_weighted_S004.csv`:
+1340 unique sample-ordered rows, valid labels, unchanged source/data hashes.
+See `experiments/metrics/S004-E037-category-submission-v1/verification.json`.
+Spencer requested stopping afterward; no experiment or inference processes
+remain and all follow-up training/retries are cancelled.

@@ -229,3 +229,7 @@ only after recovery below target. No bigger model or remaining-screen restart.
 All new source/model gains remain unmeasured until actual runs and image checks.
 
 E044 recovery verified953center/952TTA/962fixedblend after17 completed source epochs. E037966 remains best; E043 active and deeper/384 follow-ups conditional.
+
+2026-12-04 USER STOP supersedes all prior queues/resume plans: export best E037966/1066 as S004, then stop. E043 weighted tied966, E042 failed on stale reference path with no score. Deeper and384 follow-ups cancelled unstarted; original outstanding backbone screen remains stopped. No automatic resumption.92% target not reached.
+
+S004 completed/validated1340 submission rows from E037 weighted. No new score/training/upload. STOP remains in force; no pending experiment queue.

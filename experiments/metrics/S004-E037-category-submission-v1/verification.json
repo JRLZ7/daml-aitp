@@ -1,0 +1,28 @@
+{
+  "all_labels_allowed": true,
+  "all_source_and_data_hashes_unchanged": true,
+  "columns": [
+    "id",
+    "label"
+  ],
+  "completed_utc": "2026-12-04T08:46:12.699653-05:00",
+  "csv": "submissions\\final\\E037_category_weighted_S004.csv",
+  "csv_sha256": "8bb437c2c966ab5b4ba5f3a4f0a1117954b1d64f50c27c766208cac5e91cf545",
+  "exact_sample_order": true,
+  "new_validation_measurement": false,
+  "no_missing_values": true,
+  "prior_S003_unchanged": true,
+  "rows": 1340,
+  "source_code_hashes_unchanged": true,
+  "source_validation_accuracy": 0.9061913696060038,
+  "source_validation_correct": 966,
+  "source_validation_examples": 1066,
+  "source_validation_run": "E037-four-model-category-v1-weighted",
+  "status": "completed",
+  "test_accuracy": "unknown; labels unavailable",
+  "test_id_set_matches": true,
+  "unique_ids": true,
+  "uploaded": false,
+  "wall_minutes_from_input_manifest_including_execution_pause": 56.40331503550212,
+  "no_python_processes_remaining": true
+}

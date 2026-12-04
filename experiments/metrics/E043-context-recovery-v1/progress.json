@@ -1,0 +1,12 @@
+{
+  "completed_views": [
+    "center",
+    "low",
+    "high"
+  ],
+  "view_outputs_sha256": {
+    "center": "4d0b2ee36e1c84e48861ecffa1e1c9da67fd67322d38594d6c25f5fad68f3865",
+    "high": "40c4ce2259e148498736400b68fab89a712458235d4d3ccc74a10fe5ac43625c",
+    "low": "2fb82b7b65683ae5a143e4d558708de4df0294e0213475986556e89ac31e3c24"
+  }
+}

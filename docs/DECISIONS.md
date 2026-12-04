@@ -1273,3 +1273,11 @@ E042 combination remains conditional on E040 finishing below target and uses
 these exact unchanged parameters. No validation-weight fitting or new backbones.
 
 D-E040 measured E044: interrupted mixup best verifies953center/952TTA/962blend, all fresh labels match (max3.252e-7). No new best; keep E037966. Partial17-epoch source is explicitly recorded, not a completed20-epoch trial. E043 context remains active.
+
+## D-S004 - Export current best and stop
+
+2026-12-04. Spencer explicitly requests the best-run CSV, finishing this task and stopping afterward. Select E037 weighted966/1066, tied with verified E043 but fewer passes and earlier selection. Export exact center-view policy; preserve earlier submissions. Archive source/input/output hashes and validate sample schema/order/labels. No further training, retries or queued experiments, and no Kaggle upload. E042 failed on an obsolete E040 reference; preserve failure without retry. Codex executes inference and records actual outcomes.
+
+D-S004 final experiment state: E043 verified963equal/966weighted, tying E037 weighted. E042 failed before scores because the recovery reference_predictions path still pointed at incomplete E040; preserve this Codex configuration failure, no retry. E035/E036/E045/E046/E047 cancelled unstarted by Spencer stop instruction. Target981/1066 was not reached. Existing E037966 remains selected for S004; no experiment process is running.
+
+D-S004 completed: S004 CSV1340 unique sample-ordered id,label rows; source/model/data hashes and old S003 unchanged. Best source remains E037966/1066. No new validation or Kaggle measurement/upload. All queued work cancelled by user; only final process-exit check remains.

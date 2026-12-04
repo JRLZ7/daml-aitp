@@ -1,0 +1,30 @@
+{
+  "all_views_from_verified_or_reloaded_images": true,
+  "identical_view_reuse_sha256": "ff2accb1037f061bba0d0cca413932ba2d71507cb20c296ee747c5603324f855",
+  "manifest_sha256": "f2695ef96ae10a266d5474499d6a35abd3144f2ec37450d1c0761556e7fbb5ae",
+  "member_checkpoint_sha256": [
+    "25e9edd5baf099d94f75c54a78757f8c49ed21159a3ca885d519894a183e1bfe",
+    "5c6785f89e2de6215e1544ad38ac0b196bc1c17bd508efc7dd56c3a8d331546f",
+    "4e24400d91ea89a0e3fd4e2a6f60b26d69968baba9f4d1d03926c6a68a953769",
+    "da32066e6cbac9cc35ac466c9d913c8120230398b703e46bb27edaa4d33e9b05"
+  ],
+  "scope": "Verified center plus actual low/high images; exact crop_pct1 square views reuse identical center outputs; no fitting",
+  "source_input_sha256": {
+    "C:\\Users\\Spencer\\General\\daml-aitp\\experiments\\metrics\\E040-context-crop-ensemble-v1\\fitting_context_audit.json": "c6eb012fb65641140381ee8bc73173611aea4d2e0e432a7041e521d39c70c3bd",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E017-deit3-independent-v1\\best.pt": "4e24400d91ea89a0e3fd4e2a6f60b26d69968baba9f4d1d03926c6a68a953769",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E020-classifier-screen-v1\\best_bundle.joblib": "25e9edd5baf099d94f75c54a78757f8c49ed21159a3ca885d519894a183e1bfe",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E022-architecture-screen-v1-efficientnetv2\\best.pt": "5c6785f89e2de6215e1544ad38ac0b196bc1c17bd508efc7dd56c3a8d331546f",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E023-architecture-completion-v1-vit\\best.pt": "da32066e6cbac9cc35ac466c9d913c8120230398b703e46bb27edaa4d33e9b05",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\full-image-recheck\\member_probabilities.npz": "4d0b2ee36e1c84e48861ecffa1e1c9da67fd67322d38594d6c25f5fad68f3865",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\full-image-recheck\\verification.json": "e61b6cd96ec50d580ddd7ff9ae8228258fcaa9ad963fac254da10624096bfb4e",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\manifest.json": "cae23f4f4ba5479c16e9742174c0e832a07ceb8c52ce45f68789d23a76bc45f9",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\weights.json": "f70e327e5c3b6f00270aac5848b5e8c82288a4eaf15ca8a7a86d4b5fe6370400",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E040-context-crop-ensemble-v1\\low_member_probabilities.npz": "2fb82b7b65683ae5a143e4d558708de4df0294e0213475986556e89ac31e3c24",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E040-context-crop-ensemble-v1\\progress.json": "2161798b91ec252e96354b542b8c2eb852bcecbacd16051cc76b6cd6226e11de"
+  },
+  "view_outputs_sha256": {
+    "center": "4d0b2ee36e1c84e48861ecffa1e1c9da67fd67322d38594d6c25f5fad68f3865",
+    "high": "40c4ce2259e148498736400b68fab89a712458235d4d3ccc74a10fe5ac43625c",
+    "low": "2fb82b7b65683ae5a143e4d558708de4df0294e0213475986556e89ac31e3c24"
+  }
+}

@@ -11,3 +11,5 @@ Then fixed center/flip mean and50/50 E028 blend; require fresh full-image parity
 and exact unchanged state outside trainable parameter names. Main validation is
 repeatedly inspected;92% is a target, no unmeasured gain claimed. Deeper recipe
 trades CPU time/new cache storage for greater representation adaptation.
+
+2026-12-04 final status: Cancelled unstarted at Spencer explicit best-CSV-and-stop instruction2026-12-04. No outcome or measured gain; do not auto-resume.
