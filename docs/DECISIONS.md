@@ -1321,3 +1321,31 @@ schedule. Evaluate E047 after the fitting evidence is available. Deeper training
 and a new-ID calibration retry remain conditional later steps; add resumable
 optimizer/EMA/RNG training state before deeper fitting. Codex implements and
 executes at Spencer's request. No automatic E023 restart or external submission.
+
+## D-R002 - Exact epoch-boundary restart state for future fine-tuning
+
+2026-12-04, planned before deeper fitting. Save raw model, optimizer, scheduler,
+EMA, shuffle/mixup/global random states, history and selected-best checkpoint
+bytes atomically at epoch zero and after each completed epoch. Embed selected
+bytes so a crash between a new-best write and the next epoch-state commit cannot
+invalidate the preceding restart point. This uses extra disk I/O/storage but
+avoids ambiguous raw-versus-best weights and lost optimizer/EMA history.
+
+Resume into a new reserved run ID from an explicitly SHA-pinned state. Require
+the same fitting recipe, initial/cache/ensemble input hashes and frozen prefix;
+restore the last complete epoch's selection/history and continue its original
+schedule. Never claim exact recovery for historical E034, which did not save
+these states. Selected-only verification remains separate. CPU-only RNG coverage
+matches this trainer. Test interrupted/resumed versus uninterrupted multi-epoch
+mixup including deeper suffixes before any real deeper run. Codex implements
+this documented restart prerequisite while E045 feature extraction runs.
+
+D-R002 verification: ten affected tests pass. Actual synthetic-image mixup
+training at both suffix boundaries matches uninterrupted training when restarted
+from epoch0, epoch1 or the completed epoch2 state, including raw/selected weights,
+optimizer, scheduler, EMA and all saved random states. Hash/recipe/embedded-best
+corruption guards pass. Full suite:71of72 pass; the notebook-source check finds
+saved outputs in independently modified01_data_exploration.ipynb. Preserve those
+unrelated notebook edits and exclude them from this commit. No real deeper run
+or restart has been performed. Software/source signatures are pinned as well as
+the recipe and data inputs.

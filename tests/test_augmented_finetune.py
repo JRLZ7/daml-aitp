@@ -1,6 +1,8 @@
 from pathlib import Path
 import json
 import tempfile
+import copy
+import shutil
 import unittest
 from unittest.mock import patch
 
@@ -24,7 +26,13 @@ class AugmentedFinetuneTests(unittest.TestCase):
     def test_deeper_cache_creation_training_and_full_image_reload(self):
         self._run_tiny_training(.4, stage2_blocks=1)
 
-    def _run_tiny_training(self, mixup_alpha, stage2_blocks=0):
+    def test_exact_mixup_restart_matches_uninterrupted_training(self):
+        self._run_tiny_training(.4, restart=True)
+
+    def test_exact_deeper_restart_matches_uninterrupted_training(self):
+        self._run_tiny_training(.4, stage2_blocks=1, restart=True)
+
+    def _run_tiny_training(self, mixup_alpha, stage2_blocks=0, restart=False):
         from timm.models.convnext import ConvNeXt
         from src.augmented_finetune import run
         from src.common import sha256
@@ -112,6 +120,8 @@ class AugmentedFinetuneTests(unittest.TestCase):
                                    'stage2_trainable_blocks': stage2_blocks, 'stage2_learning_rate': 5e-6,
                                    'weight_decay': .05, 'target_accuracy': 1., 'stop_on_target': True},
                       'inference': {'old_ensemble_predictions': str(root/'old/weighted/val_predictions.csv'), 'new_tta_weight': .5}}
+            if restart:
+                config['training'].update(epochs=2, stop_on_target=False)
 
             def reload_model(path, device):
                 saved = torch.load(path, map_location='cpu', weights_only=True)
@@ -124,12 +134,20 @@ class AugmentedFinetuneTests(unittest.TestCase):
                         patch('src.deeper_cache.load_training_records', return_value=(fit, val, classes, metadata)):
                     cache_verification = build_cache(config, cache_dir)
                 self.assertTrue(cache_verification['sampled_boundary_composition_matches'])
+            from src.training_state import save_epoch_state
+
+            def capture_epoch(*args, **kwargs):
+                save_epoch_state(*args, **kwargs)
+                if restart:
+                    shutil.copy2(args[0]/'resume.pt', root/f'epoch{len(args[10])}.pt')
+
             with patch('src.augmented_finetune.load_checkpoint', side_effect=reload_model), \
-                    patch('src.augmented_finetune.load_training_records', return_value=(fit, val, classes, metadata)):
+                    patch('src.augmented_finetune.load_training_records', return_value=(fit, val, classes, metadata)), \
+                    patch('src.augmented_finetune.save_epoch_state', side_effect=capture_epoch):
                 metrics = run(config, output, {'commit': 'test-only', 'dirty': False})
             self.assertTrue(metrics['full_image_labels_match_all_variants'])
             self.assertEqual(set(metrics['variants']), {'center', 'tta', 'ensemble'})
-            self.assertEqual(metrics['epochs_completed'], 1)
+            self.assertEqual(metrics['epochs_completed'], config['training']['epochs'])
             self.assertTrue((output/'best.pt').exists())
             for variant in ['center', 'tta', 'ensemble']:
                 self.assertTrue((output/'full-image-recheck'/variant/'val_predictions.csv').exists())
@@ -138,10 +156,69 @@ class AugmentedFinetuneTests(unittest.TestCase):
             history = json.loads((output/'history.json').read_text())
             key = 'train_mixed_target_accuracy_online' if mixup_alpha else 'train_view_accuracy_online'
             self.assertTrue(0 <= history[0][key] <= 1)
+            if restart:
+                def assert_equal(left, right):
+                    if isinstance(left, torch.Tensor):
+                        self.assertTrue(torch.equal(left, right))
+                    elif isinstance(left, dict):
+                        self.assertEqual(left.keys(), right.keys())
+                        for key in left: assert_equal(left[key], right[key])
+                    elif isinstance(left, (tuple, list)):
+                        self.assertEqual(len(left), len(right))
+                        for a, b in zip(left, right): assert_equal(a, b)
+                    else:
+                        self.assertEqual(left, right)
+
+                expected = torch.load(output/'resume.pt', weights_only=True)
+                # A newer, incomplete best write must not invalidate an older epoch state.
+                interrupted = root/'interrupted'
+                interrupted.mkdir()
+                (interrupted/'best.pt').write_bytes(b'incomplete newer checkpoint')
+                for epoch in [0, 1, 2]:
+                    resumed_output = root/f'resumed{epoch}'
+                    resumed_output.mkdir()
+                    state_path = interrupted/f'epoch{epoch}.pt'
+                    shutil.copy2(root/f'epoch{epoch}.pt', state_path)
+                    resumed_config = copy.deepcopy(config)
+                    resumed_config['resume_state'] = {'path': str(state_path), 'sha256': sha256(state_path)}
+                    with patch('src.augmented_finetune.load_checkpoint', side_effect=reload_model), \
+                            patch('src.augmented_finetune.load_training_records', return_value=(fit, val, classes, metadata)):
+                        resumed_metrics = run(resumed_config, resumed_output, {'commit': 'resumed-test', 'dirty': False})
+                    self.assertEqual(resumed_metrics['resumed_from_epoch'], epoch)
+                    self.assertEqual(resumed_metrics['variants'], metrics['variants'])
+                    self.assertEqual(resumed_metrics['best_epoch'], metrics['best_epoch'])
+                    actual_checkpoint = torch.load(resumed_output/'best.pt', weights_only=True)
+                    original_checkpoint = torch.load(output/'best.pt', weights_only=True)
+                    assert_equal(actual_checkpoint['state_dict'], original_checkpoint['state_dict'])
+                    if epoch < 2:
+                        actual = torch.load(resumed_output/'resume.pt', weights_only=True)
+                        for key in ['raw_model', 'optimizer', 'scheduler', 'ema', 'shuffle_rng', 'mixup_rng',
+                                    'torch_rng', 'python_rng', 'numpy_rng']:
+                            assert_equal(actual[key], expected[key])
+                invalid = copy.deepcopy(resumed_config)
+                invalid['training']['head_learning_rate'] *= 2
+                invalid_output = root/'invalid_recipe'
+                invalid_output.mkdir()
+                with patch('src.augmented_finetune.load_checkpoint', side_effect=reload_model), \
+                        patch('src.augmented_finetune.load_training_records', return_value=(fit, val, classes, metadata)):
+                    with self.assertRaisesRegex(ValueError, 'Restart recipe'):
+                        run(invalid, invalid_output, {'commit': 'reject-test', 'dirty': False})
+                from src.training_state import restore_epoch_state
+                with self.assertRaisesRegex(ValueError, 'pinned hash'):
+                    restore_epoch_state({'path': str(state_path), 'sha256': '0'*64}, None, None, None, None,
+                                        None, None, None, None, None, None)
+                corrupt = copy.deepcopy(expected)
+                corrupt['selected_checkpoint_bytes'] = b'incomplete checkpoint bytes'
+                corrupt_path = root/'corrupt_selected.pt'
+                torch.save(corrupt, corrupt_path)
+                with self.assertRaisesRegex(ValueError, 'selected checkpoint bytes differ'):
+                    restore_epoch_state({'path': str(corrupt_path), 'sha256': sha256(corrupt_path)},
+                        None, None, None, None, None, None, None, config,
+                        expected['input_sha256'], expected['frozen_prefix_sha256'])
             recovered_output = root/'recovery'
             recovered_output.mkdir()
             recovered_config = {**config, 'selected_recovery': {'checkpoint': str(output/'best.pt'),
-                'checkpoint_sha256': sha256(output/'best.pt'), 'epochs_completed': 1}}
+                'checkpoint_sha256': sha256(output/'best.pt'), 'epochs_completed': metrics['epochs_completed']}}
             with patch('src.augmented_finetune.load_checkpoint', side_effect=reload_model), \
                     patch('src.augmented_finetune.load_training_records', return_value=(fit, val, classes, metadata)):
                 recovered_metrics = run(recovered_config, recovered_output, {'commit': 'recovery-test', 'dirty': False})

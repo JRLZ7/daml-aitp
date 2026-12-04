@@ -32,6 +32,7 @@ from .models import load_checkpoint
 from .regularization import paired_comparison
 from .timm_models import state_digest
 from .train import append_result
+from .training_state import restore_epoch_state, save_epoch_state
 
 
 class MultiViewActivations(Dataset):
@@ -137,6 +138,9 @@ def assert_frozen_state(initial, selected, allowed_names=None):
 
 def run(config, output, provenance):
     training = config['training']
+    resume_spec = config.get('resume_state')
+    if resume_spec and config.get('selected_recovery'):
+        raise ValueError('Exact restart and selected-only recovery are separate modes')
     stage2_blocks = training.get('stage2_trainable_blocks', 0)
     evaluate_cached = partial(evaluate_suffix, count=stage2_blocks)
     mixup_alpha = training.get('mixup_alpha', 0.)
@@ -200,9 +204,11 @@ def run(config, output, provenance):
     source, policy = initial['pretrained_source'], initial['preprocessing']
     del initial
     write_json(output / 'config.json', config)
-    write_json(output / 'input_sha256.json', {str(initial_path): sha256(initial_path), str(cache_path): sha256(cache_path),
-                                             str(old_path): old_hash, str(old_fresh_path): old_fresh_hash,
-                                             str(old_verification_path): sha256(old_verification_path)})
+    inputs = {str(initial_path): sha256(initial_path), str(cache_path): sha256(cache_path),
+              str(old_path): old_hash, str(old_fresh_path): old_fresh_hash,
+              str(old_verification_path): sha256(old_verification_path)}
+    write_json(output / 'input_sha256.json', inputs)
+    write_json(output / 'requested_config.json', config)
     train_dataset = MultiViewActivations(cache['train_views'], targets['train'], fit['id'].tolist(), config['project']['seed'])
     center_dataset = ActivationDataset(cache['validation_views']['center'], targets['validation'])
     flip_dataset = ActivationDataset(cache['validation_views']['hflip'], targets['validation'])
@@ -258,14 +264,33 @@ def run(config, output, provenance):
         optimizer = torch.optim.AdamW(groups, weight_decay=training['weight_decay'])
         scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda epoch:
             training['final_lr_factor'] + (1-training['final_lr_factor']) * (1+math.cos(math.pi*epoch/training['epochs']))/2)
+        shuffle_generator = torch.Generator().manual_seed(config['project']['seed'])
         loader = DataLoader(train_dataset, batch_size=config['data']['batch_size'], shuffle=True,
-                            generator=torch.Generator().manual_seed(config['project']['seed']), num_workers=0)
+                            generator=shuffle_generator, num_workers=0)
         criterion = nn.CrossEntropyLoss(label_smoothing=training['label_smoothing'])
         mixing_rng = np.random.default_rng(config['project']['seed'] + 34000)
         goal_correct = math.ceil(training['target_accuracy'] * len(validation))
+        resume_from_epoch, first_epoch = 0, 1
+        if resume_spec:
+            restored = restore_epoch_state(resume_spec, output, model, optimizer, scheduler, ema,
+                                           shuffle_generator, mixing_rng, config, inputs, prefix_hash)
+            if state_digest(prefix_for_suffix(model.encoder, stage2_blocks)) != prefix_hash:
+                raise ValueError('Restart raw model frozen prefix changed')
+            history = restored['history']
+            epochs_completed = resume_from_epoch = restored['epoch']
+            best, best_epoch, best_source = restored['best_accuracy'], restored['best_epoch'], restored['best_weight_source']
+            config['experiment']['selected_weight_source'] = best_source
+            first_epoch = (training['epochs'] + 1 if restored['target_reached'] and training['stop_on_target'] else
+                           epochs_completed + 1)
+            write_json(output/'history.json', history)
+            pd.DataFrame(history).to_csv(output/'history.csv', index=False)
+            print({'resumed_from_epoch': resume_from_epoch, 'first_training_epoch': first_epoch}, flush=True)
+        elif not recovery:
+            save_epoch_state(output, model, optimizer, scheduler, ema, shuffle_generator, mixing_rng,
+                             config, inputs, prefix_hash, history, best, best_epoch, best_source)
         print({'initial_correct': initial_metrics['correct'], 'target_correct': goal_correct,
                'train_views': len(cache['train_views']), 'max_epochs': training['epochs']}, flush=True)
-        for epoch in ([] if recovery else range(1, training['epochs'] + 1)):
+        for epoch in ([] if recovery else range(first_epoch, training['epochs'] + 1)):
             started = time.perf_counter()
             train_dataset.set_epoch(epoch - 1)
             model.eval()  # Prefix stays fixed; augmentation is already in the caches.
@@ -330,6 +355,9 @@ def run(config, output, provenance):
             epochs_completed = epoch
             print(record, flush=True)
             scheduler.step()
+            save_epoch_state(output, model, optimizer, scheduler, ema, shuffle_generator, mixing_rng,
+                             config, inputs, prefix_hash, history, best, best_epoch, best_source,
+                             target_reached=correct >= goal_correct)
             if training['stop_on_target'] and correct >= goal_correct:
                 print('Center-validation target reached; proceeding to full-image verification', flush=True)
                 break
@@ -393,6 +421,8 @@ def run(config, output, provenance):
                     'existing_fresh_ensemble_predictions_sha256': sha256(old_fresh_path)}
     write_json(output / 'verification.json', verification)
     summary = {**results['center'], 'variants': results, 'best_epoch': best_epoch,
+               'resumed_from_epoch': resume_from_epoch,
+               'epoch_restart_state_sha256': sha256(output/'resume.pt') if (output/'resume.pt').exists() else None,
                'verification_only_partial_run': bool(recovery),
                'epochs_completed': epochs_completed, 'best_weight_source': best_source,
                'initial_correct': initial_metrics['correct'],

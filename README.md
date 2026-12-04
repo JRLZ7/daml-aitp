@@ -726,6 +726,33 @@ See the integration review and run notes for actual execution/contribution recor
 review and understand the code and update this disclosure as work continues.
 # Recovering interrupted current-model experiments
 
+## Epoch restart state for future augmented fine-tuning
+
+`src.augmented_finetune` now saves `resume.pt` atomically at epoch zero and after
+each complete epoch, separately from its selected inference `best.pt`. It keeps
+raw weights, AdamW/scheduler, EMA, shuffle/mixup/global CPU RNG states, history,
+and the selected-best checkpoint bytes. The embedded best copy remains coherent
+if the next epoch is interrupted during a newer best write. Allow extra disk
+space and I/O for this full restart bundle.
+
+To resume a future interrupted run, reserve a new run ID/note and copy its
+original configuration. Add top-level `resume_state.path` pointing at the saved
+bundle and `resume_state.sha256` with its actual SHA256. Run the usual
+`src.augmented_finetune --config ... --run-id ... --owner ...` with that new
+configuration. Keep the recipe, source/cache/ensemble inputs and training
+software unchanged; mismatches are rejected. `resume_ancestry.json` records the
+source state and starting epoch, while `requested_config.json` retains the
+requested configuration even when the selected model was saved earlier.
+
+This restores the original schedule from the last complete epoch and can also
+repeat only verification when all training epochs had finished. Synthetic
+actual-image tests compare epoch0/epoch1/completed-run restarts with uninterrupted
+mixup for both suffix boundaries, including optimizer/EMA/RNG equality. No real
+deeper-training restart has yet been needed or executed. Historical E034 has no
+such bundle and remains a partial-run selected-checkpoint recovery.
+
+## Current experiment status
+
 See [next steps](docs/NEXT_STEPS.md) for the planned continuation. Spencer reports
 **89.8% test accuracy** for E037, separately from **90.62% local validation**.
 The test result is user-reported; no new run or submission was performed to

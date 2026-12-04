@@ -120,9 +120,11 @@ The recipe uses five fitting views, mixup alpha 0.4, EMA 0.999 and at most
 20 epochs on CPU4. Learning rates are 5e-6 for the stage-2 suffix, 1e-5 for stage 3
 and 1e-4 for the head. Preserve epoch zero and verify center/flip inference and
 the predeclared blend. Budget roughly 15.5 GB for the new caches; real runtime
-is unmeasured. Before another long run, add resumable optimizer, scheduler,
-EMA and random-state checkpoints: current best-model saves cannot exactly
-resume interrupted training.
+is unmeasured. The D-R002 restart prerequisite is now implemented: future runs
+save an atomic epoch bundle with raw weights, optimizer, scheduler, EMA, random
+states, history and coherent selected-checkpoint bytes. Synthetic interrupted
+and uninterrupted training match; a real deeper run has not started yet.
+See [restart instructions](../README.md#epoch-restart-state-for-future-augmented-fine-tuning).
 
 This is lower priority because the completed final-stage mixup recovery reached
 89.40% alone and 90.24% in its fixed blend, below E037. Training more layers could
