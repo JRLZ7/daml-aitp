@@ -1,0 +1,23 @@
+source_manifest: outputs\E047-five-model-category-v1\manifest.json
+source_manifest_sha256: ac0ff0652a131c7350c6aed40ced223219f937cebd391009e0278dad0fbc665a
+source_inputs: outputs/E047-five-model-category-v1/input_sha256.json
+source_inputs_sha256: 5773a57d366c822ca22964ca1a89571206493d38010a17e9ae675052b7927920
+data_directory: data
+split_directory: splits
+seed: 42
+cpu_threads: 4
+batch_size: 4
+fitting_rows: 5327
+expected_members:
+- frozen_convnext_svm
+- efficientnetv2
+- deit384
+- vit_augreg
+- convnext384_svm
+head_epochs:
+  efficientnetv2: 18
+  deit384: 18
+  vit_augreg: 25
+protected_submission: submissions/final/E047_equal_S005.csv
+protected_submission_sha256: 0fef62b74726cacdec9288635d30020b64306d05a0a3ac8911842a47e6534712
+decision_id: D-F001

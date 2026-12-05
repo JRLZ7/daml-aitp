@@ -872,3 +872,17 @@ New export: [E047 equal S005 CSV](submissions/final/E047_equal_S005.csv), with
 records unchanged source/model/data/image hashes, preserved S003/S004, no fitting
 and no upload. Test accuracy is unknown. All planned jobs have finished; full-data
 refit remains a proposal only. See [updated next steps](docs/NEXT_STEPS.md).
+
+### Final all-labeled E047 refit (D-F001)
+
+Spencer explicitly authorized refitting the fixed E047 equal ensemble on all 5,327 labeled images. The existing committed split remains the development reference; former holdout rows are training for this separate final-fit run. No independent validation score is produced. S005 is protected by SHA-256.
+
+Run the refit with:
+
+    .venv/Scripts/python.exe -m src.final_refit train --config configs/e047_final_refit.yaml --run-id F001-E047-all-labeled-v1 --owner Codex
+
+After its verification succeeds, export with:
+
+    .venv/Scripts/python.exe -m src.final_refit predict --config configs/e047_final_refit.yaml --run-dir outputs/F001-E047-all-labeled-v1 --run-id S006-E047-fullfit-v1 --owner Codex --output submissions/final/E047_fullfit_S006.csv
+
+These new run IDs require their pre-run notes and empty output directories. The final-fit module verifies source/cache hashes, sampled image features, saved classifier parity, test-image input hashes and sample order. It retains test features and member probabilities locally. Full-fit performance is unmeasured until the official evaluation; no submission is uploaded.

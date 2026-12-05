@@ -1,0 +1,3 @@
+# F001 final all-labeled E047 refit
+
+Pre-run,2026-12-04. D-F001. Explicitly requested by Spencer on the same branch. Freeze E047 equal five members and settings. Fit all5327 labeled images (original fitting then former validation IDs); test rows excluded. Exact selected SVMs with fresh local3fold calibration; neural heads fixed18/18/25 epochs, seed42, AdamW .001/decay.0001/batch128. Frozen source encoders/cache provenance unchanged. No hyperparameter/epoch/ensemble-weight selection and no new validation score. Check image/cache parity and saved classifier reload. Preserve S005 SHA0fef62b74726cacdec9288635d30020b64306d05a0a3ac8911842a47e6534712. Codex implements and runs; gain unmeasured.

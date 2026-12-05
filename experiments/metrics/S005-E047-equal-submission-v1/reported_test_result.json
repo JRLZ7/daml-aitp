@@ -1,0 +1,9 @@
+{
+  "associated_csv": "submissions/final/E047_equal_S005.csv",
+  "independently_verified": false,
+  "platform_and_scoring_subset": "not independently confirmed",
+  "reported_accuracy": 0.90796,
+  "reported_percent": 90.796,
+  "source": "Spencer user report",
+  "used_for_parameter_or_weight_fitting": false
+}
