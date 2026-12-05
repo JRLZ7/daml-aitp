@@ -1,0 +1,13 @@
+{
+  "associated_csv": "submissions/final/E047_fullfit_S007.csv",
+  "reported_accuracy": 0.91293,
+  "reported_percent": 91.293,
+  "source": "Spencer user report",
+  "independently_verified": false,
+  "platform_and_scoring_subset": "not independently confirmed",
+  "used_for_parameter_or_weight_fitting": false,
+  "reference_submission": "S005-E047-equal-submission-v1",
+  "reference_reported_percent": 90.796,
+  "improvement_percentage_points": 0.497,
+  "remaining_to_92_percentage_points": 0.707
+}

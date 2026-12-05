@@ -1,0 +1,22 @@
+{
+  "e047_correct": 968,
+  "examples": 1066,
+  "fitting_fold_wins": 1,
+  "linear_correct": 955,
+  "margin_over_both_baselines": -16,
+  "mlp_correct": 952,
+  "paired_mlp_vs_linear": {
+    "accuracy_difference": -0.0028142589118198874,
+    "corrected": 23,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.0150093808630394,
+      0.009380863039399626
+    ],
+    "net_correct": -3,
+    "prediction_disagreements": 60,
+    "regressed": 26,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "promotion_gate_met": false,
+  "status": "completed"
+}

@@ -278,3 +278,15 @@ D-S005 completed: submissions/final/E047_equal_S005.csv contains1340 unique samp
 D-F001 authorized by Spencer after reported S005 test90.796%: F001 refit existing E047 equal classifiers on all5327 labeled rows with settings frozen; S006 separate CSV. Original split unchanged for historical comparisons, no independent full-fit validation score. Same branch explicitly requested; no outstanding architecture resumes.
 
 D-F001 completed: F001 refit all5 on5327 labeled rows; S006 export interrupted externally and retained failed; S007 recovery completed new1340-row CSV E047_fullfit_S007.csv with source/hash/sample-order/equal-vote checks. S005 unchanged;22 predictions differ. No new validation/test accuracy. No further work queued.
+
+E049 completed. The MLP scored 89.31% against 89.59% for the matched linear head and 90.81% for E047. The promotion gate failed.
+
+E050 completed. Bookstore/library top-two specialist scored 969/1,066 versus E047's 968, with a two-image loss across fitting folds. Keep the existing submission.
+
+D-E051 started for the 95% official test accuracy goal. Screen pinned ConvNeXt V2 Large with the 288-pixel policy on the committed split. Compare the saved head with E015 and analyze paired errors against E047 before any ensemble change. S007 remains the reported test benchmark at 91.293%.
+
+D-E052 staged while E051 is extracting. A one-run process-exit hook runs fixed E052 and E053 sequentially after E051 success. Exact E047 fitting-fold membership reproduced in preflight. Compare the E052 member and the six-member equal vote, then verify saved-model inference if the predeclared gate passes.
+
+D-E054 runs E054 through E056 after the reported S008 tie with S007 at 91.293%. The pinned ViT Large uses published 224-pixel preprocessing and the fixed five-member comparison replaces the ViT Base member. The process exit hook carries the result without periodic model checks.
+
+E054/E055/E056 completed. Standalone ViT Large did not improve the best members, and the replacement vote tied E047. E057 kept both ViTs and scored 975/1,066, with six additional correct predictions across the fitting folds. It missed the 978 gate. No new final submission was selected.

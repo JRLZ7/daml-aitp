@@ -1120,5 +1120,31 @@
     "backend": "timm",
     "reviewed_on": "2026-12-04",
     "training_dataset": "ImageNet-22k pretraining; ImageNet-1k fine-tuning"
+  },
+  {
+    "identifier": "convnextv2_large.fcmae_ft_in22k_in1k",
+    "revision": "48dcc282a4058de9e3059ee23fdaf8f41bc498f9",
+    "status": "approved",
+    "backend": "timm",
+    "reviewed_on": "2026-12-05",
+    "training_dataset": "ImageNet-1k FCMAE pretraining; ImageNet-22k then ImageNet-1k fine-tuning",
+    "file_sha256": {
+      "README.md": "d84874d47d27f495106cb8b0eb762876116bfa84d76a2cd716f96c3eee0d4aef",
+      "config.json": "f5976b3bb224952c153cba26a80d0628ce13eb27b64a22aec29cdc12cec5b812",
+      "model.safetensors": "39f2c132a244a3d549bef5ba88c2274892a5d06b256872b5877345238a8bd0f0"
+    }
+  },
+  {
+    "identifier": "vit_large_patch16_224.augreg_in21k_ft_in1k",
+    "revision": "0930ab3308b84cb2ae091a4a80703c459412a4c7",
+    "status": "approved",
+    "backend": "timm",
+    "reviewed_on": "2026-12-05",
+    "training_dataset": "ImageNet-21k AugReg pretraining followed by ImageNet-1k fine-tuning",
+    "file_sha256": {
+      "README.md": "00c6efe70b77a1e99689498cb6bcdaab4b6987f9bce28adfdfed9eef9085cbe6",
+      "config.json": "fa20ba5d70fa0a0e085ea88daeb51c4777b376a819d965a2378645b3f014d552",
+      "model.safetensors": "109390825a5bada2864f1b74445a63d29c51ef079c349644bc98996c452f6cf1"
+    }
   }
 ]

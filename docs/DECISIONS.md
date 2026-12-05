@@ -1454,3 +1454,101 @@ D-F001 measured refit completion: five classifiers fitted on5327 labeled rows in
 D-F001 recovery: S006 process/controller vanished after two test encoders during runtime replacement, exact termination cause unknown. Failed record retained; no final CSV. S007 fresh-ID recovery uses existing test features only with exact member SHA/classes/IDs, source hashes and eight fresh sampled image checks; recompute probabilities, then run other three encoders. Use a separate hidden detached PowerShell controller so tool session disposal does not end inference. No model/selection change, no fitting, S005 protected.
 
 D-F001 final handoff completed: S007 produced submissions/final/E047_fullfit_S007.csv,1340 unique sample-ordered id,label rows. SHA256409382ea976c535c9425a8c3ff62d032ea76e111dbdd39d7bbf106e9644ea6b0. All5 saved probability arrays exactly reproduce equal-vote CSV. Checkpoint/data/test-image/source hashes unchanged; S005 exactSHA0fef62b74726cacdec9288635d30020b64306d05a0a3ac8911842a47e6534712 preserved.22 labels differ from S005; no inference about improvement. No independent validation or test score and no upload. Recovery tests5/5pass; earlier full suite76model checks pass with unrelated notebook output failure retained. Controller finished and temporary sleep request released. No further experiment queued.
+## D-E049 - Compare linear and neural heads on five cached encoders
+
+2026-12-05. E049 tests whether a small neural head finds complementary patterns
+within the five E047 features. The matched linear head controls for feature
+concatenation. Both use identical per-image block normalization, optimizer and
+training limits. One 128-unit hidden layer and dropout limit capacity. Epoch
+selection uses inner fitting subsets, with outer fitting folds scored separately.
+Use the median selected epoch for training on the 4,261 fitting images and report
+paired comparisons on the committed 1,066 validation images. The practical
+promotion gate requires at least five additional correct images versus each
+validation baseline, two of three outer fold wins and higher aggregate fold
+accuracy versus the linear head. This threshold is a decision rule. Validation
+has been reused historically. No test images or score enter this experiment.
+Reuse the existing task branch as requested and check the same E047 cache hashes.
+
+D-E049 outcome, 2026-12-05. The MLP scored 952/1,066 versus 955 for the matched linear head and 968 for E047. Outer fitting scores totaled 3,824 and 3,817 respectively, with an MLP win, a tie and a loss. Both heads reloaded with exact validation probability agreement. The promotion gate failed. S007 remains the submission. Revisit nonlinear fusion if analysis of recurring errors gives a specific reason to expect useful interactions between encoder features.
+
+## D-A001 - Check recurring E047 errors before training specialists
+
+A001 reproduces E047's 968 correct validation predictions and records fitting-fold error patterns. Of 431 fitting errors, 232 have a correct member and 199 do not. Of 98 validation errors, 51 have a correct member and 47 do not. The best screened pair override gained only four fitting examples. Bookstore/library and auditorium/concert hall recur on both splits. Twelve private fitting images and six preprocessing comparisons show shared visual cues without a repeated cropping failure. A narrow bookstore/library pilot remains a proposal. See experiments/notes/A001-e047-error-audit.md. Spencer requested the audit and Codex performed it.
+## D-E050 - Pilot a bookstore/library specialist
+
+E050 tests the recurring pair identified by A001 using one fixed linear logistic
+specialist on all five pinned E047 feature blocks. The classes were selected
+from fitting-fold recurrence, with the shared validation recurrence already
+known. Reuse the saved fitting folds and train on the two true classes within
+each fitting partition. Route exactly the pair at the top of the E047 vote and
+count all routed rows, even other true classes. Where the specialist reverses
+the top two, swap their existing scores to preserve the rest of the distribution.
+Compare with unchanged E047 and report folds, net corrections and regressions.
+No tuning sweep or model promotion from a small descriptive validation gain.
+Continue on the existing task branch at Spencer's request.
+
+D-E050 completed on 2026-12-05. The specialist gained one correct validation example (969/1,066) and lost two across the fitting folds (3,828 versus 3,830). Retain the existing submission. No further pair or weight search was performed. See experiments/notes/E050-bookstore-library-specialist-v1.md.
+## D-E051 - Test stronger frozen features for the 95% goal
+
+2026-12-05. E049 and E050 did not show consistent improvements. The next test
+uses an independently loaded ImageNet ConvNeXt V2 Large, with 198M parameters
+and published 288-pixel test inputs for CPU. Source revision and hashes for
+config, card and weights are pinned. The source card documents ImageNet-1k FCMAE
+pretraining and 22k then 1k fine-tuning. The smaller input is practical for a
+first pass compared with the separate 384-pixel checkpoint. Keep the committed
+split, frozen encoder and existing AdamW head setup. Compare like-for-like with
+the prior frozen head and compare errors against E047 for possible ensemble value.
+S007's 91.293% externally reported test result is the baseline. Official scoring
+of a new candidate is needed to establish 95%. No improvement is established yet.
+
+## D-E052 - Predeclare the Large SVM and its ensemble comparison
+
+After E051 completes, E052 reuses the cached features with the best E046 SVM
+recipe held fixed. E053 checks a single equal six-member candidate by adding that
+SVM to the unchanged E047 vote. Refitting the SVM and its calibration inside each
+saved fitting fold gives the comparison an out-of-fold check. Require aggregate
+fitting improvement, improvements in at least two of three matching folds and
+at least 973 correct shared validation predictions before considering a new
+submission. This is an experiment gate, well short of the official 95% goal.
+Codex executes for Spencer. Do not sweep model weights using the shared holdout.
+
+## D-F002 - Prepare a six-member final fit if image verification passes
+
+The fixed E053 candidate passed its development gate. After verifying inference
+from actual validation images, refit the E052 classifier on all 5,327 permitted
+labeled images and reuse the existing final-fit F001 probability arrays from S007.
+This reproduces the E053 composition with all-labeled classifiers. Use one sixth
+weight per member. Verify provenance and preserve the previous submissions. The
+former holdout can no longer assess F002. S008 is a separate local export for
+official evaluation, with test accuracy unknown until scored.
+
+D-E051/D-E052 outcome. E051 reached 961, E052 reached 964 and E053 reached 973 of 1,066. E053 gained 28 across three fitting folds with every fold improving. The five-image validation gain passes the predeclared gate, with uncertainty from repeated validation and the small paired gain. Proceed with fresh-image parity before considering a final-fit candidate.
+
+D-F002 verification and refit completed. E052 fresh-image inference matched all validation labels and the E053 composed vote reproduced 973/1,066. F002 fit 5,327 labeled rows, converged without warnings and passed exact serialization parity. S008 is extracting only the new member's test features.
+
+D-F002 complete. S008 was exported and its 1,340 sample-ordered predictions were reproduced from the six saved probability arrays. The benchmark CSV hashes matched and 10 predictions differ from S007. S008 has no official test score yet.
+
+## D-E054 - Try a stronger transformer after the reported test tie
+
+Spencer reports 91.293% for S008, equal to S007. The ten changed predictions
+produced no measured test gain. Try ViT Large AugReg at the same 224-pixel size
+as the existing ViT Base. The checkpoint's pinned card documents ImageNet-21k
+pretraining and ImageNet-1k fine-tuning. The immutable revision and all three
+source hashes are in the checkpoint catalog. E054 checks a frozen neural head,
+E055 uses a fixed SVM, and E056 tests replacing ViT Base in E047 with equal
+weights. This tests stronger features with one predeclared deployment candidate
+and no holdout weight search. The fitting and validation gate is recorded in
+E056's note. Codex executes for Spencer on the same task branch.
+
+E054 scored 923/1,066, E055 scored 939, and E056 tied E047 at 968. E056 gained
+23 on the fitting folds, winning all three. The replacement did not advance.
+
+## D-E057 - Check whether keeping both transformer representations helps
+
+Use all five E047 members plus the two fixed Large SVMs in a seven-way equal
+vote. Unlike the E056 replacement, this retains the existing ViT Base signal.
+Use E053 six-member predictions as the matched control, and compare the two
+rules in the same fitting folds. The gate in the run note was set before this
+vote was scored. Shared validation remains a reused development measure.
+
+D-E057 outcome. Seven-member voting gained six fitting predictions across three folds and two validation predictions over the six-member control (975/1,066). The descriptive paired interval spans zero. This missed the promotion gate. Preserve S007/S008 as tied official benchmarks at the reported 91.293%.

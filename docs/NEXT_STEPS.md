@@ -201,4 +201,9 @@ be a training score, not a valid validation measurement. No test labels are used
 
 Spencer subsequently authorized the proposed all-labeled refit and requested the same branch. F001-E047-all-labeled-v1 refitted the fixed five classifiers on all5,327 labeled images; exact original encoders and equal voting retained. Fixed neural epochs18/18/25, original selected SVMs with local3fold calibration. No test labels and no independent validation score. S006 inference was externally interrupted after two members; preserved failed. S007 recovered only checked features and completed all predictions.
 
-New [full-fit submission CSV](../submissions/final/E047_fullfit_S007.csv):1,340 verified rows, SHA256409382ea976c535c9425a8c3ff62d032ea76e111dbdd39d7bbf106e9644ea6b0. S005 is byte-identical;22 predictions differ. The user-reported S005 test accuracy is90.796%; S007 test accuracy is unknown. [Verification](../experiments/metrics/S007-E047-fullfit-recovery-v1/verification.json). All authorized jobs finished, none queued. Nonlinear feature classifiers/error audits/stronger encoders were discussed as future options only, not executed.
+The [full-fit submission CSV](../submissions/final/E047_fullfit_S007.csv) contains
+1,340 verified predictions, with 22 labels differing from S005. Spencer reported
+**91.293% test accuracy** for S007, up **0.497 percentage points** from S005's
+reported 90.796%. That leaves **0.707 percentage points** to reach 92%.
+[Reported result](../experiments/metrics/S007-E047-fullfit-recovery-v1/reported_test_result.json)
+and [CSV verification](../experiments/metrics/S007-E047-fullfit-recovery-v1/verification.json).

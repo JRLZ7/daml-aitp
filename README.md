@@ -892,3 +892,25 @@ Final-fit completion: F001 refitted and checked all five members on5,327 labeled
     .venv/Scripts/python.exe -m src.final_refit predict --config configs/e047_final_refit.yaml --run-dir outputs/F001-E047-all-labeled-v1 --run-id S007-E047-fullfit-recovery-v1 --owner Codex --output submissions/final/E047_fullfit_S007.csv --reuse-test-features outputs/S006-E047-fullfit-v1
 
 Completed IDs must not be reused. Recovery features require exact source member/class/ID checks and sampled actual-image agreement; classifier probabilities are recomputed. `scripts/run_final_refit_export.ps1` was the one-run detached controller with a temporary activity request that has now been released. It must not be relaunched against completed outputs.
+
+E049 compares a matched linear head and one-hidden-layer MLP on the five frozen E047 feature caches. The recorded command was:
+
+    .venv/Scripts/python.exe -m src.fusion_heads --config configs/e047_fusion_heads.yaml --run-id E049-five-encoder-heads-v1 --owner Codex
+
+For a rerun, reserve a fresh experiment ID and note. The command emits its completion result on exit and records it in the run directory's completion.json. E049 scored 89.59% (linear) and 89.31% (MLP) versus E047's 90.81%, so the MLP did not advance. [Comparison](experiments/metrics/E049-five-encoder-heads-v1/comparison.json).
+
+E050 runs the fixed bookstore/library specialist with an E047 top-two route. Reproduce with a fresh run ID and matching note using the following recorded command as a template.
+
+    .venv/Scripts/python.exe -m src.pair_specialist --config configs/bookstore_library_specialist.yaml --run-id E050-bookstore-library-specialist-v1 --owner Codex
+
+The one-image validation gain and two-image fitting-fold loss did not justify promotion. [Results](experiments/metrics/E050-bookstore-library-specialist-v1/metrics.json).
+
+E051 uses the pinned ConvNeXt V2 Large frozen configuration. For a fresh documented run, use the shared trainer with configs/convnextv2_large_frozen.yaml and a new experiment ID. The one-run controller scripts/run_e051_frozen.ps1 writes the console log and a completion JSON under outputs/. The experiment measures shared validation accuracy. The 95% goal is measured by official test accuracy.
+
+D-E052 extends the E051 frozen run with one fixed classifier and one equal vote. The one-run controller scripts/run_large_followup.ps1 waits for the E051 controller to exit, checks its completion record, runs E052 and E053, and writes outputs/large-followup.completion.json. Starting the controller does not require a polling loop. Keep completed IDs reserved. E053 is a cached validation comparison and needs actual-image inference verification before deployment.
+
+The E053 development ensemble later passed fresh-image verification. The final-refit and export commands were run by scripts/run_large_submission.ps1, with completion reported in outputs/large-submission.completion.json. The verified [S008 submission](submissions/final/E047_plus_Large_S008.csv) contains 1,340 predictions. See [verification](experiments/metrics/S008-large-six-member-submission-v1/verification.json).
+
+E054 uses configs/vit_large_frozen.yaml to extract features. The one-run controller scripts/run_vit_large_pipeline.ps1 waits for training commands to finish, fits the fixed SVM with configs/vit_large_svm.yaml, then runs the replacement comparison using python -m src.large_ensemble_check --vit-replacement. It writes outputs/vit-large-pipeline.completion.json. These are shared-validation experiments. S008 tied S007 at a reported 91.293% official test accuracy.
+
+The fixed seven-member comparison ran with python -m src.seven_member_vote. It can be reproduced after reserving a fresh experiment ID and matching note. The result was 975/1,066 compared with E053's 973 and did not meet the predeclared gate. [Comparison](experiments/metrics/E057-seven-member-equal-v1/metrics.json).
