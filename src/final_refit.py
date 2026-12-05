@@ -230,7 +230,7 @@ def train_final(config, output, provenance):
     return {'members': len(results), 'fitting_rows': len(records), 'scope': SCOPE}
 
 
-def predict_final(run_dir, output, csv_path):
+def predict_final(run_dir, output, csv_path, reuse_dir=None):
     manifest = json.loads((run_dir / 'manifest.json').read_text())
     proof = json.loads((run_dir / 'verification.json').read_text())
     if (manifest['scope'] != SCOPE or manifest['rule'] != 'equal_mean_probabilities' or
@@ -251,6 +251,11 @@ def predict_final(run_dir, output, csv_path):
         raise ValueError('Prediction rows overlap labeled fitting data')
     inputs = {str(run_dir / name): sha256(run_dir / name) for name in
               ['manifest.json', 'verification.json', 'input_sha256.json', 'fitting_membership.json']}
+    if reuse_dir is not None:
+        prior = json.loads((reuse_dir / 'config.json').read_text())
+        if Path(prior['run_dir']).resolve() != run_dir.resolve():
+            raise ValueError('Recovery feature cache belongs to a different final-fit run')
+        inputs[str(reuse_dir / 'config.json')] = sha256(reuse_dir / 'config.json')
     for name in ['test.csv', 'sample_submission.csv', 'classes.csv']:
         inputs[str(data / name)] = sha256(data / name)
     for file in records.file_path:
@@ -275,8 +280,32 @@ def predict_final(run_dir, output, csv_path):
         if cp['classes'] != classes or cp['split_metadata'] != manifest['split_metadata']:
             raise ValueError('Final encoder classes/provenance differ')
         dataset = SceneDataset(records, data / 'images', classes, transform)
-        features, targets, ids = extract_features(model.encoder, DataLoader(dataset, batch_size=config['batch_size'],
-                                                 shuffle=False, num_workers=0), torch.device('cpu'), 'Test features')
+        cached = reuse_dir / member['name'] / 'test_features.pt' if reuse_dir is not None else None
+        if cached is not None and cached.exists():
+            inputs[str(cached)] = sha256(cached)
+            saved = torch.load(cached, map_location='cpu', weights_only=True)
+            if (saved['ids'] != records.id.tolist() or saved['classes'] != classes or
+                    saved['member_checkpoint_sha256'] != member['checkpoint_sha256'] or
+                    saved['features'].ndim != 2 or len(saved['features']) != len(records) or
+                    not torch.isfinite(saved['features']).all()):
+                raise ValueError('Recovery feature cache metadata/content differs')
+            indices = np.unique(np.linspace(0, len(records)-1, min(8, len(records)), dtype=int))
+            subset = records.iloc[indices].reset_index(drop=True)
+            fresh, _, checked_ids = extract_features(model.encoder, DataLoader(
+                SceneDataset(subset, data/'images', classes, transform), batch_size=config['batch_size'],
+                shuffle=False, num_workers=0), torch.device('cpu'), 'Checking recovered test features')
+            if checked_ids != subset.id.tolist():
+                raise ValueError('Recovery sample IDs differ')
+            np.testing.assert_allclose(fresh.numpy(), saved['features'][indices].numpy(), rtol=1e-5, atol=1e-4)
+            features, ids = saved['features'], saved['ids']
+            targets = torch.full((len(ids),), -1)
+            write_json(folder/'recovery.json', {'source': str(cached), 'sha256': inputs[str(cached)],
+                       'sampled_fresh_images': len(indices), 'sampled_max_feature_difference':
+                       float((fresh-saved['features'][indices]).abs().max())})
+            del saved, fresh
+        else:
+            features, targets, ids = extract_features(model.encoder, DataLoader(dataset, batch_size=config['batch_size'],
+                                                     shuffle=False, num_workers=0), torch.device('cpu'), 'Test features')
         if ids != records.id.tolist() or not (targets == -1).all():
             raise ValueError('Test feature IDs or unlabeled targets differ')
         torch.save({'features': features, 'ids': ids, 'classes': classes,
@@ -329,6 +358,7 @@ def main():
     parser.add_argument('--config', type=Path, default=Path('configs/e047_final_refit.yaml'))
     parser.add_argument('--run-dir', type=Path)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--reuse-test-features', type=Path)
     parser.add_argument('--run-id', required=True)
     parser.add_argument('--owner', required=True)
     args = parser.parse_args()
@@ -338,7 +368,8 @@ def main():
     output, provenance = reserve_run(args.run_id)
     snapshot_sources(output)
     write_json(output / 'config.json', {**config, 'command': args.command,
-               'run_dir': str(args.run_dir), 'submission_output': str(args.output)})
+               'run_dir': str(args.run_dir), 'submission_output': str(args.output),
+               'reuse_test_features': str(args.reuse_test_features)})
     row = result_row(args.run_id, args.owner, provenance, 'E047_full_labeled_' + args.command,
                      config['source_manifest'], config['decision_id'])
     row.update(hypothesis='Refit fixed E047 classifiers using all labeled rows; no heldout score',
@@ -347,7 +378,7 @@ def main():
     try:
         with threadpool_limits(limits=config['cpu_threads']):
             report = (train_final(config, output, provenance) if args.command == 'train' else
-                      predict_final(args.run_dir, output, args.output))
+                      predict_final(args.run_dir, output, args.output, args.reuse_test_features))
         row['status'] = 'completed'
         write_json(output / 'status.json', {'phase': 'completed', 'wall_minutes': (time.perf_counter()-started)/60})
         print(report, flush=True)

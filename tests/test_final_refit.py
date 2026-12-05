@@ -61,6 +61,14 @@ class FinalRefitTests(unittest.TestCase):
             self.assertIsNone(result['independent_validation_accuracy'])
             self.assertEqual(protected.read_bytes(), protected_bytes)
             self.assertTrue((output/'fixture/test_features.pt').exists())
+            write_json(output/'config.json', {'run_dir': str(run)})
+            resumed = root/'resumed'
+            resumed.mkdir()
+            with patch('src.final_refit.load_checkpoint', return_value=(model, ToTensor(),
+                       {'classes': classes, 'split_metadata': {'original': True}})):
+                predict_final(run, resumed, root/'recovered.csv', output)
+            self.assertEqual(destination.read_bytes(), (root/'recovered.csv').read_bytes())
+            self.assertTrue((resumed/'fixture/recovery.json').exists())
             with self.assertRaises(ValueError):
                 predict_final(run, output, destination)
 

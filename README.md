@@ -886,3 +886,9 @@ After its verification succeeds, export with:
     .venv/Scripts/python.exe -m src.final_refit predict --config configs/e047_final_refit.yaml --run-dir outputs/F001-E047-all-labeled-v1 --run-id S006-E047-fullfit-v1 --owner Codex --output submissions/final/E047_fullfit_S006.csv
 
 These new run IDs require their pre-run notes and empty output directories. The final-fit module verifies source/cache hashes, sampled image features, saved classifier parity, test-image input hashes and sample order. It retains test features and member probabilities locally. Full-fit performance is unmeasured until the official evaluation; no submission is uploaded.
+
+Final-fit completion: F001 refitted and checked all five members on5,327 labeled rows. Original S006 inference was interrupted; fresh-ID S007 recovery completed. Download [E047 full-fit S007](submissions/final/E047_fullfit_S007.csv),1,340 sample-ordered rows. [Verification](experiments/metrics/S007-E047-fullfit-recovery-v1/verification.json) confirms S005 unchanged,22 differing predictions, no independent validation/test score and no upload. Recovery command used:
+
+    .venv/Scripts/python.exe -m src.final_refit predict --config configs/e047_final_refit.yaml --run-dir outputs/F001-E047-all-labeled-v1 --run-id S007-E047-fullfit-recovery-v1 --owner Codex --output submissions/final/E047_fullfit_S007.csv --reuse-test-features outputs/S006-E047-fullfit-v1
+
+Completed IDs must not be reused. Recovery features require exact source member/class/ID checks and sampled actual-image agreement; classifier probabilities are recomputed. `scripts/run_final_refit_export.ps1` was the one-run detached controller with a temporary activity request that has now been released. It must not be relaunched against completed outputs.

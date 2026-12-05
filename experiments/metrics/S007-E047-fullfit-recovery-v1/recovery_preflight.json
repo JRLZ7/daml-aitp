@@ -1,0 +1,6 @@
+{
+  "coverage": "actual-image export plus exact recovered-feature/sample-order parity; existing outputs refused",
+  "focused_tests_passed": 5,
+  "interrupted_run": "S006-E047-fullfit-v1",
+  "log": "outputs/full-refit-recovery-tests.log"
+}

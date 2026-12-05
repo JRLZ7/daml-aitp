@@ -1,0 +1,30 @@
+{
+  "all_encoders_exactly_unchanged": true,
+  "members": [
+    {
+      "all_equal": true,
+      "encoder_tensors_compared": 342,
+      "name": "frozen_convnext_svm"
+    },
+    {
+      "all_equal": true,
+      "encoder_tensors_compared": 1118,
+      "name": "efficientnetv2"
+    },
+    {
+      "all_equal": true,
+      "encoder_tensors_compared": 174,
+      "name": "deit384"
+    },
+    {
+      "all_equal": true,
+      "encoder_tensors_compared": 150,
+      "name": "vit_augreg"
+    },
+    {
+      "all_equal": true,
+      "encoder_tensors_compared": 342,
+      "name": "convnext384_svm"
+    }
+  ]
+}

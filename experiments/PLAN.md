@@ -276,3 +276,5 @@ D-R004 completed: E035 cache89.79min, E036 all20 epochs selected raw epoch20. Ve
 D-S005 completed: submissions/final/E047_equal_S005.csv contains1340 unique sample-ordered id,label rows; all1364 model/source/data/image inputs unchanged, S003/S004 preserved. SHA256 0fef62b74726cacdec9288635d30020b64306d05a0a3ac8911842a47e6534712. No fitting, new validation measurement or upload. All documented work is complete; no further experiment queued. Test accuracy unknown.
 
 D-F001 authorized by Spencer after reported S005 test90.796%: F001 refit existing E047 equal classifiers on all5327 labeled rows with settings frozen; S006 separate CSV. Original split unchanged for historical comparisons, no independent full-fit validation score. Same branch explicitly requested; no outstanding architecture resumes.
+
+D-F001 completed: F001 refit all5 on5327 labeled rows; S006 export interrupted externally and retained failed; S007 recovery completed new1340-row CSV E047_fullfit_S007.csv with source/hash/sample-order/equal-vote checks. S005 unchanged;22 predictions differ. No new validation/test accuracy. No further work queued.

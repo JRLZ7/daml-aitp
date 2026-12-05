@@ -1,0 +1,19 @@
+{
+  "all_labels_valid": true,
+  "all_member_serializations_match": true,
+  "csv": "submissions\\final\\E047_fullfit_S007.csv",
+  "csv_sha256": "409382ea976c535c9425a8c3ff62d032ea76e111dbdd39d7bbf106e9644ea6b0",
+  "independent_csv_and_equal_vote_checks_passed": true,
+  "independent_validation_accuracy": null,
+  "member_probabilities_sha256": "80c985a62d361f010703b98a5fb45adfe5f2e11251aa44c488ce734ce0a6bc21",
+  "prediction_disagreements_vs_S005": 22,
+  "prior_S005_sha256": "0fef62b74726cacdec9288635d30020b64306d05a0a3ac8911842a47e6534712",
+  "rows": 1340,
+  "sample_order_and_schema_match": true,
+  "scope": "final_all_labeled_training_no_independent_validation",
+  "source_and_S005_unchanged": true,
+  "source_code_snapshot_unchanged": true,
+  "temporary_idle_sleep_request_released": true,
+  "test_accuracy": null,
+  "uploaded": false
+}
