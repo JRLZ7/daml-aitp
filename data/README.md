@@ -21,11 +21,11 @@ are required; a 403 can mean rules have not been accepted or access is missing.
 
 Official API documentation: https://github.com/Kaggle/kagglehub
 
-Files download into `data/raw/` (ignored by Git). Inspect the result before
+Files download into `data` (ignored by Git). Inspect the result before
 extracting any remaining image archive. Arrange the files as follows:
 
 ```text
-data/raw/
+data/
   train.csv
   test.csv
   classes.csv
@@ -35,7 +35,7 @@ data/raw/
     test/
 ```
 
-Image paths resolve as `data/raw/images/` plus the CSV's `file_path` value.
+Image paths resolve as `data/images/` plus the CSV's `file_path` value.
 Do not add another `train/` or `test/` prefix to that value.
 
 Expected course data: 5,327 labeled training rows, 1,340 test rows, 67 classes.
