@@ -1,17 +1,20 @@
 # Next steps for improving the scene classifier
 
-Updated December 4, 2026. Spencer has explicitly authorized following this plan.
-The 384-pixel ConvNeXt and SVM are the first resumed candidates; the five-model
-ensemble depends on their fitting evidence. Deeper training remains conditional;
-the independent calibration retry has completed without improving the baseline.
-E023 and BEiT remain stopped/deferred.
+Updated December 4, 2026. All modeling experiments in this authorized plan have
+completed. The best verified result is E047 equal voting, 968/1,066 (90.81%).
+E036's deeper-model blend ties it and requires additional inference passes, so
+retain E047. The 92% target was not reached. S005 submission export has passed
+all checks: [download the 1,340-row CSV](../submissions/final/E047_equal_S005.csv).
+E023 and BEiT remain stopped/deferred; no new experiment is queued.
 
 ## Current baseline and the reported test result
 
 E037 combines ConvNeXt features with a linear SVM, EfficientNetV2-M, DeiT III
 and ViT. It uses category-specific voting weights learned from fitting-only
-out-of-fold predictions. It remains our best verified **local validation**
-ensemble, tied with the more expensive three-crop variant.
+out-of-fold predictions. This was the baseline at the previous stop, tied with
+the more expensive three-crop variant. The resumed E047 equal ensemble adds
+the E046 384-pixel ConvNeXt SVM and is now the best verified local result:
+**968/1,066 = 90.81%**, two more correct than E037. Its test accuracy is unknown.
 
 - **Validation:** 966/1,066 = **90.62%**, verified against reloaded image predictions.
 - **Test:** **89.8%**, reported by Spencer for this model on December 4. The
@@ -45,8 +48,8 @@ The deeper-training and higher-resolution paths had separate conditional queues.
 
 | Work | Reserved experiments | Purpose | Current status |
 | --- | --- | --- | --- |
-| Earlier ConvNeXt activation caches | E035 | Allow more encoder layers to train | Explicitly approved; cache generation running |
-| Deeper ConvNeXt fine-tuning | E036 | Adapt the last six stage-2 blocks, stage 3 and scene head | Explicitly approved; waiting for caches/preflight |
+| Earlier ConvNeXt activation caches | E035 | Allow more encoder layers to train | Completed in 89.79 minutes; all seven views and cache checks pass |
+| Deeper ConvNeXt fine-tuning | E036 | Adapt the last six stage-2 blocks, stage 3 and scene head | Verified: 89.87% center/TTA; 90.81% fixed blend ties E047 |
 | Official 384-pixel ConvNeXt-Base initialization | E045 | Improve spatial features with the same architecture | Verified: 950/1,066 = 89.12%; not a new best |
 | Linear SVM on the new features | E046 | Select regularization and scaling using fitting-only CV | Verified: 955/1,066 = 89.59%; matched fitting CV improves by 20 correct |
 | Five-model category-weighted ensemble | E047 | Add the new SVM to E037's four members | Verified: 90.81% equal / 90.71% weighted; new local best by 2 examples |
@@ -93,8 +96,11 @@ and no class weighting. Select SVM settings using three fitting folds.
 References: [frozen-head config](../configs/convnext384_frozen.yaml),
 [SVM config](../configs/convnext384_svm.yaml),
 [source audit](../experiments/metrics/E045-convnext384-frozen-v1/pre_run_source_audit.json).
-Real runtime and accuracy gains remain unmeasured. CPU-only execution remains
-the constraint; benchmark fitting-image throughput before choosing a schedule.
+Completed: frozen feature extraction took 4,027.94 seconds and head fitting
+1.39 seconds. The head scored 950/1,066, and the selected SVM scored 955/1,066.
+The SVM improved the six-candidate matched fitting CV from 3,776 to 3,796 correct
+out of 4,261. These are conditional selection results, not nested CV estimates.
+CPU-only execution remains the constraint.
 
 ### 3. Test the five-model ensemble
 
@@ -124,15 +130,26 @@ the predeclared blend. Budget roughly 15.5 GB for the new caches; real runtime
 is unmeasured. The D-R002 restart prerequisite is now implemented: future runs
 save an atomic epoch bundle with raw weights, optimizer, scheduler, EMA, random
 states, history and coherent selected-checkpoint bytes. Synthetic interrupted
-and uninterrupted training match; actual deeper training waits for its cache and
-deployment preflight. The fixed 50/50 blend now references the verified E047 equal
+and uninterrupted training match. The actual cache finished in 89.79 minutes;
+source-hashed readiness passed and E036 completed all 20 epochs. All 71 required model checks passed; the
+full 72-test suite also includes one failing notebook artifact check caused by
+independently modified notebooks with saved outputs, which were preserved.
+The fixed 50/50 blend now references the verified E047 equal
 ensemble (968/1,066), selected before deeper training in D-R004, rather than the
 older E028 ensemble. No blend-weight search is introduced.
 See [restart instructions](../README.md#epoch-restart-state-for-future-augmented-fine-tuning).
 
-This is lower priority because the completed final-stage mixup recovery reached
-89.40% alone and 90.24% in its fixed blend, below E037. Training more layers could
-help, but could also overfit the small fitting set.
+This had lower priority because the completed final-stage mixup recovery reached
+89.40% alone and 90.24% in its fixed blend, below E037.
+
+Measured E036 outcome: selected raw weights at epoch 20 score 958/1,066 (89.87%)
+for both center and center/flip averaging. The fixed blend scores 968/1,066, tying
+E047 after correcting 17 and regressing 17 predictions. All three actual-image
+label checks pass, with maximum probability difference below 6e-7. The unchanged
+frozen state and source-input checks pass. Recorded runtime is 602.71 wall minutes,
+including verification and several Windows standby periods; this is not
+continuous compute time. Keep the simpler E047 equal ensemble. See the
+[E036 report](../experiments/metrics/E036-deeper-mixup-v1/metrics.json).
 
 ### 5. Keep the failed calibration retry as a low-cost optional check
 
@@ -157,11 +174,25 @@ rows after checking exact fold IDs and original feature hashes. E045 extraction
 and image checks use CPU4,batch4 while running one heavy process at a time;
 SVM fitting remains CPU2. See D-R001 in [the decision log](DECISIONS.md).
 Inspect existing outputs and update run notes and dependent paths before later
-stages. E042's failed ID must not be reused. Only the updated384 controller
-should be used; the historical recovery controllers retain obsolete references.
+stages. E042's failed ID must not be reused. The updated384 controller has finished.
+The approved deeper controller has also finished; historical recovery controllers
+retain obsolete references and must not be relaunched. S005 export is complete;
+no experiment or export work is queued.
 
 Record failed and negative results, verify saved-model inference, and export a
 new submission under a new filename only after selecting a candidate. No
 unmeasured method is promised to reach 92%. Spencer supplied the test-score
-feedback; Codex prepared this handoff and recorded it. New gains remain
-unmeasured until the resumed candidates complete their actual checks.
+feedback; Codex prepared this handoff and recorded it. The completed measurements
+above do not establish 92% accuracy.
+
+## Discussed future option, outside this completed modeling plan
+
+After freezing the final recipe, a separate final submission refit could use all
+5,327 labeled training images, including the 1,066 previously held out. This would
+add 25% more fitting examples, but its benefit is unmeasured. Frozen features could
+be reused to refit the SVMs and heads. A fitting-only learning curve could first
+assess the value of additional examples. This is a proposal only: neither work
+has started or been queued. It would require a separate documented final-fit
+protocol and new run IDs. Keep the committed split and original models for all
+main comparisons; after an all-labeled-data refit, the old holdout accuracy would
+be a training score, not a valid validation measurement. No test labels are used.

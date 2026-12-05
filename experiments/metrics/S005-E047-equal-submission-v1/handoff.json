@@ -1,0 +1,27 @@
+{
+  "BEiT": "deferred",
+  "E023": "stopped",
+  "all_labeled_data_refit": "proposal only; not executed or queued",
+  "best_correct": 968,
+  "best_verified_run": "E047-five-model-category-v1-equal",
+  "deeper_best_epoch": 20,
+  "deeper_blend_correct": 968,
+  "deeper_center_correct": 958,
+  "deeper_tta_correct": 958,
+  "owned_model_export_process_check": "No matching processes remained after completion",
+  "preflight": {
+    "full_suite_passed": false,
+    "model_tests_passed": 71,
+    "tests_run": 72,
+    "unrelated_failure": "Notebook artifact check: independently modified notebook outputs preserved"
+  },
+  "queued_experiments": [],
+  "scope": "Complete documented modeling and best CSV export",
+  "submission": "submissions\\final\\E047_equal_S005.csv",
+  "submission_sha256": "0fef62b74726cacdec9288635d30020b64306d05a0a3ac8911842a47e6534712",
+  "target_correct": 981,
+  "target_met": false,
+  "temporary_sleep_requests_released": true,
+  "test_accuracy": null,
+  "validation_examples": 1066
+}

@@ -1,0 +1,73 @@
+{
+  "augmentation": {
+    "color_jitter": [
+      0.1,
+      0.1,
+      0.1,
+      0.03
+    ],
+    "horizontal_flip": 0.5,
+    "ratio": [
+      0.8,
+      1.25
+    ],
+    "scale": [
+      0.7,
+      1.0
+    ],
+    "views": 4
+  },
+  "cache": {
+    "batch_size": 8
+  },
+  "data": {
+    "batch_size": 8,
+    "directory": "data",
+    "num_workers": 0,
+    "split_directory": "splits"
+  },
+  "experiment": {
+    "decision_id": "D-R004",
+    "reference_run": "E015-convnext-independent-v1-control",
+    "selected_weight_source": "raw"
+  },
+  "inference": {
+    "new_tta_weight": 0.5,
+    "old_ensemble_predictions": "outputs/E047-five-model-category-v1/equal/val_predictions.csv",
+    "reference_manifest": "outputs/E047-five-model-category-v1/manifest.json",
+    "reference_manifest_sha256": "ac0ff0652a131c7350c6aed40ced223219f937cebd391009e0278dad0fbc665a",
+    "reference_mode": "equal"
+  },
+  "model": {
+    "architecture": "convnext_base",
+    "preprocessing": "timm_published_eval",
+    "pretrained_weights": "convnext_base.fb_in22k_ft_in1k"
+  },
+  "project": {
+    "seed": 42
+  },
+  "source": {
+    "augmentation_cache": "outputs/E035-deeper-prefix-cache-v1",
+    "augmentation_manifest_sha256": "f0d52e40cb9751de5535e8de27088cf915efb1066ea2c8c81145c5e7aceb3c32",
+    "cache_producer_checkpoint_sha256": "464f140c02a9294f10d54492b53b0ee13157d605a020b942293a00e4c38f7b61",
+    "checkpoint": "outputs/E015-convnext-independent-v1-control/best.pt",
+    "checkpoint_sha256": "464f140c02a9294f10d54492b53b0ee13157d605a020b942293a00e4c38f7b61",
+    "expected_checkpoint_sha256": "464f140c02a9294f10d54492b53b0ee13157d605a020b942293a00e4c38f7b61"
+  },
+  "training": {
+    "cpu_threads": 4,
+    "device": "cpu",
+    "ema_decay": 0.999,
+    "encoder_learning_rate": 1e-05,
+    "epochs": 20,
+    "final_lr_factor": 0.1,
+    "head_learning_rate": 0.0001,
+    "label_smoothing": 0.0,
+    "mixup_alpha": 0.4,
+    "stage2_learning_rate": 5e-06,
+    "stage2_trainable_blocks": 6,
+    "stop_on_target": true,
+    "target_accuracy": 0.92,
+    "weight_decay": 0.05
+  }
+}

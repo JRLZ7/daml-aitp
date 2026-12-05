@@ -1434,3 +1434,13 @@ outputs still fail its artifact-source check and are left untouched. Readiness
 records that distinction; no full-suite success is claimed. No real E036
 accuracy or test-data inference has been measured yet. Restart hashes accept
 the uppercase hexadecimal form printed by Windows Get-FileHash.
+
+D-R004 E035 completed: seven views in89.792881 minutes, source/IDs/targets/frozen-prefix and sampled boundary checks pass. Manifest f0d52e40cb9751de5535e8de27088cf915efb1066ea2c8c81145c5e7aceb3c32. E036 started after source/config-hashed readiness passed; no trained gain measured yet.
+
+D-R004 measured completion: E036 selected epoch20 raw; center/TTA958/1066, fixed E047-equal blend968/1066. All fresh image labels match, maximum probability difference5.96e-7; frozen state/source guards pass. Blend corrects17 and regresses17 versus E047, net0; target981 missed. Keep E047 equal968 because the tied deeper blend requires extra center/flip passes. Preserve all outcomes.
+
+## D-S005 - Export the best model after the resumed plan
+
+2026-12-04. All planned experiments completed below981. Export verified E047 equal968/1066 under new S005, preserving S003/S004. Equal E047 beats weighted967 and ties the more expensive E036 blend; no new weight or test-score tuning. CPU4,batch4; exact checked manifest and model/source/data hashes;1340 sample-ordered id,label rows, no fitting or upload. Codex executes the documented final handoff at Spencer request. Inherited validation score is not a new measurement or test accuracy. The proposed final all-labeled-data refit has not been authorized as a new execution step and is not started.
+
+D-S005 completion:1340 checked sample-ordered predictions in submissions/final/E047_equal_S005.csv, SHA256 0fef62b74726cacdec9288635d30020b64306d05a0a3ac8911842a47e6534712. All1364 input hashes and source hashes unchanged; S003/S004 preserved. Export took38.254 wall minutes, with no fitting/upload and no new validation or test measurement. Test labels unavailable. Temporary activity request released. Documented modeling/export complete; no new experiment queued.

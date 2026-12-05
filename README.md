@@ -769,7 +769,9 @@ its SHA256 and mode embedded in that run's selected checkpoint configuration.
 Submission IDs follow sample order; existing CSVs are never overwritten.
 Neural image-view processing is shared with the training verifier. Synthetic
 actual-image tests cover both equal/weighted references, prefix-boundary
-training/restart, and sample-order export; real E036 deployment is still pending.
+training/restart, and sample-order export. Real E036 training and all three
+image-based validation checks have now passed; its submission predictor was not
+needed because the cheaper E047 equal ensemble retained the best score.
 
 See [next steps](docs/NEXT_STEPS.md) for the planned continuation. Spencer reports
 **89.8% test accuracy** for E037, separately from **90.62% local validation**.
@@ -858,3 +860,15 @@ See `experiments/metrics/S004-E037-category-submission-v1/verification.json`.
 Spencer originally requested stopping afterward. The later explicit instruction
 to follow NEXT_STEPS reauthorizes its documented candidates; the S004 artifact
 remains unchanged, and there is no automatic external submission.
+
+### Completed resumed plan: best model and submission
+
+All documented modeling is complete. E047 equal voting remains best at 968/1,066
+(90.81%); E036 center/TTA scores 958/1,066 (89.87%) and its fixed blend ties 968,
+so retain the cheaper E047 rule. The 92% target was not reached.
+
+New export: [E047 equal S005 CSV](submissions/final/E047_equal_S005.csv), with
+1,340 checked predictions in sample order. [Export verification](experiments/metrics/S005-E047-equal-submission-v1/verification.json)
+records unchanged source/model/data/image hashes, preserved S003/S004, no fitting
+and no upload. Test accuracy is unknown. All planned jobs have finished; full-data
+refit remains a proposal only. See [updated next steps](docs/NEXT_STEPS.md).

@@ -1,0 +1,21 @@
+{
+  "all_other_tensors_unchanged": true,
+  "changed_final_stage_tensors": 31,
+  "changed_scene_head_tensors": 2,
+  "changed_stage2_tensors": 54,
+  "checkpoint_sha256": "9d8afc7eec79d4c1ad77735da7022c7c0cf00d1198b73dddc1fb83cea90291ba",
+  "existing_ensemble_predictions_sha256": "818b3db6a1ae295499b80d661228b2757214ad83a251a55de7c24a301bd3066e",
+  "existing_fresh_ensemble_predictions_sha256": "388945eabd900797adcfa76f2c6dd5467a0b664aa5b9ac6ebd81276b2dde3270",
+  "fresh_predictions_sha256": {
+    "center": "e729ef399d74d074901c78c186fbef257b0695ebe9975e761cd5da1dc994b3f5",
+    "ensemble": "4cba3dc9e3a36002545f680969fc6c2bee56c1ba63327f2d515cc7ba4e154fde",
+    "tta": "9a2d8a7474ec8b4671cb506aa6626ef10e86ef51c299ca1653d8d140c1e8f2a8"
+  },
+  "full_image_labels_match_all_variants": true,
+  "initial_checkpoint_sha256": "464f140c02a9294f10d54492b53b0ee13157d605a020b942293a00e4c38f7b61",
+  "max_probability_differences": {
+    "center": 5.960464477539062e-07,
+    "ensemble": 3.181204990543307e-07,
+    "tta": 4.76837158203125e-07
+  }
+}

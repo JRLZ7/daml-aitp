@@ -270,3 +270,7 @@ automatic-review block, Spencer explicitly approved E035/E036 again. E035 is
 now generating the earlier-prefix caches; E036 waits for current deployment/
 restart preflight. Its fixed50/50 reference is now the pinned E047 equal968,
 chosen before deeper training. E023 stays stopped; BEiT stays deferred.
+
+D-R004 completed: E035 cache89.79min, E036 all20 epochs selected raw epoch20. Verified center/TTA958/1066 (89.87%), fixed E047-equal blend968/1066 (90.81%), tied baseline; all fresh-image label and source/frozen-state guards pass. Target981 missed. Keep simpler E047 equal; S005 export is the sole active handoff step (D-S005). E023/BEiT stay stopped. All-labeled-data refit was discussed as an unmeasured future proposal only, not authorized/queued; main split remains unchanged.
+
+D-S005 completed: submissions/final/E047_equal_S005.csv contains1340 unique sample-ordered id,label rows; all1364 model/source/data/image inputs unchanged, S003/S004 preserved. SHA256 0fef62b74726cacdec9288635d30020b64306d05a0a3ac8911842a47e6534712. No fitting, new validation measurement or upload. All documented work is complete; no further experiment queued. Test accuracy unknown.
