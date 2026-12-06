@@ -94,9 +94,13 @@ class MultifeatureSvmTests(unittest.TestCase):
                 ids, actual = infer(bundle, records.iloc[9:], root/'images', torch.device('cpu'), 2,
                                       feature_output_path=output/'fresh_features.pt')
                 self.assertEqual(ids, records.id.iloc[9:].tolist())
-                np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-12)
+                # Actual-image float32 features can round differently by batch size.
+                # Keep labels exact and probabilities within float32 precision.
+                np.testing.assert_array_equal(actual.argmax(1), expected.argmax(1))
+                np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-7)
                 _, context_actual = infer(bundle, records.iloc[9:], root/'images', torch.device('cpu'), 2, crop_view='low')
-                np.testing.assert_allclose(context_actual, expected, rtol=0, atol=1e-12)
+                np.testing.assert_array_equal(context_actual.argmax(1), expected.argmax(1))
+                np.testing.assert_allclose(context_actual, expected, rtol=0, atol=1e-7)
                 with self.assertRaisesRegex(ValueError, 'original center policy'):
                     infer(bundle, records.iloc[9:], root/'images', torch.device('cpu'), 2,
                            feature_output_path=output/'invalid-view.pt', crop_view='high')
@@ -131,4 +135,5 @@ class MultifeatureSvmTests(unittest.TestCase):
                           'classes': classes, 'split_metadata': metadata, 'classifier': old_classifier}
                 _, actual_old = infer(legacy, records.iloc[9:], root/'images', torch.device('cpu'), 2)
                 expected_old = probabilities(old_classifier, normalized_features([blocks[0][9:]]).double().numpy(), 3)
-                np.testing.assert_allclose(actual_old, expected_old, rtol=0, atol=1e-12)
+                np.testing.assert_array_equal(actual_old.argmax(1), expected_old.argmax(1))
+                np.testing.assert_allclose(actual_old, expected_old, rtol=0, atol=1e-7)

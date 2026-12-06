@@ -1213,3 +1213,12 @@ The real transfer, fixed blends and score reconstruction have run. Seven
 focused checks passed; the broader suite has three documented failures in
 unchanged code/notebook artifacts, detailed in the E100 note. Codex implemented,
 executed and documented this check under Jason's direction.
+
+
+## Final S010 handoff
+
+Use [the final handoff](docs/FINAL_S010_HANDOFF.md) for the selected CSV,
+verified checksums, score-reconstruction command and remaining Gradescope assets.
+The final reproducibility cleanup resolved the three earlier check failures;
+**all92 tests pass**. Notebook source cells, model weights and selected CSVs
+are unchanged. Private final weights must still be supplied by the team.

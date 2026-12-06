@@ -2555,3 +2555,18 @@ S010 independently reconstructed all1340 test labels from pinned cached members,
 including exact original Windows CSV bytes. Git LF checksum differs only by
 line endings. Source scores remain private/ignored. No official test-score or
 fresh-image inference claim. See run note for scoped/full-suite check outcomes.
+
+
+## D-S010-FREEZE — final reproducibility cleanup
+
+2026-12-05. Jason requested the most effective final push. Retain S010; both
+predeclared V2 blends and the calibrated V2 SVM regressed. No new model sweep.
+Fix the miniature test model to implement the existing pretrained_backbone API;
+keep production preprocessing unchanged. Actual-image float32 batch-size checks
+retain exact labels and use1e-7 probability tolerance, rather than invalid1e-12
+precision. Saved-classifier roundtrips remain strict. Clear generated notebook
+outputs under AGENTS policy and verify all source cells unchanged and parseable.
+All92 tests pass after cleanup. No weights, training configuration or selected
+CSV bytes changed. Add FINAL_S010_HANDOFF with actual scores, both line-ending
+hashes, reproducible cached-score command and missing private Gradescope assets.
+Codex implemented/checked under Jason direction. No Kaggle or Gradescope upload.
