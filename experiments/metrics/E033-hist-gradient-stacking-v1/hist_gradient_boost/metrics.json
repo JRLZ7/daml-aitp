@@ -1,0 +1,24 @@
+{
+  "bundle_sha256": "50a6337b5349bad18d7978a33426c6359b1531b03086c317c5b26669bc0c94c2",
+  "correct": 938,
+  "feature_dimensions": 201,
+  "fitting_examples": 4261,
+  "fitting_scope": "OOF base predictions; no in-sample base predictions or main-validation fitting",
+  "method": "hist_gradient_boost",
+  "paired_vs_equal": {
+    "accuracy_difference": -0.013133208255159476,
+    "corrected": 25,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.029080675422138838,
+      0.001876172607879925
+    ],
+    "net_correct": -14,
+    "prediction_disagreements": 78,
+    "regressed": 39,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "round_trip_max_probability_difference": 0.0,
+  "val_accuracy": 0.8799249530956847,
+  "val_examples": 1066,
+  "warnings": []
+}

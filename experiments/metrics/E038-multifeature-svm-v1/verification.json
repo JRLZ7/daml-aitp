@@ -1,0 +1,9 @@
+{
+  "all_ids_targets_classes_match": true,
+  "all_validation_labels_match": true,
+  "bundle_sha256": "3bcfc6f5277545ac4673af85adb74bb292c2c21368780e7cbffe1819691fd003",
+  "fresh_feature_cache_sha256": "ddf7ad3b6ea9db3b15960463acb0f29f29bd8f84444ca160f813780fb94565f2",
+  "fresh_predictions_sha256": "523f777500113c0fa969f87d3e1f7fded3c361750cf54d8df0dec35a747c9892",
+  "max_probability_difference": 5.319351573662701e-07,
+  "reference_predictions_sha256": "be5d5de8c16b416bc350210bf775e499c9a42b83994319f25e7d3a9c2b02e8de"
+}

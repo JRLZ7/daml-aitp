@@ -1,0 +1,6 @@
+source_config: configs/convnextv2_large_svm.yaml
+batch_size: 4
+cpu_threads: 4
+grid: 2
+minimum_validation_correct: 978
+minimum_fitting_fold_wins: 2

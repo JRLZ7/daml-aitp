@@ -1,0 +1,8 @@
+data_directory: data
+split_directory: splits
+cpu_threads: 2
+batch_size: 4
+base_manifest: outputs/E037-four-model-category-v1/manifest.json
+center_probabilities: outputs/E037-four-model-category-v1/full-image-recheck/member_probabilities.npz
+center_verification: outputs/E037-four-model-category-v1/full-image-recheck/verification.json
+fitting_context_audit: experiments/metrics/E040-context-crop-ensemble-v1/fitting_context_audit.json

@@ -1,0 +1,494 @@
+{
+  "classes": [
+    "airport_inside",
+    "artstudio",
+    "auditorium",
+    "bakery",
+    "bar",
+    "bathroom",
+    "bedroom",
+    "bookstore",
+    "bowling",
+    "buffet",
+    "casino",
+    "children_room",
+    "church_inside",
+    "classroom",
+    "cloister",
+    "closet",
+    "clothingstore",
+    "computerroom",
+    "concert_hall",
+    "corridor",
+    "deli",
+    "dentaloffice",
+    "dining_room",
+    "elevator",
+    "fastfood_restaurant",
+    "florist",
+    "gameroom",
+    "garage",
+    "greenhouse",
+    "grocerystore",
+    "gym",
+    "hairsalon",
+    "hospitalroom",
+    "inside_bus",
+    "inside_subway",
+    "jewelleryshop",
+    "kindergarden",
+    "kitchen",
+    "laboratorywet",
+    "laundromat",
+    "library",
+    "livingroom",
+    "lobby",
+    "locker_room",
+    "mall",
+    "meeting_room",
+    "movietheater",
+    "museum",
+    "nursery",
+    "office",
+    "operating_room",
+    "pantry",
+    "poolinside",
+    "prisoncell",
+    "restaurant",
+    "restaurant_kitchen",
+    "shoeshop",
+    "stairscase",
+    "studiomusic",
+    "subway",
+    "toystore",
+    "trainstation",
+    "tv_studio",
+    "videostore",
+    "waitingroom",
+    "warehouse",
+    "winecellar"
+  ],
+  "config": {
+    "batch_size": 4,
+    "cpu_threads": 4,
+    "data_directory": "data",
+    "decision_id": "D-F001",
+    "expected_members": [
+      "frozen_convnext_svm",
+      "efficientnetv2",
+      "deit384",
+      "vit_augreg",
+      "convnext384_svm"
+    ],
+    "fitting_rows": 5327,
+    "head_epochs": {
+      "deit384": 18,
+      "efficientnetv2": 18,
+      "vit_augreg": 25
+    },
+    "protected_submission": "submissions/final/E047_equal_S005.csv",
+    "protected_submission_sha256": "0fef62b74726cacdec9288635d30020b64306d05a0a3ac8911842a47e6534712",
+    "seed": 42,
+    "source_inputs": "outputs/E047-five-model-category-v1/input_sha256.json",
+    "source_inputs_sha256": "5773a57d366c822ca22964ca1a89571206493d38010a17e9ae675052b7927920",
+    "source_manifest": "outputs\\E047-five-model-category-v1\\manifest.json",
+    "source_manifest_sha256": "ac0ff0652a131c7350c6aed40ced223219f937cebd391009e0278dad0fbc665a",
+    "split_directory": "splits"
+  },
+  "fitting_rows": 5327,
+  "members": [
+    {
+      "backend": "sklearn",
+      "checkpoint": "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\F001-E047-all-labeled-v1\\frozen_convnext_svm\\classifier.joblib",
+      "checkpoint_sha256": "e5b82108b5037506a4ffc0dcd826b66584c5b01b1e473912991f21c3c4e9596f",
+      "fitting_rows": 5327,
+      "name": "frozen_convnext_svm",
+      "sampled_actual_image_feature_max_difference": 1.0728836059570312e-06,
+      "scope": "final_all_labeled_training_no_independent_validation",
+      "serialization_max_probability_difference": 0.0,
+      "training_history": [],
+      "warnings": []
+    },
+    {
+      "backend": "neural",
+      "checkpoint": "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\F001-E047-all-labeled-v1\\efficientnetv2\\final.pt",
+      "checkpoint_sha256": "f11a753b363b098993fd1568ddc4c20c2f5a2d896027e0e91cf3d0b0d2fe24b2",
+      "fitting_rows": 5327,
+      "name": "efficientnetv2",
+      "sampled_actual_image_feature_max_difference": 1.430511474609375e-06,
+      "scope": "final_all_labeled_training_no_independent_validation",
+      "serialization_max_probability_difference": 0.0,
+      "training_history": [
+        {
+          "epoch": 1,
+          "training_examples": 5327,
+          "training_loss_online": 2.327801912502699
+        },
+        {
+          "epoch": 2,
+          "training_examples": 5327,
+          "training_loss_online": 0.6655410169066956
+        },
+        {
+          "epoch": 3,
+          "training_examples": 5327,
+          "training_loss_online": 0.40644119086063263
+        },
+        {
+          "epoch": 4,
+          "training_examples": 5327,
+          "training_loss_online": 0.30178019735610395
+        },
+        {
+          "epoch": 5,
+          "training_examples": 5327,
+          "training_loss_online": 0.23593684558754727
+        },
+        {
+          "epoch": 6,
+          "training_examples": 5327,
+          "training_loss_online": 0.19241025050574403
+        },
+        {
+          "epoch": 7,
+          "training_examples": 5327,
+          "training_loss_online": 0.16080361177264715
+        },
+        {
+          "epoch": 8,
+          "training_examples": 5327,
+          "training_loss_online": 0.13490685779179645
+        },
+        {
+          "epoch": 9,
+          "training_examples": 5327,
+          "training_loss_online": 0.11545905406230696
+        },
+        {
+          "epoch": 10,
+          "training_examples": 5327,
+          "training_loss_online": 0.1004418008615493
+        },
+        {
+          "epoch": 11,
+          "training_examples": 5327,
+          "training_loss_online": 0.08871163285167978
+        },
+        {
+          "epoch": 12,
+          "training_examples": 5327,
+          "training_loss_online": 0.07790497538965997
+        },
+        {
+          "epoch": 13,
+          "training_examples": 5327,
+          "training_loss_online": 0.06912339640834082
+        },
+        {
+          "epoch": 14,
+          "training_examples": 5327,
+          "training_loss_online": 0.06158192308631157
+        },
+        {
+          "epoch": 15,
+          "training_examples": 5327,
+          "training_loss_online": 0.05579791370914245
+        },
+        {
+          "epoch": 16,
+          "training_examples": 5327,
+          "training_loss_online": 0.050730793579352694
+        },
+        {
+          "epoch": 17,
+          "training_examples": 5327,
+          "training_loss_online": 0.04593623244356254
+        },
+        {
+          "epoch": 18,
+          "training_examples": 5327,
+          "training_loss_online": 0.0420997074971464
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "backend": "neural",
+      "checkpoint": "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\F001-E047-all-labeled-v1\\deit384\\final.pt",
+      "checkpoint_sha256": "7e3cc4fce04e3b744b1487e10afa444caeabac3ffc9b09653949335df81bf1e2",
+      "fitting_rows": 5327,
+      "name": "deit384",
+      "sampled_actual_image_feature_max_difference": 4.76837158203125e-06,
+      "scope": "final_all_labeled_training_no_independent_validation",
+      "serialization_max_probability_difference": 0.0,
+      "training_history": [
+        {
+          "epoch": 1,
+          "training_examples": 5327,
+          "training_loss_online": 1.474273109013085
+        },
+        {
+          "epoch": 2,
+          "training_examples": 5327,
+          "training_loss_online": 0.43053300986711585
+        },
+        {
+          "epoch": 3,
+          "training_examples": 5327,
+          "training_loss_online": 0.3097896378495041
+        },
+        {
+          "epoch": 4,
+          "training_examples": 5327,
+          "training_loss_online": 0.24253729880639352
+        },
+        {
+          "epoch": 5,
+          "training_examples": 5327,
+          "training_loss_online": 0.19753786242598997
+        },
+        {
+          "epoch": 6,
+          "training_examples": 5327,
+          "training_loss_online": 0.16475085853154067
+        },
+        {
+          "epoch": 7,
+          "training_examples": 5327,
+          "training_loss_online": 0.14500229101770026
+        },
+        {
+          "epoch": 8,
+          "training_examples": 5327,
+          "training_loss_online": 0.12401199306413652
+        },
+        {
+          "epoch": 9,
+          "training_examples": 5327,
+          "training_loss_online": 0.10835571183996306
+        },
+        {
+          "epoch": 10,
+          "training_examples": 5327,
+          "training_loss_online": 0.09513993410493948
+        },
+        {
+          "epoch": 11,
+          "training_examples": 5327,
+          "training_loss_online": 0.08610380737043488
+        },
+        {
+          "epoch": 12,
+          "training_examples": 5327,
+          "training_loss_online": 0.0763612405907678
+        },
+        {
+          "epoch": 13,
+          "training_examples": 5327,
+          "training_loss_online": 0.06883243242146174
+        },
+        {
+          "epoch": 14,
+          "training_examples": 5327,
+          "training_loss_online": 0.06365827711724599
+        },
+        {
+          "epoch": 15,
+          "training_examples": 5327,
+          "training_loss_online": 0.058440501248330765
+        },
+        {
+          "epoch": 16,
+          "training_examples": 5327,
+          "training_loss_online": 0.05416544483527359
+        },
+        {
+          "epoch": 17,
+          "training_examples": 5327,
+          "training_loss_online": 0.04972562229990545
+        },
+        {
+          "epoch": 18,
+          "training_examples": 5327,
+          "training_loss_online": 0.04564242903929905
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "backend": "neural",
+      "checkpoint": "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\F001-E047-all-labeled-v1\\vit_augreg\\final.pt",
+      "checkpoint_sha256": "6b1460d3de30ce0209e10f65e1ef80ec8a0464e82f519c81dfb5ba1959456d29",
+      "fitting_rows": 5327,
+      "name": "vit_augreg",
+      "sampled_actual_image_feature_max_difference": 0.0,
+      "scope": "final_all_labeled_training_no_independent_validation",
+      "serialization_max_probability_difference": 0.0,
+      "training_history": [
+        {
+          "epoch": 1,
+          "training_examples": 5327,
+          "training_loss_online": 1.4156480900270532
+        },
+        {
+          "epoch": 2,
+          "training_examples": 5327,
+          "training_loss_online": 0.30621847236483185
+        },
+        {
+          "epoch": 3,
+          "training_examples": 5327,
+          "training_loss_online": 0.16245008893178153
+        },
+        {
+          "epoch": 4,
+          "training_examples": 5327,
+          "training_loss_online": 0.09981837607143922
+        },
+        {
+          "epoch": 5,
+          "training_examples": 5327,
+          "training_loss_online": 0.06325833001653942
+        },
+        {
+          "epoch": 6,
+          "training_examples": 5327,
+          "training_loss_online": 0.04630049377867243
+        },
+        {
+          "epoch": 7,
+          "training_examples": 5327,
+          "training_loss_online": 0.03425995808256283
+        },
+        {
+          "epoch": 8,
+          "training_examples": 5327,
+          "training_loss_online": 0.027022520294201425
+        },
+        {
+          "epoch": 9,
+          "training_examples": 5327,
+          "training_loss_online": 0.020764970861379527
+        },
+        {
+          "epoch": 10,
+          "training_examples": 5327,
+          "training_loss_online": 0.017124334664573717
+        },
+        {
+          "epoch": 11,
+          "training_examples": 5327,
+          "training_loss_online": 0.015667715643642544
+        },
+        {
+          "epoch": 12,
+          "training_examples": 5327,
+          "training_loss_online": 0.012807259260761943
+        },
+        {
+          "epoch": 13,
+          "training_examples": 5327,
+          "training_loss_online": 0.011361839892407374
+        },
+        {
+          "epoch": 14,
+          "training_examples": 5327,
+          "training_loss_online": 0.010094098404108616
+        },
+        {
+          "epoch": 15,
+          "training_examples": 5327,
+          "training_loss_online": 0.00924052985712693
+        },
+        {
+          "epoch": 16,
+          "training_examples": 5327,
+          "training_loss_online": 0.008317933159806737
+        },
+        {
+          "epoch": 17,
+          "training_examples": 5327,
+          "training_loss_online": 0.007497966889101786
+        },
+        {
+          "epoch": 18,
+          "training_examples": 5327,
+          "training_loss_online": 0.006905103637745088
+        },
+        {
+          "epoch": 19,
+          "training_examples": 5327,
+          "training_loss_online": 0.006322736006914752
+        },
+        {
+          "epoch": 20,
+          "training_examples": 5327,
+          "training_loss_online": 0.005856564515418025
+        },
+        {
+          "epoch": 21,
+          "training_examples": 5327,
+          "training_loss_online": 0.0054894708555386865
+        },
+        {
+          "epoch": 22,
+          "training_examples": 5327,
+          "training_loss_online": 0.005098873007481718
+        },
+        {
+          "epoch": 23,
+          "training_examples": 5327,
+          "training_loss_online": 0.004672533660544555
+        },
+        {
+          "epoch": 24,
+          "training_examples": 5327,
+          "training_loss_online": 0.00444700243292432
+        },
+        {
+          "epoch": 25,
+          "training_examples": 5327,
+          "training_loss_online": 0.004161116637414353
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "backend": "sklearn",
+      "checkpoint": "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\F001-E047-all-labeled-v1\\convnext384_svm\\classifier.joblib",
+      "checkpoint_sha256": "10b2d4ecbefba17700645a0ad82b357db51edb5ee25d0e7087cf453a89530f9e",
+      "fitting_rows": 5327,
+      "name": "convnext384_svm",
+      "sampled_actual_image_feature_max_difference": 1.3113021850585938e-06,
+      "scope": "final_all_labeled_training_no_independent_validation",
+      "serialization_max_probability_difference": 0.0,
+      "training_history": [],
+      "warnings": []
+    }
+  ],
+  "rule": "equal_mean_probabilities",
+  "scope": "final_all_labeled_training_no_independent_validation",
+  "source_manifest_sha256": "ac0ff0652a131c7350c6aed40ced223219f937cebd391009e0278dad0fbc665a",
+  "split_metadata": {
+    "classes": 67,
+    "config_sha256": "8ba233dbc90237ac0739c844415e12a5184d630a24e0fa5adb1e08b1a0a9e57a",
+    "images_verified_and_decoded": 6667,
+    "manifest_sha256": {
+      "classes": "4365d388c4e58d2b5c7a30ef202505f96bac0f0dc85ec3427afca7e6aeef2435",
+      "sample_submission": "80947e74df625474d9fabf95b0ba909d4603462b9dc85438b2daad86fdf4cdac",
+      "test": "63a13e8496614b5467bf2b1602ab9fbc4f8f0af088d9584faf303a2abd2bd5ee",
+      "train": "e8e744cccc840ecc1bb1444c29b2d006e9a165e321e384d0e35656a1bc6507be"
+    },
+    "seed": 42,
+    "sklearn_version": "1.9.1",
+    "split_method": "Sort training IDs; sklearn train_test_split with label stratification",
+    "split_sha256": {
+      "train_ids.csv": "c6dcdcb8ba8f26a30b44f5e15bfc912cf6b66a2e1e123cac9bb7fb8fceb24397",
+      "val_ids.csv": "bc36578c7ee062187e8aec786f7085c918b4085a18d9da7826496755a0acdb7a"
+    },
+    "test_rows": 1340,
+    "train_rows": 4261,
+    "validation_fraction": 0.2,
+    "validation_rows": 1066
+  }
+}

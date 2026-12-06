@@ -1,0 +1,51 @@
+{
+  "authorized_substitution": false,
+  "backend": "timm",
+  "documentation": "https://huggingface.co/timm/vit_base_patch16_224.augreg_in21k_ft_in1k/blob/2ec9fb3d7bb664aac471ac44582c94d18de33780/README.md",
+  "file_sha256": {
+    "README.md": "dafb8714a8f47b45e0e8fed4a0d141116b30c1d0c356a132f85ddc51cdb166ee",
+    "config.json": "ddac93fc12e3a2bbc26f311f15c8caed35e76a5d4647826471e8f4998f6b0e2d"
+  },
+  "identifier": "vit_base_patch16_224.augreg_in21k_ft_in1k",
+  "model_config": {
+    "architecture": "vit_base_patch16_224",
+    "global_pool": "token",
+    "num_classes": 1000,
+    "num_features": 768,
+    "pretrained_cfg": {
+      "classifier": "head",
+      "crop_mode": "center",
+      "crop_pct": 0.9,
+      "custom_load": true,
+      "first_conv": "patch_embed.proj",
+      "fixed_input_size": true,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "num_classes": 1000,
+      "pool_size": null,
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "tag": "augreg_in21k_ft_in1k"
+    }
+  },
+  "name": "Vision Transformer",
+  "requested_identifier": "vit_base_patch16_224.augreg_in21k_ft_in1k",
+  "reviewed_on": "2026-12-03",
+  "revision": "2ec9fb3d7bb664aac471ac44582c94d18de33780",
+  "slug": "vit",
+  "status": "approved",
+  "training_dataset": "ImageNet-21k pretraining; ImageNet-1k fine-tuning",
+  "weights_file": "model.safetensors"
+}

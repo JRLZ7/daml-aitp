@@ -1,0 +1,34 @@
+{
+  "baseline_correct": 982,
+  "correct": 976,
+  "correct_gain": -6,
+  "gate_met": false,
+  "paired": {
+    "accuracy_difference": -0.005628517823639775,
+    "corrected": 2,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.012195121951219513,
+      0.0
+    ],
+    "net_correct": -6,
+    "prediction_disagreements": 12,
+    "regressed": 8,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "selected": {
+    "changes": 45,
+    "confidence": 0.55,
+    "correct_gain": 15,
+    "fixed": 27,
+    "fold_gains": [
+      7,
+      3,
+      5
+    ],
+    "margin": 0.2,
+    "positive_folds": 3,
+    "regressed": 12
+  },
+  "val_accuracy": 0.9155722326454033,
+  "val_examples": 1066
+}

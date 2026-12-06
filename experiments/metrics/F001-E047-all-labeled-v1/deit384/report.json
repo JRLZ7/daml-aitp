@@ -1,0 +1,103 @@
+{
+  "backend": "neural",
+  "checkpoint": "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\F001-E047-all-labeled-v1\\deit384\\final.pt",
+  "checkpoint_sha256": "7e3cc4fce04e3b744b1487e10afa444caeabac3ffc9b09653949335df81bf1e2",
+  "fitting_rows": 5327,
+  "name": "deit384",
+  "sampled_actual_image_feature_max_difference": 4.76837158203125e-06,
+  "scope": "final_all_labeled_training_no_independent_validation",
+  "serialization_max_probability_difference": 0.0,
+  "training_history": [
+    {
+      "epoch": 1,
+      "training_examples": 5327,
+      "training_loss_online": 1.474273109013085
+    },
+    {
+      "epoch": 2,
+      "training_examples": 5327,
+      "training_loss_online": 0.43053300986711585
+    },
+    {
+      "epoch": 3,
+      "training_examples": 5327,
+      "training_loss_online": 0.3097896378495041
+    },
+    {
+      "epoch": 4,
+      "training_examples": 5327,
+      "training_loss_online": 0.24253729880639352
+    },
+    {
+      "epoch": 5,
+      "training_examples": 5327,
+      "training_loss_online": 0.19753786242598997
+    },
+    {
+      "epoch": 6,
+      "training_examples": 5327,
+      "training_loss_online": 0.16475085853154067
+    },
+    {
+      "epoch": 7,
+      "training_examples": 5327,
+      "training_loss_online": 0.14500229101770026
+    },
+    {
+      "epoch": 8,
+      "training_examples": 5327,
+      "training_loss_online": 0.12401199306413652
+    },
+    {
+      "epoch": 9,
+      "training_examples": 5327,
+      "training_loss_online": 0.10835571183996306
+    },
+    {
+      "epoch": 10,
+      "training_examples": 5327,
+      "training_loss_online": 0.09513993410493948
+    },
+    {
+      "epoch": 11,
+      "training_examples": 5327,
+      "training_loss_online": 0.08610380737043488
+    },
+    {
+      "epoch": 12,
+      "training_examples": 5327,
+      "training_loss_online": 0.0763612405907678
+    },
+    {
+      "epoch": 13,
+      "training_examples": 5327,
+      "training_loss_online": 0.06883243242146174
+    },
+    {
+      "epoch": 14,
+      "training_examples": 5327,
+      "training_loss_online": 0.06365827711724599
+    },
+    {
+      "epoch": 15,
+      "training_examples": 5327,
+      "training_loss_online": 0.058440501248330765
+    },
+    {
+      "epoch": 16,
+      "training_examples": 5327,
+      "training_loss_online": 0.05416544483527359
+    },
+    {
+      "epoch": 17,
+      "training_examples": 5327,
+      "training_loss_online": 0.04972562229990545
+    },
+    {
+      "epoch": 18,
+      "training_examples": 5327,
+      "training_loss_online": 0.04564242903929905
+    }
+  ],
+  "warnings": []
+}

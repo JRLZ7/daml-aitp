@@ -1,0 +1,50 @@
+[
+  {
+    "computed_images": 769,
+    "identical_square_images_reused": 297,
+    "member": "frozen_convnext_svm",
+    "view": "low"
+  },
+  {
+    "computed_images": 1066,
+    "identical_square_images_reused": 0,
+    "member": "efficientnetv2",
+    "view": "low"
+  },
+  {
+    "computed_images": 769,
+    "identical_square_images_reused": 297,
+    "member": "deit384",
+    "view": "low"
+  },
+  {
+    "computed_images": 1066,
+    "identical_square_images_reused": 0,
+    "member": "vit_augreg",
+    "view": "low"
+  },
+  {
+    "computed_images": 769,
+    "identical_square_images_reused": 297,
+    "member": "frozen_convnext_svm",
+    "view": "high"
+  },
+  {
+    "computed_images": 1066,
+    "identical_square_images_reused": 0,
+    "member": "efficientnetv2",
+    "view": "high"
+  },
+  {
+    "computed_images": 769,
+    "identical_square_images_reused": 297,
+    "member": "deit384",
+    "view": "high"
+  },
+  {
+    "computed_images": 1066,
+    "identical_square_images_reused": 0,
+    "member": "vit_augreg",
+    "view": "high"
+  }
+]

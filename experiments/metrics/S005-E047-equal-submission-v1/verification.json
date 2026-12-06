@@ -1,0 +1,33 @@
+{
+  "all_labels_allowed": true,
+  "all_model_source_data_and_test_image_hashes_unchanged": true,
+  "columns": [
+    "id",
+    "label"
+  ],
+  "completed_utc_reported_by_python": "2026-12-05T04:00:25.910223+00:00",
+  "completed_utc_reported_by_windows": "2026-12-05T04:00:21.1726638Z",
+  "csv": "submissions\\final\\E047_equal_S005.csv",
+  "csv_sha256": "0fef62b74726cacdec9288635d30020b64306d05a0a3ac8911842a47e6534712",
+  "exact_sample_order": true,
+  "fitting_performed": false,
+  "inputs_checked": 1364,
+  "new_validation_measurement": false,
+  "no_missing_values": true,
+  "prediction_disagreements_vs_S004": 15,
+  "prior_S003_S004_unchanged": true,
+  "rows": 1340,
+  "source_code_hashes_unchanged": true,
+  "source_validation_accuracy": 0.9080675422138836,
+  "source_validation_correct": 968,
+  "source_validation_examples": 1066,
+  "source_validation_run": "E047-five-model-category-v1-equal",
+  "status": "completed",
+  "temporary_idle_sleep_request_released": true,
+  "test_accuracy": null,
+  "test_accuracy_reason": "Official test labels unavailable; predictions alone cannot determine accuracy",
+  "test_id_set_matches": true,
+  "unique_ids": true,
+  "uploaded": false,
+  "wall_minutes_from_preparation": 38.253871214389804
+}

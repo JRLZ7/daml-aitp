@@ -1,0 +1,14 @@
+{
+  "csv": "submissions\\final\\E047_plus_MaxViT_XL_S009.csv",
+  "csv_sha256": "9b3c1279204a6165cc949d1ca18a33c478ccf26b4ee777a47e20ba0301f8b3bb",
+  "differing_labels_vs_prior": 15,
+  "independent_equal_vote_check_passed": true,
+  "member_probabilities_sha256": "4f398abe2f5318e6655ff588c110ca85ce3daf66b4ba6d4c73bbe6f48508758c",
+  "prior_submission_preserved": true,
+  "rows": 1340,
+  "s007_preserved": true,
+  "s008_first_six_members_exact": true,
+  "sample_order_and_labels_verified": true,
+  "test_accuracy": null,
+  "uploaded": false
+}

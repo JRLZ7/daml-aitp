@@ -1,0 +1,7 @@
+{
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E015-convnext-independent-v1\\best.pt": "2cd8dc0f3415d338b84f7085e363075831a576e0995996ea651245675c90cc16",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E028-category-voting-v1\\full-image-recheck\\verification.json": "88448a324bb5179fdbfa5ba6c6de3fea0da38630821a597dea573138e43edc20",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E028-category-voting-v1\\full-image-recheck\\weighted\\val_predictions.csv": "f174855339864be313eb3844e1599841eb7e336aa6a32f7cfb2701274d1fa9f4",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E028-category-voting-v1\\weighted\\val_predictions.csv": "82e46493d45b8a30089c044a0dcd61467b01c747640902dbd50d223d146823e1",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E031-augmented-prefix-cache-v1\\augmentation_cache.json": "24b2c70d454610393f9cb62f7126ae718e7f7f3efd41a3becfed6e6d6c87d891"
+}

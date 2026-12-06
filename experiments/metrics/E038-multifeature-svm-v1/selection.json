@@ -1,0 +1,17 @@
+{
+  "C": 1.0,
+  "candidate_index": 2,
+  "class_weight": null,
+  "converged": true,
+  "cv_accuracy": 0.8962684815770946,
+  "cv_correct": 3819,
+  "cv_examples": 4261,
+  "fold_accuracies": [
+    0.8951442646023927,
+    0.895774647887324,
+    0.897887323943662
+  ],
+  "scaling": "none",
+  "selection_scope": "fitting_only_cv",
+  "warnings": []
+}

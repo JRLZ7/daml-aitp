@@ -254,7 +254,7 @@ def run_condition(config, scope, output, device, provenance, smoke):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', type=Path, default=ROOT / 'configs/convnext_finetune.yaml')
+    parser.add_argument('--config', type=Path, default=ROOT / 'configs/convnext_augmented_finetune.yaml')
     parser.add_argument('--suite-id')
     parser.add_argument('--owner', required=True)
     parser.add_argument('--device', choices=('auto', 'cpu', 'mps', 'cuda'), default=None)

@@ -1,0 +1,45 @@
+{
+  "best_epoch": 18,
+  "checkpoint_sha256": "5c6785f89e2de6215e1544ad38ac0b196bc1c17bd508efc7dd56c3a8d331546f",
+  "correct": 946,
+  "encoder_verification": {
+    "final_sha256": "b69993a77c44971b645191e835f45c0612936ed9aeee2f6c2ef6a4668c9c6bcd",
+    "initial_sha256": "b69993a77c44971b645191e835f45c0612936ed9aeee2f6c2ef6a4668c9c6bcd",
+    "unchanged": true
+  },
+  "epochs": 30,
+  "feature_device": "cpu",
+  "feature_extraction_seconds": 2685.8818661000114,
+  "head_device": "cpu",
+  "head_training_seconds": 3.3246977000962943,
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "squash",
+      "crop_pct": 1.0,
+      "input_size": [
+        3,
+        480,
+        480
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "pretrained_sha256": "89f0067e609fbbc103098d5b033fdd093a59076fb5ecb06bcbab63d1e9ccb64b",
+  "pretrained_source": "https://huggingface.co/timm/tf_efficientnetv2_m.in21k_ft_in1k/blob/631698f40fee81ab20478c0724337f1b21c06b28/model.safetensors",
+  "train_accuracy": 0.9995306134223938,
+  "val_accuracy": 0.8874296435272045,
+  "val_examples": 1066,
+  "val_loss": 0.3964937627315521
+}

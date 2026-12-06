@@ -1,0 +1,15 @@
+{
+  "captured_at": "2026-12-04T00:02:54.740609-05:00",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "timm": "1.0.22",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "Pillow": "13.0.0"
+  },
+  "scope": "Current environment after completed ensemble fits; no package installations since E026"
+}

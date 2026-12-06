@@ -1,0 +1,12 @@
+# E020: six fixed classifiers, no additional encoder/image extraction for fitting.
+data:
+  directory: data
+  split_directory: splits
+component:
+  checkpoint: outputs/E015-convnext-independent-v1-control/best.pt
+  cache_directory: outputs/E015-convnext-independent-v1
+  cache_format: split_pooled
+seed: 42
+cpu_threads: 2
+calibration_folds: 3
+models: [linear_svm, rbf_svm, ridge, extra_trees, knn5, knn15]

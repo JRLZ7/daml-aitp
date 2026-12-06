@@ -1,0 +1,23 @@
+{
+  "csv": "submissions/final/E047_MaxViT_XL_uncertainty_S010.csv",
+  "csv_sha256": "242144a0db85a723205c7b7f729770bc692b92e4e3bac5b3a6d544dc0133f2cb",
+  "differing_labels_vs_s009": 8,
+  "increased_weight_rows": 75,
+  "rows": 1340,
+  "rule": {
+    "active": 321,
+    "changed": 24,
+    "correct_gain": 2,
+    "fold_deltas": [
+      -1,
+      2,
+      1
+    ],
+    "margin": 0.2,
+    "positive_folds": 2,
+    "weight": 0.2
+  },
+  "s009_csv_sha256": "9b3c1279204a6165cc949d1ca18a33c478ccf26b4ee777a47e20ba0301f8b3bb",
+  "test_accuracy": null,
+  "uploaded": false
+}

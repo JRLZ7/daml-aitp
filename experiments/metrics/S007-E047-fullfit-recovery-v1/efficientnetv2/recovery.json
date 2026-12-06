@@ -1,0 +1,6 @@
+{
+  "sampled_fresh_images": 8,
+  "sampled_max_feature_difference": 0.0,
+  "sha256": "217c37f0fb52080ba0ac48b1e1359176a3148ffd91d046b50ef3cb86af5d6517",
+  "source": "outputs\\S006-E047-fullfit-v1\\efficientnetv2\\test_features.pt"
+}

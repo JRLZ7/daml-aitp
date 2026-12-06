@@ -1,0 +1,10 @@
+{
+  "cpu_threads": 2,
+  "feature_rule": "concatenate_member_probabilities_drop_last_class",
+  "methods": [
+    "lda",
+    "qda"
+  ],
+  "oof_directory": "outputs\\E028-category-voting-v1",
+  "selection": "none; evaluate both fixed methods"
+}

@@ -1,0 +1,15 @@
+{
+  "candidate": "E079-swin-large-svm-v1",
+  "candidate_config": "configs/swin_large_svm.yaml",
+  "margins": [
+    null,
+    0.15
+  ],
+  "minimum_gain": 3,
+  "reference": "E062-maxvit-xl-uncertainty-v1",
+  "weights": [
+    0.1,
+    0.2,
+    0.3
+  ]
+}

@@ -71,7 +71,7 @@ the download is elsewhere. GitHub does not contain the trained weights.
 Choose a new smoke suite ID if its output directory already exists:
 
 ```bash
-python -m src.adapt --config configs/convnext_finetune.yaml --suite-id E016-spencer-smoke-v1 --owner "Spencer" --device cuda --smoke
+python -m src.adapt --config configs/convnext_augmented_finetune.yaml --suite-id E016-spencer-smoke-v1 --owner "Spencer" --device cuda --smoke
 ```
 
 The smoke test caps its microbatch at 2 and accumulation at 2. It checks code
@@ -91,7 +91,7 @@ experiments/notes/E016-spencer-cuda-v1.md; update actual ownership, parent sourc
 GPU and settings before running. Commit the source/config/note first. Then:
 
 ```bash
-python -m src.adapt --config configs/convnext_finetune.yaml --suite-id E016-spencer-cuda-v1 --owner "Spencer" --device cuda
+python -m src.adapt --config configs/convnext_augmented_finetune.yaml --suite-id E016-spencer-cuda-v1 --owner "Spencer" --device cuda
 ```
 
 The default treatment is full-network adaptation; the head-only control runs

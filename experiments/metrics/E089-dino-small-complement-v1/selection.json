@@ -1,0 +1,137 @@
+{
+  "candidates": [
+    {
+      "changed": 45,
+      "correct_gain": 4,
+      "fixed": 23,
+      "fold_gains": [
+        3,
+        -4,
+        5
+      ],
+      "index": 7,
+      "positive_folds": 2,
+      "regressed": 19,
+      "replace": 3
+    },
+    {
+      "changed": 67,
+      "correct_gain": 1,
+      "fixed": 31,
+      "fold_gains": [
+        3,
+        -7,
+        5
+      ],
+      "index": 6,
+      "positive_folds": 2,
+      "regressed": 30,
+      "replace": 2
+    },
+    {
+      "changed": 55,
+      "correct_gain": -1,
+      "fixed": 23,
+      "fold_gains": [
+        2,
+        -4,
+        1
+      ],
+      "index": 4,
+      "margin": 0.15,
+      "positive_folds": 2,
+      "regressed": 24,
+      "weight": 0.2
+    },
+    {
+      "changed": 29,
+      "correct_gain": -2,
+      "fixed": 12,
+      "fold_gains": [
+        0,
+        -1,
+        -1
+      ],
+      "index": 0,
+      "margin": null,
+      "positive_folds": 0,
+      "regressed": 14,
+      "weight": 0.1
+    },
+    {
+      "changed": 29,
+      "correct_gain": -2,
+      "fixed": 12,
+      "fold_gains": [
+        0,
+        -1,
+        -1
+      ],
+      "index": 3,
+      "margin": 0.15,
+      "positive_folds": 0,
+      "regressed": 14,
+      "weight": 0.1
+    },
+    {
+      "changed": 58,
+      "correct_gain": -2,
+      "fixed": 24,
+      "fold_gains": [
+        1,
+        -4,
+        1
+      ],
+      "index": 1,
+      "margin": null,
+      "positive_folds": 2,
+      "regressed": 26,
+      "weight": 0.2
+    },
+    {
+      "changed": 75,
+      "correct_gain": -9,
+      "fixed": 26,
+      "fold_gains": [
+        0,
+        -9,
+        0
+      ],
+      "index": 5,
+      "margin": 0.15,
+      "positive_folds": 0,
+      "regressed": 35,
+      "weight": 0.3
+    },
+    {
+      "changed": 100,
+      "correct_gain": -17,
+      "fixed": 34,
+      "fold_gains": [
+        -2,
+        -15,
+        0
+      ],
+      "index": 2,
+      "margin": null,
+      "positive_folds": 0,
+      "regressed": 51,
+      "weight": 0.3
+    }
+  ],
+  "dino_standalone_correct": 3392,
+  "selected": {
+    "changed": 45,
+    "correct_gain": 4,
+    "fixed": 23,
+    "fold_gains": [
+      3,
+      -4,
+      5
+    ],
+    "index": 7,
+    "positive_folds": 2,
+    "regressed": 19,
+    "replace": 3
+  }
+}

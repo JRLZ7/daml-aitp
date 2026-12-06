@@ -1,0 +1,21 @@
+{
+  "correct": 940,
+  "corrected": 26,
+  "log_loss": 0.34872902082667706,
+  "members": [
+    {
+      "correct": 947,
+      "path": "outputs\\E015-convnext-independent-v1-control\\val_predictions.csv",
+      "sha256": "22f0df76e6def21eccbcbf7017b6b317c0e1b5dc44d065b044fbd3ca1a56ff6d"
+    },
+    {
+      "correct": 924,
+      "path": "outputs\\E017-deit3-independent-v1\\val_predictions.csv",
+      "sha256": "caf5dfa07474cc2ce230d24c7eaded3f3aa5db6f48ca7e66905978315570c137"
+    }
+  ],
+  "reference_correct": 947,
+  "regressed": 33,
+  "val_accuracy": 0.8818011257035647,
+  "val_examples": 1066
+}

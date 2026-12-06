@@ -1,0 +1,29 @@
+{
+  "all_member_labels_match": true,
+  "both_ensemble_labels_match": true,
+  "manifest_sha256": "ac0ff0652a131c7350c6aed40ced223219f937cebd391009e0278dad0fbc665a",
+  "member_max_probability_differences": [
+    4.2992914150996597e-07,
+    3.101112365788694e-07,
+    1.009785003669439e-06,
+    2.8558296203406996e-06,
+    0.0
+  ],
+  "member_probabilities_sha256": "f3571a19fe17e015cb13c0a658e2ae533060ba8e0c0191bf17409bfbafe221a8",
+  "reused_verified_source_sha256": {
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E017-deit3-independent-v1\\best.pt": "4e24400d91ea89a0e3fd4e2a6f60b26d69968baba9f4d1d03926c6a68a953769",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E020-classifier-screen-v1\\best_bundle.joblib": "25e9edd5baf099d94f75c54a78757f8c49ed21159a3ca885d519894a183e1bfe",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E022-architecture-screen-v1-efficientnetv2\\best.pt": "5c6785f89e2de6215e1544ad38ac0b196bc1c17bd508efc7dd56c3a8d331546f",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E023-architecture-completion-v1-vit\\best.pt": "da32066e6cbac9cc35ac466c9d913c8120230398b703e46bb27edaa4d33e9b05",
+    "outputs\\E037-four-model-category-v1\\full-image-recheck\\member_probabilities.npz": "4d0b2ee36e1c84e48861ecffa1e1c9da67fd67322d38594d6c25f5fad68f3865",
+    "outputs\\E037-four-model-category-v1\\full-image-recheck\\verification.json": "e61b6cd96ec50d580ddd7ff9ae8228258fcaa9ad963fac254da10624096bfb4e",
+    "outputs\\E037-four-model-category-v1\\manifest.json": "cae23f4f4ba5479c16e9742174c0e832a07ceb8c52ce45f68789d23a76bc45f9",
+    "outputs\\E037-four-model-category-v1\\weights.json": "f70e327e5c3b6f00270aac5848b5e8c82288a4eaf15ca8a7a86d4b5fe6370400",
+    "outputs\\E046-convnext384-svm-v1\\best_bundle.joblib": "112497d2a50e419a366d03ed2fd12017f5bf08b691324eafe20902eafe776a99",
+    "outputs\\E046-convnext384-svm-v1\\full-image-recheck\\val_predictions.csv": "0c4e54250e8cae96d3c35fee63ec2d82512bf30c304c7c93f7f5c21028088169",
+    "outputs\\E046-convnext384-svm-v1\\full-image-recheck\\verification.json": "403a1f6c24765d5c6dd0980c9ef5d4e9f7713946ed3d131c5d2c276f271697d0",
+    "outputs\\E046-convnext384-svm-v1\\metrics.json": "0f0a75897d0ac24413fdb410b887e192a07088608bb2a946bb2a7136806d7dd3"
+  },
+  "scope": "Reused unchanged actual-image-verified member outputs",
+  "weights_sha256": "1d82cb55e38ae4b8961cd34e65414341ebf87e2b20269e67b20437907a58b471"
+}

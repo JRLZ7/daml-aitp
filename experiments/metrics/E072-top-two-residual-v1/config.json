@@ -1,0 +1,15 @@
+{
+  "fitting_margin": 0.3,
+  "margins": [
+    0.05,
+    0.1,
+    0.15
+  ],
+  "minimum_validation_gain": 3,
+  "penalties": [
+    0.05,
+    0.2,
+    1.0
+  ],
+  "reference": "E062-maxvit-xl-uncertainty-v1"
+}

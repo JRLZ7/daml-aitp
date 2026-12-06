@@ -1,0 +1,5 @@
+{
+  "completed_members": 2,
+  "phase": "failed",
+  "reason": "Process/controller disappeared during tool runtime replacement; no final CSV or completed proof. Exact external termination cause not established."
+}

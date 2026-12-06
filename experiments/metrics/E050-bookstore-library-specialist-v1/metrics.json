@@ -1,0 +1,92 @@
+{
+  "checkpoint_sha256": "62dddf84663fa8af0118c10815715a9d7b671912b946e12418a78c29c35c5783",
+  "correct": 969,
+  "fitting_oof": {
+    "changed": 4,
+    "changed_other_true_class": 0,
+    "correct_after": 3828,
+    "correct_before": 3830,
+    "corrected": 1,
+    "examples": 4261,
+    "net": -2,
+    "regressed": 3,
+    "routed": 76,
+    "routed_other_true_class": 2
+  },
+  "folds": [
+    {
+      "changed": 0,
+      "changed_other_true_class": 0,
+      "correct_after": 1281,
+      "correct_before": 1281,
+      "corrected": 0,
+      "examples": 1421,
+      "fold": 0,
+      "net": 0,
+      "pair_training_rows": 84,
+      "regressed": 0,
+      "routed": 26,
+      "routed_other_true_class": 1
+    },
+    {
+      "changed": 2,
+      "changed_other_true_class": 0,
+      "correct_after": 1270,
+      "correct_before": 1270,
+      "corrected": 1,
+      "examples": 1420,
+      "fold": 1,
+      "net": 0,
+      "pair_training_rows": 84,
+      "regressed": 1,
+      "routed": 25,
+      "routed_other_true_class": 0
+    },
+    {
+      "changed": 2,
+      "changed_other_true_class": 0,
+      "correct_after": 1277,
+      "correct_before": 1279,
+      "corrected": 0,
+      "examples": 1420,
+      "fold": 2,
+      "net": -2,
+      "pair_training_rows": 84,
+      "regressed": 2,
+      "routed": 25,
+      "routed_other_true_class": 1
+    }
+  ],
+  "pair": [
+    "bookstore",
+    "library"
+  ],
+  "pair_training_rows": 126,
+  "paired_vs_e047": {
+    "accuracy_difference": 0.0009380863039399625,
+    "corrected": 3,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.0028142589118198874,
+      0.004690431519699813
+    ],
+    "net_correct": 1,
+    "prediction_disagreements": 5,
+    "regressed": 2,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "reload_exact": true,
+  "val_accuracy": 0.9090056285178236,
+  "val_examples": 1066,
+  "validation": {
+    "changed": 5,
+    "changed_other_true_class": 0,
+    "correct_after": 969,
+    "correct_before": 968,
+    "corrected": 3,
+    "examples": 1066,
+    "net": 1,
+    "regressed": 2,
+    "routed": 17,
+    "routed_other_true_class": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "all_member_labels_match": true,
+  "both_ensemble_labels_match": true,
+  "manifest_sha256": "cae23f4f4ba5479c16e9742174c0e832a07ceb8c52ce45f68789d23a76bc45f9",
+  "member_max_probability_differences": [
+    4.2992914150996597e-07,
+    3.101112365788694e-07,
+    1.009785003669439e-06,
+    2.8558296203406996e-06
+  ],
+  "member_probabilities_sha256": "4d0b2ee36e1c84e48861ecffa1e1c9da67fd67322d38594d6c25f5fad68f3865",
+  "weights_sha256": "f70e327e5c3b6f00270aac5848b5e8c82288a4eaf15ca8a7a86d4b5fe6370400"
+}

@@ -1,0 +1,43 @@
+{
+  "baseline_correct": 982,
+  "correct": 983,
+  "correct_gain": 1,
+  "gate_met": false,
+  "paired": {
+    "accuracy_difference": 0.0009380863039399625,
+    "corrected": 1,
+    "descriptive_paired_bootstrap_95pct": [
+      0.0,
+      0.0028142589118198874
+    ],
+    "net_correct": 1,
+    "prediction_disagreements": 2,
+    "regressed": 0,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "routed": 41,
+  "selected": [
+    {
+      "changed": 5,
+      "correct_gain": 5,
+      "fixed": 5,
+      "fold_gains": [
+        1,
+        3,
+        1
+      ],
+      "labels": [
+        "auditorium",
+        "concert_hall",
+        "movietheater"
+      ],
+      "margin": null,
+      "positive_folds": 3,
+      "regressed": 0,
+      "routed": 161,
+      "weight": 0.75
+    }
+  ],
+  "val_accuracy": 0.9221388367729831,
+  "val_examples": 1066
+}

@@ -1,0 +1,121 @@
+{
+  "candidates": [
+    {
+      "blend": 0.2,
+      "changed": 3,
+      "correct_gain": 2,
+      "fixed": 2,
+      "fold_gains": [
+        0,
+        1,
+        1
+      ],
+      "index": 3,
+      "positive_folds": 2,
+      "power": 0.5,
+      "regressed": 0
+    },
+    {
+      "blend": 0.35,
+      "changed": 4,
+      "correct_gain": 1,
+      "fixed": 2,
+      "fold_gains": [
+        0,
+        0,
+        1
+      ],
+      "index": 4,
+      "positive_folds": 1,
+      "power": 0.5,
+      "regressed": 1
+    },
+    {
+      "changed": 0,
+      "correct_gain": 0,
+      "fixed": 0,
+      "fold_gains": [
+        0,
+        0,
+        0
+      ],
+      "index": 2,
+      "penalty": 20,
+      "positive_folds": 0,
+      "regressed": 0
+    },
+    {
+      "changed": 9,
+      "correct_gain": 0,
+      "fixed": 4,
+      "fold_gains": [
+        1,
+        1,
+        -2
+      ],
+      "index": 0,
+      "penalty": 1,
+      "positive_folds": 2,
+      "regressed": 4
+    },
+    {
+      "changed": 1,
+      "correct_gain": -1,
+      "fixed": 0,
+      "fold_gains": [
+        0,
+        0,
+        -1
+      ],
+      "index": 1,
+      "penalty": 5,
+      "positive_folds": 0,
+      "regressed": 1
+    },
+    {
+      "blend": 0.2,
+      "changed": 5,
+      "correct_gain": -4,
+      "fixed": 0,
+      "fold_gains": [
+        -1,
+        -1,
+        -2
+      ],
+      "index": 5,
+      "positive_folds": 0,
+      "power": 2.0,
+      "regressed": 4
+    },
+    {
+      "blend": 0.35,
+      "changed": 5,
+      "correct_gain": -4,
+      "fixed": 0,
+      "fold_gains": [
+        -1,
+        -1,
+        -2
+      ],
+      "index": 6,
+      "positive_folds": 0,
+      "power": 2.0,
+      "regressed": 4
+    }
+  ],
+  "selected": {
+    "blend": 0.2,
+    "changed": 3,
+    "correct_gain": 2,
+    "fixed": 2,
+    "fold_gains": [
+      0,
+      1,
+      1
+    ],
+    "index": 3,
+    "positive_folds": 2,
+    "power": 0.5,
+    "regressed": 0
+  }
+}

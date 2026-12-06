@@ -1,0 +1,8 @@
+{
+  "correct": 968,
+  "new_validation_measurement": false,
+  "run": "E047-five-model-category-v1-equal",
+  "test_accuracy": null,
+  "val_accuracy": 0.9080675422138836,
+  "val_examples": 1066
+}

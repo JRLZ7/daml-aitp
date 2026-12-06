@@ -1,0 +1,27 @@
+{
+  "all_ids_targets_classes_match": true,
+  "all_validation_labels_match": true,
+  "manifest_sha256": "92d47d3985c10ab42ffdb364c3707c8c82ad06ad8720f3c7ac4f6e76225d77a3",
+  "max_probability_difference": 3.305145855891922e-07,
+  "scope": "Reloaded calibration on hashed actual image outputs from identical frozen members",
+  "source_input_sha256": {
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E017-deit3-independent-v1\\best.pt": "4e24400d91ea89a0e3fd4e2a6f60b26d69968baba9f4d1d03926c6a68a953769",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E017-deit3-independent-v1\\val_predictions.csv": "caf5dfa07474cc2ce230d24c7eaded3f3aa5db6f48ca7e66905978315570c137",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E020-classifier-screen-v1\\E020-classifier-screen-v1-linear_svm\\val_predictions.csv": "481c1a7fb723b4851c9c380e316ca5ae25dd1db0e989243f7d6f8aa757c02610",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E020-classifier-screen-v1\\best_bundle.joblib": "25e9edd5baf099d94f75c54a78757f8c49ed21159a3ca885d519894a183e1bfe",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E022-architecture-screen-v1-efficientnetv2\\best.pt": "5c6785f89e2de6215e1544ad38ac0b196bc1c17bd508efc7dd56c3a8d331546f",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E022-architecture-screen-v1-efficientnetv2\\val_predictions.csv": "d5d258ab0cc9fab93569bf8169f4dd66576c6e86708d9cdb5b8deda8885b0333",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E023-architecture-completion-v1-vit\\best.pt": "da32066e6cbac9cc35ac466c9d913c8120230398b703e46bb27edaa4d33e9b05",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E023-architecture-completion-v1-vit\\val_predictions.csv": "686f0aa69c9b6b8ff5af7e58a764a043d0009198eafb12c8260f2a233822265b",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\deit384_fitting_oof_predictions.csv": "59903888aa4a807a1d16409fbc4a27753003b5ac12ae9e554710347c0ea17b49",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\efficientnetv2_fitting_oof_predictions.csv": "49d1aa3150124e35993c724e8a330ecddc8449904bbae6215936cd912c32517b",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\fitting_oof_folds.json": "19e932e5cd8bf3556e2d1e7a80ad475c7c05237c863fa9fdefe3b7402c373e59",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\frozen_convnext_svm_fitting_oof_predictions.csv": "31076afe165c4a6f426685eeedf09296244859ffe46440c6427102404729abb7",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\full-image-recheck\\member_probabilities.npz": "4d0b2ee36e1c84e48861ecffa1e1c9da67fd67322d38594d6c25f5fad68f3865",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\full-image-recheck\\verification.json": "e61b6cd96ec50d580ddd7ff9ae8228258fcaa9ad963fac254da10624096bfb4e",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\manifest.json": "cae23f4f4ba5479c16e9742174c0e832a07ceb8c52ce45f68789d23a76bc45f9",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\vit_augreg_fitting_oof_predictions.csv": "a6a9234ce3deb0b9785aa3e9ad76cb9371a3c8a445f112891bbe691fa3b5afa2",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\weights.json": "f70e327e5c3b6f00270aac5848b5e8c82288a4eaf15ca8a7a86d4b5fe6370400",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E041-temperature-voting-v1\\calibration.json": "38c91eb85c81e147669c43d41f22669a5345166762bb4c5896e0072ef589bb3a"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "all_classifier_reloads_match": true,
+  "all_members_refitted": true,
+  "independent_validation_accuracy": null,
+  "manifest_sha256": "e9ca00dca68a634c845d9e95d08ac607d28b73c33698f755421eea0de37c7c05",
+  "sampled_image_feature_checks_passed": true,
+  "scope": "final_all_labeled_training_no_independent_validation",
+  "source_inputs_and_S005_unchanged": true
+}

@@ -1,0 +1,75 @@
+{
+  "checkpoint_filter": "none",
+  "documentation": "https://huggingface.co/timm/convnext_base.fb_in22k_ft_in1k_384/blob/2b2698d86523262ca8065d0957c7f80d963bb43f/README.md",
+  "file_sha256": {
+    "README.md": "402776a2dfa17b9dd416ab9a9fe4aa14496a551a0f0f93d1dfb70eca9f41e13a",
+    "config.json": "ba572efafc631c04aa8abff34c5824e52247916fa8bd93a6d138726358139227",
+    "model.safetensors": "bc0cfafc7d7755e8271f51343c4374725bf6409c0434e64028a863c4aca7d9fe"
+  },
+  "identifier": "convnext_base.fb_in22k_ft_in1k_384",
+  "model_config": {
+    "architecture": "convnext_base",
+    "num_classes": 1000,
+    "num_features": 1024,
+    "pretrained_cfg": {
+      "classifier": "head.fc",
+      "crop_mode": "squash",
+      "crop_pct": 1.0,
+      "custom_load": false,
+      "first_conv": "stem.0",
+      "fixed_input_size": false,
+      "input_size": [
+        3,
+        384,
+        384
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "num_classes": 1000,
+      "pool_size": [
+        12,
+        12
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tag": "fb_in22k_ft_in1k_384"
+    }
+  },
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "squash",
+      "crop_pct": 1.0,
+      "input_size": [
+        3,
+        384,
+        384
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "revision": "2b2698d86523262ca8065d0957c7f80d963bb43f",
+  "sha256": "bc0cfafc7d7755e8271f51343c4374725bf6409c0434e64028a863c4aca7d9fe",
+  "timm_version": "1.0.22",
+  "training_dataset": "ImageNet-22k pretraining; ImageNet-1k fine-tuning",
+  "transforms": "Compose(\n    Resize(size=(384, 384), interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=[384, 384])\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+  "url": "https://huggingface.co/timm/convnext_base.fb_in22k_ft_in1k_384/blob/2b2698d86523262ca8065d0957c7f80d963bb43f/model.safetensors"
+}

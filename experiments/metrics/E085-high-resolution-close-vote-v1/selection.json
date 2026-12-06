@@ -1,0 +1,65 @@
+{
+  "candidates": [
+    {
+      "blend": 0.25,
+      "changed": 0,
+      "correct_gain": 0,
+      "fixed": 0,
+      "fold_gains": [
+        0,
+        0,
+        0
+      ],
+      "margin": 0.05,
+      "positive_folds": 0,
+      "regressed": 0,
+      "routed": 17
+    },
+    {
+      "blend": 0.5,
+      "changed": 0,
+      "correct_gain": 0,
+      "fixed": 0,
+      "fold_gains": [
+        0,
+        0,
+        0
+      ],
+      "margin": 0.05,
+      "positive_folds": 0,
+      "regressed": 0,
+      "routed": 17
+    },
+    {
+      "blend": 0.25,
+      "changed": 0,
+      "correct_gain": 0,
+      "fixed": 0,
+      "fold_gains": [
+        0,
+        0,
+        0
+      ],
+      "margin": 0.15,
+      "positive_folds": 0,
+      "regressed": 0,
+      "routed": 37
+    },
+    {
+      "blend": 0.5,
+      "changed": 0,
+      "correct_gain": 0,
+      "fixed": 0,
+      "fold_gains": [
+        0,
+        0,
+        0
+      ],
+      "margin": 0.15,
+      "positive_folds": 0,
+      "regressed": 0,
+      "routed": 37
+    }
+  ],
+  "selected": null
+}

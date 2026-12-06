@@ -1,0 +1,69 @@
+{
+  "candidates": [
+    {
+      "C": 4.0,
+      "changed": 10,
+      "correct_gain": -3,
+      "fixed": 3,
+      "fold_gains": [
+        0,
+        0,
+        -3
+      ],
+      "member_index": 5,
+      "order": 1,
+      "positive_folds": 0,
+      "regressed": 6,
+      "source": "E052-convnextv2-large-svm-v1"
+    },
+    {
+      "C": 0.25,
+      "changed": 17,
+      "correct_gain": -3,
+      "fixed": 7,
+      "fold_gains": [
+        1,
+        2,
+        -6
+      ],
+      "member_index": 6,
+      "order": 2,
+      "positive_folds": 2,
+      "regressed": 10,
+      "source": "E060-maxvit-xl-svm-v1"
+    },
+    {
+      "C": 0.25,
+      "changed": 12,
+      "correct_gain": -5,
+      "fixed": 2,
+      "fold_gains": [
+        -1,
+        -2,
+        -2
+      ],
+      "member_index": 5,
+      "order": 0,
+      "positive_folds": 0,
+      "regressed": 7,
+      "source": "E052-convnextv2-large-svm-v1"
+    },
+    {
+      "C": 4.0,
+      "changed": 22,
+      "correct_gain": -8,
+      "fixed": 4,
+      "fold_gains": [
+        -2,
+        -5,
+        -1
+      ],
+      "member_index": 6,
+      "order": 3,
+      "positive_folds": 0,
+      "regressed": 12,
+      "source": "E060-maxvit-xl-svm-v1"
+    }
+  ],
+  "selected": null
+}

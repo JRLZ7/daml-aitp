@@ -1,0 +1,72 @@
+[
+  {
+    "TimeCreated": "2026-12-04T22:06:03.6251086-05:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+  },
+  {
+    "TimeCreated": "2026-12-04T18:12:07.8095279-05:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+  },
+  {
+    "TimeCreated": "2026-12-04T18:10:42.8497898-05:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Lid."
+  },
+  {
+    "TimeCreated": "2026-12-04T18:10:37.5647062-05:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "TimeCreated": "2026-12-04T18:10:37.563045-05:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: 16777220."
+  },
+  {
+    "TimeCreated": "2026-12-04T18:10:36.3450621-05:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Lid."
+  },
+  {
+    "TimeCreated": "2026-12-04T17:22:12.3309959-05:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+  },
+  {
+    "TimeCreated": "2026-12-04T17:09:51.1390307-05:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+  },
+  {
+    "TimeCreated": "2026-12-04T14:58:44.7132807-05:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Input Touchpad."
+  },
+  {
+    "TimeCreated": "2026-12-04T14:58:42.8006147-05:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+  },
+  {
+    "TimeCreated": "2026-12-04T13:20:43.0744622-05:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Lid."
+  },
+  {
+    "TimeCreated": "2026-12-04T13:05:34.4482948-05:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Lid."
+  },
+  {
+    "TimeCreated": "2026-12-04T12:39:57.3247026-05:00",
+    "Id": 507,
+    "Message": "The system is exiting Modern Standby \r\n\r\nReason: Lid."
+  },
+  {
+    "TimeCreated": "2026-12-04T12:21:35.600756-05:00",
+    "Id": 506,
+    "Message": "The system is entering Modern Standby \r\n\r\nReason: Lid."
+  }
+]

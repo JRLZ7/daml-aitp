@@ -1,0 +1,11 @@
+{
+  "all_cached_scene_head_labels_match": true,
+  "encoder_checkpoint_sha256": "2cd8dc0f3415d338b84f7085e363075831a576e0995996ea651245675c90cc16",
+  "feature_cache_sha256": "05de456e8d35ce0b0599837ebe190dbcf3d0a8cc4d323e29dc232335872048d0",
+  "fitting_examples": 4261,
+  "frozen_prefix_matches": true,
+  "max_probability_difference": 1.1282247924793154e-06,
+  "sampled_full_image_prefixes_match": true,
+  "scope": "Feature extraction and parity only; no new trained-model accuracy claim",
+  "validation_examples": 1066
+}

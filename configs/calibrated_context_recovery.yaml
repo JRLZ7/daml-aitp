@@ -1,0 +1,10 @@
+data_directory: data
+split_directory: splits
+cpu_threads: 1
+base_manifest: outputs/E037-four-model-category-v1/manifest.json
+center_probabilities: outputs/E037-four-model-category-v1/full-image-recheck/member_probabilities.npz
+center_verification: outputs/E037-four-model-category-v1/full-image-recheck/verification.json
+calibration_directory: outputs/E041-temperature-voting-v1
+context_directory: outputs/E043-context-recovery-v1
+reference_predictions: outputs/E040-context-crop-ensemble-v1/weighted/val_predictions.csv
+reference_run: E040-context-crop-ensemble-v1-weighted

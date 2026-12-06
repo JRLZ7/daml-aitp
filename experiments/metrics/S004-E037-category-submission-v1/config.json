@@ -1,0 +1,10 @@
+{
+  "batch_size": 8,
+  "cpu_threads": 6,
+  "data_directory": "data",
+  "mode": "weighted",
+  "new_training": false,
+  "new_validation_measurement": false,
+  "output": "submissions\\final\\E037_category_weighted_S004.csv",
+  "source_manifest": "outputs\\E037-four-model-category-v1\\manifest.json"
+}

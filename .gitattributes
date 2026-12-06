@@ -1,0 +1,3 @@
+# These committed files are verified byte-for-byte against split metadata.
+splits/train_ids.csv text eol=lf
+splits/val_ids.csv text eol=lf

@@ -1,38 +1,26 @@
-experiment:
-  suite_id: E016-convnext-augmented-v1
-  decision_id: D-E016
-  reference_run: E013-convnext-frozen-v1
-  hypothesis: Augmented regularized encoder adaptation improves over matched head-only
-    adaptation
-  source_checkpoint: outputs/E013-convnext-frozen-v1/best.pt
-  source_checkpoint_sha256: ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7
-data:
-  directory: data/raw
-  split_directory: splits
-training:
+# E015: independently reproduce a frozen head, then adapt only the final stage.
+project:
   seed: 42
-  device: auto
-  scope: full
-  epochs: 5
+data:
+  directory: data
+  split_directory: splits
   batch_size: 8
-  accumulation_steps: 4
+  num_workers: 0
+model:
+  architecture: convnext_base
+  pretrained_weights: convnext_base.fb_in22k_ft_in1k
+  preprocessing: timm_published_eval
+training:
+  device: auto
   cpu_threads: 4
-  head_lr: 0.0001
-  backbone_lr: 2.0e-05
+  warmup_epochs: 30
+  warmup_learning_rate: 0.001
+  warmup_weight_decay: 0.0001
+  head_batch_size: 128
+  epochs: 10
+  encoder_learning_rate: 0.00001
+  head_learning_rate: 0.0001
   weight_decay: 0.01
-  label_smoothing: 0.1
-  gradient_clip: 1.0
-  cuda_amp: true
-augmentation:
-  scale:
-  - 0.7
-  - 1.0
-  ratio:
-  - 0.8
-  - 1.25
-  horizontal_flip: 0.5
-  color_jitter:
-    brightness: 0.15
-    contrast: 0.15
-    saturation: 0.1
-    hue: 0.02
+experiment:
+  decision_id: D-E015
+  reference_run: E013-convnext-frozen-v1

@@ -8,7 +8,7 @@ the workflow; no GPU training contribution is assigned until someone executes it
 ## Fixed comparison
 
 Start both conditions independently from the same pinned E013 ConvNeXt-Base
-checkpoint (SHA256 in configs/convnext_finetune.yaml). It used ImageNet-22k ->
+checkpoint (SHA256 in configs/convnext_augmented_finetune.yaml). It used ImageNet-22k ->
 ImageNet-1k author weights, then a fitted 67-class head. No external scene data.
 Use the committed 4,261 fitting/1,066 validation split and classes.csv order.
 Parent reference: 947/1066 (88.84%) local validation. Jason reports Kaggle public

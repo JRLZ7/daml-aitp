@@ -1,0 +1,103 @@
+{
+  "candidates": [
+    {
+      "changes": 45,
+      "confidence": 0.55,
+      "correct_gain": 15,
+      "fixed": 27,
+      "fold_gains": [
+        7,
+        3,
+        5
+      ],
+      "margin": 0.2,
+      "positive_folds": 3,
+      "regressed": 12
+    },
+    {
+      "changes": 30,
+      "confidence": 0.55,
+      "correct_gain": 10,
+      "fixed": 19,
+      "fold_gains": [
+        4,
+        5,
+        1
+      ],
+      "margin": 0.1,
+      "positive_folds": 3,
+      "regressed": 9
+    },
+    {
+      "changes": 15,
+      "confidence": 0.65,
+      "correct_gain": 8,
+      "fixed": 10,
+      "fold_gains": [
+        1,
+        4,
+        3
+      ],
+      "margin": 0.2,
+      "positive_folds": 3,
+      "regressed": 2
+    },
+    {
+      "changes": 8,
+      "confidence": 0.65,
+      "correct_gain": 6,
+      "fixed": 7,
+      "fold_gains": [
+        1,
+        4,
+        1
+      ],
+      "margin": 0.1,
+      "positive_folds": 3,
+      "regressed": 1
+    },
+    {
+      "changes": 17,
+      "confidence": 0.55,
+      "correct_gain": 4,
+      "fixed": 10,
+      "fold_gains": [
+        2,
+        1,
+        1
+      ],
+      "margin": 0.05,
+      "positive_folds": 3,
+      "regressed": 6
+    },
+    {
+      "changes": 4,
+      "confidence": 0.65,
+      "correct_gain": 2,
+      "fixed": 3,
+      "fold_gains": [
+        0,
+        1,
+        1
+      ],
+      "margin": 0.05,
+      "positive_folds": 2,
+      "regressed": 1
+    }
+  ],
+  "kernel_agreement_rows": 75,
+  "selected": {
+    "changes": 45,
+    "confidence": 0.55,
+    "correct_gain": 15,
+    "fixed": 27,
+    "fold_gains": [
+      7,
+      3,
+      5
+    ],
+    "margin": 0.2,
+    "positive_folds": 3,
+    "regressed": 12
+  }
+}

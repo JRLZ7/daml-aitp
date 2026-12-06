@@ -1,0 +1,208 @@
+{
+  "baseline_folds": [
+    1288,
+    1294,
+    1297
+  ],
+  "candidates": [
+    {
+      "changed": 48,
+      "correct_gain": 12,
+      "fixed": 28,
+      "fold_gains": [
+        2,
+        8,
+        2
+      ],
+      "positive_folds": 3,
+      "recipe": {
+        "alpha": 0.1,
+        "blocks": 3,
+        "gamma": 2.0,
+        "kernel": "rbf"
+      },
+      "recipe_index": 2,
+      "regressed": 16,
+      "weight": 0.3
+    },
+    {
+      "changed": 32,
+      "correct_gain": 8,
+      "fixed": 19,
+      "fold_gains": [
+        2,
+        5,
+        1
+      ],
+      "positive_folds": 3,
+      "recipe": {
+        "alpha": 0.1,
+        "blocks": 3,
+        "gamma": 2.0,
+        "kernel": "rbf"
+      },
+      "recipe_index": 2,
+      "regressed": 11,
+      "weight": 0.2
+    },
+    {
+      "changed": 34,
+      "correct_gain": 6,
+      "fixed": 18,
+      "fold_gains": [
+        2,
+        3,
+        1
+      ],
+      "positive_folds": 3,
+      "recipe": {
+        "alpha": 1.0,
+        "blocks": 3,
+        "kernel": "linear"
+      },
+      "recipe_index": 1,
+      "regressed": 12,
+      "weight": 0.2
+    },
+    {
+      "changed": 16,
+      "correct_gain": 5,
+      "fixed": 10,
+      "fold_gains": [
+        2,
+        4,
+        -1
+      ],
+      "positive_folds": 2,
+      "recipe": {
+        "alpha": 0.1,
+        "blocks": 3,
+        "gamma": 2.0,
+        "kernel": "rbf"
+      },
+      "recipe_index": 2,
+      "regressed": 5,
+      "weight": 0.1
+    },
+    {
+      "changed": 38,
+      "correct_gain": 2,
+      "fixed": 18,
+      "fold_gains": [
+        1,
+        3,
+        -2
+      ],
+      "positive_folds": 2,
+      "recipe": {
+        "alpha": 1.0,
+        "blocks": 2,
+        "kernel": "linear"
+      },
+      "recipe_index": 0,
+      "regressed": 16,
+      "weight": 0.2
+    },
+    {
+      "changed": 17,
+      "correct_gain": 0,
+      "fixed": 8,
+      "fold_gains": [
+        2,
+        0,
+        -2
+      ],
+      "positive_folds": 1,
+      "recipe": {
+        "alpha": 1.0,
+        "blocks": 3,
+        "kernel": "linear"
+      },
+      "recipe_index": 1,
+      "regressed": 8,
+      "weight": 0.1
+    },
+    {
+      "changed": 15,
+      "correct_gain": -3,
+      "fixed": 6,
+      "fold_gains": [
+        0,
+        0,
+        -3
+      ],
+      "positive_folds": 0,
+      "recipe": {
+        "alpha": 1.0,
+        "blocks": 2,
+        "kernel": "linear"
+      },
+      "recipe_index": 0,
+      "regressed": 9,
+      "weight": 0.1
+    },
+    {
+      "changed": 67,
+      "correct_gain": -3,
+      "fixed": 29,
+      "fold_gains": [
+        0,
+        1,
+        -4
+      ],
+      "positive_folds": 1,
+      "recipe": {
+        "alpha": 1.0,
+        "blocks": 2,
+        "kernel": "linear"
+      },
+      "recipe_index": 0,
+      "regressed": 32,
+      "weight": 0.3
+    },
+    {
+      "changed": 55,
+      "correct_gain": -4,
+      "fixed": 22,
+      "fold_gains": [
+        1,
+        -2,
+        -3
+      ],
+      "positive_folds": 1,
+      "recipe": {
+        "alpha": 1.0,
+        "blocks": 3,
+        "kernel": "linear"
+      },
+      "recipe_index": 1,
+      "regressed": 26,
+      "weight": 0.3
+    }
+  ],
+  "selected": {
+    "changed": 48,
+    "correct_gain": 12,
+    "fixed": 28,
+    "fold_gains": [
+      2,
+      8,
+      2
+    ],
+    "positive_folds": 3,
+    "recipe": {
+      "alpha": 0.1,
+      "blocks": 3,
+      "gamma": 2.0,
+      "kernel": "rbf"
+    },
+    "recipe_index": 2,
+    "regressed": 16,
+    "weight": 0.3
+  },
+  "standalone_correct": [
+    3849,
+    3862,
+    3884
+  ]
+}

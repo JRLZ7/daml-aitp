@@ -1,0 +1,37 @@
+{
+  "components": [
+    {
+      "cache_directory": "outputs/E015-convnext-independent-v1",
+      "cache_format": "split_pooled",
+      "checkpoint": "outputs/E015-convnext-independent-v1-control/best.pt"
+    },
+    {
+      "cache_directory": "outputs/E022-architecture-screen-v1-efficientnetv2",
+      "cache_format": "features_pt",
+      "checkpoint": "outputs/E022-architecture-screen-v1-efficientnetv2/best.pt"
+    },
+    {
+      "cache_directory": "outputs/E017-deit3-independent-v1",
+      "cache_format": "features_pt",
+      "checkpoint": "outputs/E017-deit3-independent-v1/best.pt"
+    },
+    {
+      "cache_directory": "outputs/E023-architecture-completion-v1-vit",
+      "cache_format": "features_pt",
+      "checkpoint": "outputs/E023-architecture-completion-v1-vit/best.pt"
+    }
+  ],
+  "cpu_threads": 2,
+  "data": {
+    "directory": "data",
+    "split_directory": "splits"
+  },
+  "decision_id": "D-E037",
+  "feature_config": "configs/multifeature_svm.yaml",
+  "fresh_features": "outputs/E038-multifeature-svm-v1/full-image-recheck/fresh_features.pt",
+  "fresh_verification": "outputs/E038-multifeature-svm-v1/full-image-recheck/verification.json",
+  "origin_bundle": "outputs/E038-multifeature-svm-v1/best_bundle.joblib",
+  "reference_predictions": "outputs/E037-four-model-category-v1/weighted/val_predictions.csv",
+  "reference_run": "E037-four-model-category-v1-weighted",
+  "seed": 42
+}

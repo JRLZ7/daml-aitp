@@ -1,0 +1,33 @@
+{
+  "batch_size": 4,
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-u",
+    "-m",
+    "src.category_voting",
+    "predict",
+    "--manifest",
+    "outputs\\E047-five-model-category-v1\\manifest.json",
+    "--mode",
+    "equal",
+    "--data-dir",
+    "data",
+    "--output",
+    "submissions\\final\\E047_equal_S005.csv",
+    "--cpu-threads",
+    "4",
+    "--batch-size",
+    "4"
+  ],
+  "cpu_threads": 4,
+  "data_directory": "data",
+  "decision_id": "D-S005",
+  "fit": false,
+  "manifest": "outputs\\E047-five-model-category-v1\\manifest.json",
+  "mode": "equal",
+  "output": "submissions\\final\\E047_equal_S005.csv",
+  "owner": "Codex",
+  "reference_run": "E047-five-model-category-v1-equal",
+  "selection": "Highest verified validation score; retain cheaper E047 on tie with E036 blend",
+  "upload": false
+}

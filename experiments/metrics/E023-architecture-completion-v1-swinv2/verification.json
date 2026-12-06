@@ -1,0 +1,6 @@
+{
+  "all_validation_labels_match": true,
+  "checkpoint_sha256": "6fad0a5a68ced4b7a8483c316f7bbd25c86b38e759c9a369c30f563b1631cf55",
+  "encoder_unchanged": true,
+  "max_probability_difference": 9.60171508745944e-07
+}

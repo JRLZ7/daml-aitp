@@ -1,0 +1,12 @@
+{
+  "backend": "sklearn",
+  "checkpoint": "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\F001-E047-all-labeled-v1\\convnext384_svm\\classifier.joblib",
+  "checkpoint_sha256": "10b2d4ecbefba17700645a0ad82b357db51edb5ee25d0e7087cf453a89530f9e",
+  "fitting_rows": 5327,
+  "name": "convnext384_svm",
+  "sampled_actual_image_feature_max_difference": 1.3113021850585938e-06,
+  "scope": "final_all_labeled_training_no_independent_validation",
+  "serialization_max_probability_difference": 0.0,
+  "training_history": [],
+  "warnings": []
+}

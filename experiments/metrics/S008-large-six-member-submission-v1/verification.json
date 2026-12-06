@@ -1,0 +1,12 @@
+{
+  "csv": "submissions\\final\\E047_plus_Large_S008.csv",
+  "csv_sha256": "3be738192be5a35f1ca566f1cf82a9514b151fdf1577c0ef97d27a5515cc2766",
+  "differing_labels_vs_s007": 10,
+  "independent_equal_vote_check_passed": true,
+  "member_probabilities_sha256": "57569f55fd585801dc0eb84e12cf0878177f835deb7d7656f2adcb889f72a266",
+  "rows": 1340,
+  "s007_preserved": true,
+  "sample_order_and_labels_verified": true,
+  "test_accuracy": null,
+  "uploaded": false
+}

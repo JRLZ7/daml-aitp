@@ -1,0 +1,44 @@
+{
+  "candidates": [
+    {
+      "changed": 13,
+      "correct_gain": 1,
+      "fixed": 7,
+      "fold_gains": [
+        3,
+        0,
+        -2
+      ],
+      "penalty": 0.001,
+      "positive_folds": 1,
+      "regressed": 6
+    },
+    {
+      "changed": 13,
+      "correct_gain": 0,
+      "fixed": 6,
+      "fold_gains": [
+        3,
+        0,
+        -3
+      ],
+      "penalty": 0.003,
+      "positive_folds": 1,
+      "regressed": 6
+    },
+    {
+      "changed": 15,
+      "correct_gain": 0,
+      "fixed": 7,
+      "fold_gains": [
+        4,
+        0,
+        -4
+      ],
+      "penalty": 0.01,
+      "positive_folds": 1,
+      "regressed": 7
+    }
+  ],
+  "selected": null
+}

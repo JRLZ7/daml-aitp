@@ -1,0 +1,34 @@
+{
+  "data": {
+    "batch_size": 4,
+    "directory": "data",
+    "num_workers": 0,
+    "split_directory": "splits"
+  },
+  "experiment": {
+    "decision_id": "D-E051",
+    "hypothesis": "A larger frozen ImageNet encoder improves indoor-scene representation",
+    "reference_run": "E015-convnext-independent-v1-control"
+  },
+  "model": {
+    "architecture": "convnextv2_large",
+    "backend": "timm",
+    "freeze_encoder": true,
+    "preprocessing": "timm_published_eval",
+    "pretrained_weights": "convnextv2_large.fcmae_ft_in22k_in1k"
+  },
+  "project": {
+    "seed": 42
+  },
+  "training": {
+    "cpu_threads": 4,
+    "device": "cpu",
+    "epochs": 30,
+    "head_batch_size": 128,
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "optimizer": "AdamW",
+    "selection_metric": "validation_accuracy",
+    "weight_decay": 0.0001
+  }
+}

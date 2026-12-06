@@ -1,0 +1,19 @@
+{
+  "candidates": [
+    0.25,
+    4.0
+  ],
+  "fitting_gain": 3,
+  "members": [
+    [
+      "configs/convnextv2_large_svm.yaml",
+      "E052-convnextv2-large-svm-v1"
+    ],
+    [
+      "configs/maxvit_xl_svm.yaml",
+      "E060-maxvit-xl-svm-v1"
+    ]
+  ],
+  "reference": "E077-venue-pair-specialists-v1",
+  "validation_gain": 2
+}

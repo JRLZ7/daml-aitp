@@ -1,0 +1,49 @@
+{
+  "baseline_correct": 982,
+  "candidate_correct_on_shared_misses": 1,
+  "correct": 978,
+  "correct_gain": -4,
+  "dino_correct": 863,
+  "gate_met": false,
+  "paired": {
+    "accuracy_difference": -0.00375234521575985,
+    "corrected": 4,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.010318949343339587,
+      0.0028142589118198874
+    ],
+    "net_correct": -4,
+    "prediction_disagreements": 16,
+    "regressed": 8,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "paired_vs_e077": {
+    "accuracy_difference": -0.004690431519699813,
+    "corrected": 4,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.01125703564727955,
+      0.001876172607879925
+    ],
+    "net_correct": -5,
+    "prediction_disagreements": 18,
+    "regressed": 9,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "selected": {
+    "changed": 45,
+    "correct_gain": 4,
+    "fixed": 23,
+    "fold_gains": [
+      3,
+      -4,
+      5
+    ],
+    "index": 7,
+    "positive_folds": 2,
+    "regressed": 19,
+    "replace": 3
+  },
+  "shared_misses": 34,
+  "val_accuracy": 0.9174484052532833,
+  "val_examples": 1066
+}

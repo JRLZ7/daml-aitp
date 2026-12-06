@@ -1,0 +1,11 @@
+{
+  "associated_csv": "submissions/final/E047_plus_MaxViT_XL_S009.csv",
+  "reported_accuracy": 0.91542,
+  "reported_percent": 91.542,
+  "source": "Spencer user report",
+  "independently_verified": false,
+  "reference_submission": "S008",
+  "reference_reported_percent": 91.293,
+  "difference_percentage_points": 0.249,
+  "used_for_parameter_or_weight_fitting": false
+}

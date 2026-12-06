@@ -1,0 +1,45 @@
+data_directory: data
+split_directory: splits
+seed: 42
+folds: 3
+cpu_threads: 2
+prior_strength: 32
+power: 4
+members:
+- name: frozen_convnext_svm
+  backend: sklearn
+  checkpoint: outputs/E020-classifier-screen-v1/best_bundle.joblib
+  predictions: outputs/E020-classifier-screen-v1/E020-classifier-screen-v1-linear_svm/val_predictions.csv
+  component:
+    checkpoint: outputs/E015-convnext-independent-v1-control/best.pt
+    cache_directory: outputs/E015-convnext-independent-v1
+    cache_format: split_pooled
+- name: efficientnetv2
+  backend: neural
+  checkpoint: outputs/E022-architecture-screen-v1-efficientnetv2/best.pt
+  predictions: outputs/E022-architecture-screen-v1-efficientnetv2/val_predictions.csv
+  head_epochs: 18
+  component:
+    checkpoint: outputs/E022-architecture-screen-v1-efficientnetv2/best.pt
+    cache_directory: outputs/E022-architecture-screen-v1-efficientnetv2
+    cache_format: features_pt
+- name: deit384
+  backend: neural
+  checkpoint: outputs/E017-deit3-independent-v1/best.pt
+  predictions: outputs/E017-deit3-independent-v1/val_predictions.csv
+  head_epochs: 18
+  component:
+    checkpoint: outputs/E017-deit3-independent-v1/best.pt
+    cache_directory: outputs/E017-deit3-independent-v1
+    cache_format: features_pt
+- name: vit_augreg
+  backend: neural
+  checkpoint: outputs/E023-architecture-completion-v1-vit/best.pt
+  predictions: outputs/E023-architecture-completion-v1-vit/val_predictions.csv
+  head_epochs: 25
+  component:
+    checkpoint: outputs/E023-architecture-completion-v1-vit/best.pt
+    cache_directory: outputs/E023-architecture-completion-v1-vit
+    cache_format: features_pt
+decision_id: D-E035
+reference_run: E028-category-voting-v1-weighted

@@ -1,0 +1,29 @@
+{
+  "bundle_sha256": "c7d6fcc2e593c5e381d3eeca9877a9307172dc0fb80e8d27c3e735d6f1c6c2ad",
+  "candidate_count": 1,
+  "correct": 863,
+  "fitting_cv_accuracy": 0.795353203473363,
+  "paired_vs_reference": {
+    "accuracy_difference": -0.11163227016885553,
+    "corrected": 16,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.13229362101313322,
+      -0.08911819887429644
+    ],
+    "net_correct": -119,
+    "prediction_disagreements": 177,
+    "regressed": 135,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "round_trip_max_probability_difference": 0.0,
+  "selected_settings": {
+    "C": 1.0,
+    "class_weight": null,
+    "scaling": "standardize_l2"
+  },
+  "selection_scope": "fitting_only_cv",
+  "train_accuracy": 0.9960103262145036,
+  "val_accuracy": 0.8095684803001876,
+  "val_examples": 1066,
+  "warnings": []
+}

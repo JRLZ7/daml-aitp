@@ -1,0 +1,22 @@
+project: {seed: 42}
+data: {directory: data, split_directory: splits, batch_size: 4, num_workers: 0}
+model:
+  architecture: vit_small_patch8_224
+  backend: timm
+  pretrained_weights: vit_small_patch8_224.dino
+  freeze_encoder: true
+  preprocessing: timm_published_eval
+training:
+  device: cpu
+  cpu_threads: 4
+  head_batch_size: 128
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: AdamW
+  loss: cross_entropy
+  selection_metric: validation_accuracy
+experiment:
+  decision_id: D-E087
+  reference_run: E062-maxvit-xl-uncertainty-v1
+  hypothesis: Self-supervised small-patch DINO features offer complementary scene evidence

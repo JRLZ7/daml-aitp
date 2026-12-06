@@ -56,7 +56,15 @@ def run(config, output, provenance, device):
     training = config['training']
     seed_everything(seed)
     torch.set_num_threads(training['cpu_threads'])
-    if (config['model']['architecture'] not in ('resnet50', 'convnext_base', 'convnextv2_base', 'deit3_base_patch16_384') or
+    model_config = config['model']
+    from .timm_models import SOURCES
+    is_timm = (model_config.get('backend') == 'timm' or
+               model_config['architecture'] in ('convnext_base', 'deit3_base_patch16_384', 'convnextv2_base'))
+    is_shuffle = model_config.get('backend') == 'torchvision_shufflenet'
+    supported = ((is_timm and model_config['pretrained_weights'] in SOURCES) or
+                 (is_shuffle and model_config['architecture'] == 'shufflenet_v2_x1_0') or
+                 (not is_timm and not is_shuffle and model_config['architecture'] == 'resnet50'))
+    if (not supported or
         config['model']['freeze_encoder'] is not True or
         training['optimizer'] != 'AdamW' or training['loss'] != 'cross_entropy' or
         training['selection_metric'] != 'validation_accuracy'):
@@ -68,7 +76,7 @@ def run(config, output, provenance, device):
     fit, val, classes, metadata = load_training_records(data_dir, split_dir)
     write_json(output / 'class_order.json', classes)
     write_json(output / 'split_metadata.json', metadata)
-    if config['model']['architecture'] == 'resnet50':
+    if config['model']['architecture'] == 'resnet50' and not is_timm:
         weights = baseline_weights(config['model']['pretrained_weights'])
         transform, preprocessing = make_preprocessing(config['model']['preprocessing'], weights)
         model = SceneClassifier(len(classes), pretrained=True)
@@ -81,6 +89,11 @@ def run(config, output, provenance, device):
         downloaded = Path(torch.hub.get_dir()) / 'checkpoints' / Path(weights.url).name
         source['sha256'] = sha256(downloaded)
         initial_encoder_digest = None
+    elif is_shuffle:
+        from .torchvision_backbones import prepare_model
+        from .timm_models import state_digest
+        model, transform, preprocessing, source = prepare_model(model_config['pretrained_weights'], len(classes))
+        initial_encoder_digest = state_digest(model.encoder)
     else:
         from .timm_models import prepare_model, state_digest
         if config['model']['preprocessing'] != 'timm_published_eval':
@@ -155,6 +168,7 @@ def run(config, output, provenance, device):
         write_json(output / 'encoder_verification.json', encoder_verification)
     checkpoint = {
         'format_version': 1, 'architecture': config['model']['architecture'], 'classes': classes,
+        'backend': 'timm' if is_timm else ('torchvision_shufflenet' if is_shuffle else 'torchvision'),
         'pretrained_weights': config['model']['pretrained_weights'],
         'preprocessing': preprocessing, 'state_dict': model.state_dict(), 'config': config, 'split_metadata': metadata,
         'pretrained_source': source, 'best_epoch': best_epoch, 'provenance': provenance,

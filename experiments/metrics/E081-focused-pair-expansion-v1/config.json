@@ -1,0 +1,48 @@
+{
+  "C": 1.0,
+  "additional_groups": [],
+  "expansion_pairs": [
+    [
+      "bookstore",
+      "library"
+    ],
+    [
+      "bakery",
+      "deli"
+    ],
+    [
+      "deli",
+      "grocerystore"
+    ],
+    [
+      "classroom",
+      "kindergarden"
+    ],
+    [
+      "bar",
+      "restaurant"
+    ],
+    [
+      "airport_inside",
+      "subway"
+    ]
+  ],
+  "fitting_source": "E066-seven-member-pooling-v1",
+  "labels": [
+    "auditorium",
+    "concert_hall",
+    "movietheater"
+  ],
+  "margins": [
+    0.2,
+    null
+  ],
+  "minimum_gain": 2,
+  "pairwise": false,
+  "reference": "E077-venue-pair-specialists-v1",
+  "weights": [
+    0.25,
+    0.5,
+    0.75
+  ]
+}

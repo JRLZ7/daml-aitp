@@ -1,0 +1,5 @@
+reference_config: configs/e047_fusion_heads.yaml
+pair: [bookstore, library]
+C: 1.0
+cpu_threads: 4
+seed: 42

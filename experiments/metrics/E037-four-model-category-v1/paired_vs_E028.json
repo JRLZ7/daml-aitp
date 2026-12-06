@@ -1,0 +1,12 @@
+{
+  "corrected": 20,
+  "regressed": 12,
+  "net_correct": 8,
+  "accuracy_difference": 0.0075046904315197,
+  "prediction_disagreements": 39,
+  "descriptive_paired_bootstrap_95pct": [
+    -0.0028142589118198874,
+    0.016909005628517697
+  ],
+  "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+}

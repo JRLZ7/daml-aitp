@@ -1,0 +1,84 @@
+{
+  "source": {
+    "identifier": "caformer_b36.sail_in22k_ft_in1k",
+    "revision": "7c4e46359747712da85e678a5ed77c1beeeb48a7",
+    "url": "https://huggingface.co/timm/caformer_b36.sail_in22k_ft_in1k/blob/7c4e46359747712da85e678a5ed77c1beeeb48a7/model.safetensors",
+    "documentation": "https://huggingface.co/timm/caformer_b36.sail_in22k_ft_in1k/blob/7c4e46359747712da85e678a5ed77c1beeeb48a7/README.md",
+    "training_dataset": "ImageNet-21k pretraining; ImageNet-1k fine-tuning by the CAFormer authors",
+    "sha256": "579f4fbe531bda77e1f46ac0c0c62d93208b751602576022a7848987548fa669",
+    "file_sha256": {
+      "config.json": "53da233846e264ed805f8c8347805ba2025c3227a457090ce732b5da3f18edc9",
+      "model.safetensors": "579f4fbe531bda77e1f46ac0c0c62d93208b751602576022a7848987548fa669",
+      "README.md": "802672b261081369b88797fb1e66a39a1c3a6cf60fa683549a5b0389bac821a8"
+    },
+    "model_config": {
+      "architecture": "caformer_b36",
+      "num_classes": 1000,
+      "num_features": 768,
+      "pretrained_cfg": {
+        "tag": "sail_in22k_ft_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": false,
+        "interpolation": "bicubic",
+        "crop_pct": 1.0,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "stem.conv",
+        "classifier": "head.fc.fc2"
+      }
+    },
+    "timm_version": "1.0.22",
+    "checkpoint_filter": "none",
+    "transforms": "Compose(\n    Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=[224, 224])\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+    "preprocessing": {
+      "policy": "timm_published_eval",
+      "timm_version": "1.0.22",
+      "data_config": {
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "interpolation": "bicubic",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "crop_pct": 1.0,
+        "crop_mode": "center"
+      }
+    }
+  },
+  "batch_size": 4,
+  "cpu_threads": 4,
+  "samples": 16,
+  "seconds": 3.2468703000049572,
+  "projected_all_split_minutes": 18.016748008465008,
+  "available_system_gib": 12.974895477294922,
+  "features": 768
+}

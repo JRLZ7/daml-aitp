@@ -1,0 +1,11 @@
+{
+  "cpu_threads": 2,
+  "feature_rules": {
+    "hist_gradient_boost": "concatenate_member_probabilities"
+  },
+  "methods": [
+    "hist_gradient_boost"
+  ],
+  "oof_directory": "outputs\\E028-category-voting-v1",
+  "selection": "none; evaluate both fixed methods"
+}

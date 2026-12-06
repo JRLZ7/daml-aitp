@@ -1,0 +1,28 @@
+{
+  "all_ids_targets_classes_match": true,
+  "all_validation_labels_match": true,
+  "manifest_sha256": "541f8b92ed55baf76a963e6e452242d2b85afa00f6da5eef1c53b901ac250b3c",
+  "max_probability_difference": 0.0,
+  "scope": "Reloaded calibration on hashed actual image outputs from identical frozen members",
+  "source_input_sha256": {
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E017-deit3-independent-v1\\best.pt": "4e24400d91ea89a0e3fd4e2a6f60b26d69968baba9f4d1d03926c6a68a953769",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E020-classifier-screen-v1\\best_bundle.joblib": "25e9edd5baf099d94f75c54a78757f8c49ed21159a3ca885d519894a183e1bfe",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E022-architecture-screen-v1-efficientnetv2\\best.pt": "5c6785f89e2de6215e1544ad38ac0b196bc1c17bd508efc7dd56c3a8d331546f",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E023-architecture-completion-v1-vit\\best.pt": "da32066e6cbac9cc35ac466c9d913c8120230398b703e46bb27edaa4d33e9b05",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\full-image-recheck\\member_probabilities.npz": "4d0b2ee36e1c84e48861ecffa1e1c9da67fd67322d38594d6c25f5fad68f3865",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\full-image-recheck\\verification.json": "e61b6cd96ec50d580ddd7ff9ae8228258fcaa9ad963fac254da10624096bfb4e",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\manifest.json": "cae23f4f4ba5479c16e9742174c0e832a07ceb8c52ce45f68789d23a76bc45f9",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E037-four-model-category-v1\\weights.json": "f70e327e5c3b6f00270aac5848b5e8c82288a4eaf15ca8a7a86d4b5fe6370400",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E041-temperature-voting-v1\\calibration.json": "38c91eb85c81e147669c43d41f22669a5345166762bb4c5896e0072ef589bb3a",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E041-temperature-voting-v1\\metrics.json": "977ebd3535d1b82ea4690cc2d09d179862e4c776fc9aeedbef700381063c2980",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E041-temperature-voting-v1\\temperature_global\\full-image-recheck\\verification.json": "aa7c03b504d0f346988584e61ef9b40e29ad06675a0ad596883a75c5a57d3cec",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E041-temperature-voting-v1\\temperature_global\\manifest.json": "92d47d3985c10ab42ffdb364c3707c8c82ad06ad8720f3c7ac4f6e76225d77a3",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E041-temperature-voting-v1\\temperature_only\\full-image-recheck\\verification.json": "2deb92f1f3a0b886918f4afb0b614194c51cf24075fbae0893cdc89b94001488",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E041-temperature-voting-v1\\temperature_only\\manifest.json": "3b19ede575ec5d363378d2e59df6d49209d4ddfbab851017aa0070d7262bae75",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E043-context-recovery-v1\\high_member_probabilities.npz": "40c4ce2259e148498736400b68fab89a712458235d4d3ccc74a10fe5ac43625c",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E043-context-recovery-v1\\low_member_probabilities.npz": "2fb82b7b65683ae5a143e4d558708de4df0294e0213475986556e89ac31e3c24",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E043-context-recovery-v1\\manifest.json": "f2695ef96ae10a266d5474499d6a35abd3144f2ec37450d1c0761556e7fbb5ae",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E043-context-recovery-v1\\metrics.json": "b7b98b11d08206071ca7531a6b31113c6c52a977beb6cb0d0d791c79fe9fb8eb",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E043-context-recovery-v1\\verification.json": "355d678c8b71d4397f9bb30fc96a57a6a27cccde1b04998e35b637852df6fff2"
+  }
+}

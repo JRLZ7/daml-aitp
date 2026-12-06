@@ -1,0 +1,33 @@
+{
+  "batch": 4,
+  "fitting_source": "E064-kernel-fusion-v1",
+  "margins": [
+    0.05,
+    0.1
+  ],
+  "members": [
+    [
+      "configs/convnextv2_large_svm.yaml",
+      "E052-convnextv2-large-svm-v1"
+    ],
+    [
+      "configs/maxvit_xl_svm.yaml",
+      "E060-maxvit-xl-svm-v1"
+    ]
+  ],
+  "minimum_validation_gain": 3,
+  "reference": "E062-maxvit-xl-uncertainty-v1",
+  "variants": [
+    [
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "views": [
+    "low",
+    "high"
+  ]
+}

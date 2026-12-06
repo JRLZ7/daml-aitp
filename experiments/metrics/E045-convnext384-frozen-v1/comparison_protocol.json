@@ -1,0 +1,120 @@
+{
+  "baseline_feature_input_sha256": {
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E015-convnext-independent-v1-control\\best.pt": "464f140c02a9294f10d54492b53b0ee13157d605a020b942293a00e4c38f7b61",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E015-convnext-independent-v1\\train_pooled.pt": "f46fc6cb8ab4c2a050fd8e80418ea3ec014c35789b846f75221b8be78b7f19bb",
+    "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E015-convnext-independent-v1\\validation_pooled.pt": "570e109b4e3f069e7d101e822d83b9469dd774cc03d4e8c1cd0f58aca6d71fb5"
+  },
+  "baseline_run": "E024-linear-svm-search-v1",
+  "exact_shared_fold_ids_verified": true,
+  "fitting_examples": 4261,
+  "fold_count": 3,
+  "matching_candidates": [
+    {
+      "C": 0.1,
+      "candidate_index": 4,
+      "class_weight": null,
+      "converged": true,
+      "cv_accuracy": 0.8751466791832903,
+      "cv_correct": 3729,
+      "cv_examples": 4261,
+      "fold_accuracies": [
+        0.8782547501759325,
+        0.8753521126760564,
+        0.8718309859154929
+      ],
+      "scaling": "none",
+      "warnings": []
+    },
+    {
+      "C": 0.1,
+      "candidate_index": 6,
+      "class_weight": null,
+      "converged": true,
+      "cv_accuracy": 0.8793710396620512,
+      "cv_correct": 3747,
+      "cv_examples": 4261,
+      "fold_accuracies": [
+        0.88036593947924,
+        0.8774647887323944,
+        0.8802816901408451
+      ],
+      "scaling": "standardize_l2",
+      "warnings": []
+    },
+    {
+      "C": 1.0,
+      "candidate_index": 12,
+      "class_weight": null,
+      "converged": true,
+      "cv_accuracy": 0.8861769537667215,
+      "cv_correct": 3776,
+      "cv_examples": 4261,
+      "fold_accuracies": [
+        0.8866995073891626,
+        0.8859154929577465,
+        0.8859154929577465
+      ],
+      "scaling": "none",
+      "warnings": []
+    },
+    {
+      "C": 1.0,
+      "candidate_index": 14,
+      "class_weight": null,
+      "converged": true,
+      "cv_accuracy": 0.8857075803801925,
+      "cv_correct": 3774,
+      "cv_examples": 4261,
+      "fold_accuracies": [
+        0.8874032371569317,
+        0.8859154929577465,
+        0.8838028169014085
+      ],
+      "scaling": "standardize_l2",
+      "warnings": []
+    },
+    {
+      "C": 10.0,
+      "candidate_index": 20,
+      "class_weight": null,
+      "converged": true,
+      "cv_accuracy": 0.8744426191034969,
+      "cv_correct": 3726,
+      "cv_examples": 4261,
+      "fold_accuracies": [
+        0.8775510204081632,
+        0.8823943661971831,
+        0.8633802816901408
+      ],
+      "scaling": "none",
+      "warnings": []
+    },
+    {
+      "C": 10.0,
+      "candidate_index": 22,
+      "class_weight": null,
+      "converged": true,
+      "cv_accuracy": 0.8756160525698193,
+      "cv_correct": 3731,
+      "cv_examples": 4261,
+      "fold_accuracies": [
+        0.8768472906403941,
+        0.8830985915492958,
+        0.8669014084507042
+      ],
+      "scaling": "standardize_l2",
+      "warnings": []
+    }
+  ],
+  "normalization": "per-image L2, then candidate scaling inside each fold",
+  "planned_new_run": "E046-convnext384-svm-v1",
+  "scope": "fitting-only CV selection diagnostics; not unbiased nested CV",
+  "seed": 42,
+  "source_sha256": {
+    "outputs\\E024-linear-svm-search-v1\\config.json": "c398cd583cf289d0a1abdc7280536b6c4d3c4c7c848d76b08d9a6cd196840619",
+    "outputs\\E024-linear-svm-search-v1\\cv_results.json": "bec418fe9ac17b58452219e3ab0ce832361622509afb99f0e57e0df0198838b1",
+    "outputs\\E024-linear-svm-search-v1\\fitting_cv_folds.json": "19e932e5cd8bf3556e2d1e7a80ad475c7c05237c863fa9fdefe3b7402c373e59",
+    "outputs\\E024-linear-svm-search-v1\\input_sha256.json": "de0d533342ad753bd352d0db67485afc5d46a8a2aa9f3288853b22f6d3da6113"
+  },
+  "validation_examples_excluded": 1066
+}

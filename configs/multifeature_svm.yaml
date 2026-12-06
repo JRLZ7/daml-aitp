@@ -1,0 +1,31 @@
+data:
+  directory: data
+  split_directory: splits
+components:
+- checkpoint: outputs/E015-convnext-independent-v1-control/best.pt
+  cache_directory: outputs/E015-convnext-independent-v1
+  cache_format: split_pooled
+- checkpoint: outputs/E022-architecture-screen-v1-efficientnetv2/best.pt
+  cache_directory: outputs/E022-architecture-screen-v1-efficientnetv2
+  cache_format: features_pt
+- checkpoint: outputs/E017-deit3-independent-v1/best.pt
+  cache_directory: outputs/E017-deit3-independent-v1
+  cache_format: features_pt
+- checkpoint: outputs/E023-architecture-completion-v1-vit/best.pt
+  cache_directory: outputs/E023-architecture-completion-v1-vit
+  cache_format: features_pt
+reference_predictions: outputs/E037-four-model-category-v1/weighted/val_predictions.csv
+reference_run: E037-four-model-category-v1-weighted
+decision_id: D-E036
+seed: 42
+cpu_threads: 2
+folds: 3
+C_values:
+- 0.1
+- 1.0
+- 10.0
+scaling:
+- none
+- standardize_l2
+class_weights:
+- null

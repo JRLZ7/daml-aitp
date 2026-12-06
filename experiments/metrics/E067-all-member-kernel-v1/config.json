@@ -1,0 +1,30 @@
+{
+  "fitting_source": "E066-seven-member-pooling-v1",
+  "minimum_gain": 3,
+  "recipes": [
+    {
+      "alpha": 1.0,
+      "blocks": 7,
+      "kernel": "linear"
+    },
+    {
+      "alpha": 0.1,
+      "blocks": 7,
+      "gamma": 2.0,
+      "kernel": "rbf"
+    },
+    {
+      "alpha": 1.0,
+      "blocks": 7,
+      "gamma": 2.0,
+      "kernel": "rbf"
+    }
+  ],
+  "reference": "E062-maxvit-xl-uncertainty-v1",
+  "temperature": 0.1,
+  "weights": [
+    0.15,
+    0.25,
+    0.4
+  ]
+}

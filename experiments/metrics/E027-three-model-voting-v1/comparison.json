@@ -1,0 +1,48 @@
+{
+  "hard": {
+    "correct": 956,
+    "members_correct": [
+      946,
+      946,
+      924
+    ],
+    "paired_vs_first_member": {
+      "accuracy_difference": 0.009380863039399626,
+      "corrected": 30,
+      "descriptive_paired_bootstrap_95pct": [
+        -0.00375234521575985,
+        0.02345215759849906
+      ],
+      "net_correct": 10,
+      "prediction_disagreements": 64,
+      "regressed": 20,
+      "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+    },
+    "score_semantics": "Majority counts; fractions are not calibrated probabilities",
+    "tie_examples": 28,
+    "val_accuracy": 0.8968105065666041,
+    "val_examples": 1066
+  },
+  "soft": {
+    "correct": 956,
+    "members_correct": [
+      946,
+      946,
+      924
+    ],
+    "paired_vs_first_member": {
+      "accuracy_difference": 0.009380863039399626,
+      "corrected": 31,
+      "descriptive_paired_bootstrap_95pct": [
+        -0.00375234521575985,
+        0.02345215759849906
+      ],
+      "net_correct": 10,
+      "prediction_disagreements": 67,
+      "regressed": 21,
+      "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+    },
+    "val_accuracy": 0.8968105065666041,
+    "val_examples": 1066
+  }
+}

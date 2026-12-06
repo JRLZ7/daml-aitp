@@ -1,0 +1,60 @@
+{
+  "cpu_threads": 2,
+  "data_directory": "data",
+  "decision_id": "D-E035",
+  "folds": 3,
+  "members": [
+    {
+      "backend": "sklearn",
+      "checkpoint": "outputs/E020-classifier-screen-v1/best_bundle.joblib",
+      "component": {
+        "cache_directory": "outputs/E015-convnext-independent-v1",
+        "cache_format": "split_pooled",
+        "checkpoint": "outputs/E015-convnext-independent-v1-control/best.pt"
+      },
+      "name": "frozen_convnext_svm",
+      "predictions": "outputs/E020-classifier-screen-v1/E020-classifier-screen-v1-linear_svm/val_predictions.csv"
+    },
+    {
+      "backend": "neural",
+      "checkpoint": "outputs/E022-architecture-screen-v1-efficientnetv2/best.pt",
+      "component": {
+        "cache_directory": "outputs/E022-architecture-screen-v1-efficientnetv2",
+        "cache_format": "features_pt",
+        "checkpoint": "outputs/E022-architecture-screen-v1-efficientnetv2/best.pt"
+      },
+      "head_epochs": 18,
+      "name": "efficientnetv2",
+      "predictions": "outputs/E022-architecture-screen-v1-efficientnetv2/val_predictions.csv"
+    },
+    {
+      "backend": "neural",
+      "checkpoint": "outputs/E017-deit3-independent-v1/best.pt",
+      "component": {
+        "cache_directory": "outputs/E017-deit3-independent-v1",
+        "cache_format": "features_pt",
+        "checkpoint": "outputs/E017-deit3-independent-v1/best.pt"
+      },
+      "head_epochs": 18,
+      "name": "deit384",
+      "predictions": "outputs/E017-deit3-independent-v1/val_predictions.csv"
+    },
+    {
+      "backend": "neural",
+      "checkpoint": "outputs/E023-architecture-completion-v1-vit/best.pt",
+      "component": {
+        "cache_directory": "outputs/E023-architecture-completion-v1-vit",
+        "cache_format": "features_pt",
+        "checkpoint": "outputs/E023-architecture-completion-v1-vit/best.pt"
+      },
+      "head_epochs": 25,
+      "name": "vit_augreg",
+      "predictions": "outputs/E023-architecture-completion-v1-vit/val_predictions.csv"
+    }
+  ],
+  "power": 4,
+  "prior_strength": 32,
+  "reference_run": "E028-category-voting-v1-weighted",
+  "seed": 42,
+  "split_directory": "splits"
+}

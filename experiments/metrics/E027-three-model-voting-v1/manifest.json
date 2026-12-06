@@ -1,0 +1,147 @@
+{
+  "classes": [
+    "airport_inside",
+    "artstudio",
+    "auditorium",
+    "bakery",
+    "bar",
+    "bathroom",
+    "bedroom",
+    "bookstore",
+    "bowling",
+    "buffet",
+    "casino",
+    "children_room",
+    "church_inside",
+    "classroom",
+    "cloister",
+    "closet",
+    "clothingstore",
+    "computerroom",
+    "concert_hall",
+    "corridor",
+    "deli",
+    "dentaloffice",
+    "dining_room",
+    "elevator",
+    "fastfood_restaurant",
+    "florist",
+    "gameroom",
+    "garage",
+    "greenhouse",
+    "grocerystore",
+    "gym",
+    "hairsalon",
+    "hospitalroom",
+    "inside_bus",
+    "inside_subway",
+    "jewelleryshop",
+    "kindergarden",
+    "kitchen",
+    "laboratorywet",
+    "laundromat",
+    "library",
+    "livingroom",
+    "lobby",
+    "locker_room",
+    "mall",
+    "meeting_room",
+    "movietheater",
+    "museum",
+    "nursery",
+    "office",
+    "operating_room",
+    "pantry",
+    "poolinside",
+    "prisoncell",
+    "restaurant",
+    "restaurant_kitchen",
+    "shoeshop",
+    "stairscase",
+    "studiomusic",
+    "subway",
+    "toystore",
+    "trainstation",
+    "tv_studio",
+    "videostore",
+    "waitingroom",
+    "warehouse",
+    "winecellar"
+  ],
+  "config": {
+    "data_directory": "data",
+    "members": [
+      {
+        "backend": "sklearn",
+        "checkpoint": "outputs/E026-finetuned-linear-svm-search-v1/best_bundle.joblib",
+        "name": "finetuned_convnext_svm",
+        "predictions": "outputs/E026-finetuned-linear-svm-search-v1/val_predictions.csv"
+      },
+      {
+        "backend": "neural",
+        "checkpoint": "outputs/E022-architecture-screen-v1-efficientnetv2/best.pt",
+        "name": "efficientnetv2",
+        "predictions": "outputs/E022-architecture-screen-v1-efficientnetv2/val_predictions.csv"
+      },
+      {
+        "backend": "neural",
+        "checkpoint": "outputs/E017-deit3-independent-v1/best.pt",
+        "name": "deit384",
+        "predictions": "outputs/E017-deit3-independent-v1/val_predictions.csv"
+      }
+    ],
+    "split_directory": "splits"
+  },
+  "members": [
+    {
+      "backend": "sklearn",
+      "checkpoint": "outputs/E026-finetuned-linear-svm-search-v1/best_bundle.joblib",
+      "checkpoint_sha256": "f896bb311621f137c3d10607c08f0444ca85ff372e80697127a39159aa2ff98d",
+      "name": "finetuned_convnext_svm",
+      "predictions": "outputs/E026-finetuned-linear-svm-search-v1/val_predictions.csv",
+      "predictions_sha256": "9637ac5199fe60c251ea5e85368a3bf723721a537252e8cca5640207e795e341"
+    },
+    {
+      "backend": "neural",
+      "checkpoint": "outputs/E022-architecture-screen-v1-efficientnetv2/best.pt",
+      "checkpoint_sha256": "5c6785f89e2de6215e1544ad38ac0b196bc1c17bd508efc7dd56c3a8d331546f",
+      "name": "efficientnetv2",
+      "predictions": "outputs/E022-architecture-screen-v1-efficientnetv2/val_predictions.csv",
+      "predictions_sha256": "d5d258ab0cc9fab93569bf8169f4dd66576c6e86708d9cdb5b8deda8885b0333"
+    },
+    {
+      "backend": "neural",
+      "checkpoint": "outputs/E017-deit3-independent-v1/best.pt",
+      "checkpoint_sha256": "4e24400d91ea89a0e3fd4e2a6f60b26d69968baba9f4d1d03926c6a68a953769",
+      "name": "deit384",
+      "predictions": "outputs/E017-deit3-independent-v1/val_predictions.csv",
+      "predictions_sha256": "caf5dfa07474cc2ce230d24c7eaded3f3aa5db6f48ca7e66905978315570c137"
+    }
+  ],
+  "rules": {
+    "hard_ties": "mean_probability_among_tied_classes_then_class_order",
+    "weights": "equal"
+  },
+  "split_metadata": {
+    "classes": 67,
+    "config_sha256": "8ba233dbc90237ac0739c844415e12a5184d630a24e0fa5adb1e08b1a0a9e57a",
+    "images_verified_and_decoded": 6667,
+    "manifest_sha256": {
+      "classes": "4365d388c4e58d2b5c7a30ef202505f96bac0f0dc85ec3427afca7e6aeef2435",
+      "sample_submission": "80947e74df625474d9fabf95b0ba909d4603462b9dc85438b2daad86fdf4cdac",
+      "test": "63a13e8496614b5467bf2b1602ab9fbc4f8f0af088d9584faf303a2abd2bd5ee",
+      "train": "e8e744cccc840ecc1bb1444c29b2d006e9a165e321e384d0e35656a1bc6507be"
+    },
+    "seed": 42,
+    "sklearn_version": "1.9.1",
+    "split_method": "Sort training IDs; sklearn train_test_split with label stratification",
+    "split_sha256": {
+      "train_ids.csv": "c6dcdcb8ba8f26a30b44f5e15bfc912cf6b66a2e1e123cac9bb7fb8fceb24397",
+      "val_ids.csv": "bc36578c7ee062187e8aec786f7085c918b4085a18d9da7826496755a0acdb7a"
+    },
+    "test_rows": 1340,
+    "train_rows": 4261,
+    "validation_fraction": 0.2,
+    "validation_rows": 1066
+  }
+}

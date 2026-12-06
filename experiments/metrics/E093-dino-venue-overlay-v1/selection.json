@@ -1,0 +1,24 @@
+{
+  "fitting_fixed": 23,
+  "fitting_gains": [
+    3,
+    -3,
+    6
+  ],
+  "fitting_pass": true,
+  "fitting_regressed": 17,
+  "fixed_rule": {
+    "changed": 45,
+    "correct_gain": 4,
+    "fixed": 23,
+    "fold_gains": [
+      3,
+      -4,
+      5
+    ],
+    "index": 7,
+    "positive_folds": 2,
+    "regressed": 19,
+    "replace": 3
+  }
+}

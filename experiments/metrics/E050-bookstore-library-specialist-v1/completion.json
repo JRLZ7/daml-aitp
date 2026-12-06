@@ -1,0 +1,27 @@
+{
+  "fitting_oof": {
+    "changed": 4,
+    "changed_other_true_class": 0,
+    "correct_after": 3828,
+    "correct_before": 3830,
+    "corrected": 1,
+    "examples": 4261,
+    "net": -2,
+    "regressed": 3,
+    "routed": 76,
+    "routed_other_true_class": 2
+  },
+  "status": "completed",
+  "validation": {
+    "changed": 5,
+    "changed_other_true_class": 0,
+    "correct_after": 969,
+    "correct_before": 968,
+    "corrected": 3,
+    "examples": 1066,
+    "net": 1,
+    "regressed": 2,
+    "routed": 17,
+    "routed_other_true_class": 0
+  }
+}

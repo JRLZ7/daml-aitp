@@ -1,0 +1,40 @@
+{
+  "members": [
+    [
+      "configs/convnextv2_large_svm.yaml",
+      "E052-convnextv2-large-svm-v1"
+    ],
+    [
+      "configs/maxvit_xl_svm.yaml",
+      "E060-maxvit-xl-svm-v1"
+    ]
+  ],
+  "minimum_fitting_gain": 3,
+  "minimum_validation_gain": 3,
+  "recipes": [
+    {
+      "alpha": 1.0,
+      "blocks": 2,
+      "kernel": "linear"
+    },
+    {
+      "alpha": 1.0,
+      "blocks": 3,
+      "kernel": "linear"
+    },
+    {
+      "alpha": 0.1,
+      "blocks": 3,
+      "gamma": 2.0,
+      "kernel": "rbf"
+    }
+  ],
+  "reference": "E062-maxvit-xl-uncertainty-v1",
+  "temperature": 0.1,
+  "vit_config": "configs/vit_large_svm.yaml",
+  "weights": [
+    0.1,
+    0.2,
+    0.3
+  ]
+}

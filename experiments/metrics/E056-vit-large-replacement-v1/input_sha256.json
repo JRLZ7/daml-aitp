@@ -1,0 +1,17 @@
+{
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\convnext384_svm_fitting_oof_predictions.csv": "fc78c1275b783750272a1f25476e8a0da973806c37818025cfbdfd48d25d2651",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\deit384_fitting_oof_predictions.csv": "59903888aa4a807a1d16409fbc4a27753003b5ac12ae9e554710347c0ea17b49",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\efficientnetv2_fitting_oof_predictions.csv": "49d1aa3150124e35993c724e8a330ecddc8449904bbae6215936cd912c32517b",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\fitting_oof_folds.json": "19e932e5cd8bf3556e2d1e7a80ad475c7c05237c863fa9fdefe3b7402c373e59",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\frozen_convnext_svm_fitting_oof_predictions.csv": "31076afe165c4a6f426685eeedf09296244859ffe46440c6427102404729abb7",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\full-image-recheck\\equal\\val_predictions.csv": "388945eabd900797adcfa76f2c6dd5467a0b664aa5b9ac6ebd81276b2dde3270",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\full-image-recheck\\member_probabilities.npz": "f3571a19fe17e015cb13c0a658e2ae533060ba8e0c0191bf17409bfbafe221a8",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\manifest.json": "ac0ff0652a131c7350c6aed40ced223219f937cebd391009e0278dad0fbc665a",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\vit_augreg_fitting_oof_predictions.csv": "a6a9234ce3deb0b9785aa3e9ad76cb9371a3c8a445f112891bbe691fa3b5afa2",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E054-vit-large-frozen-v1\\best.pt": "bfb0fe724dc485ed9ee6884efa296ede4656d17bcd1dec0cd0a9759b019c7848",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E054-vit-large-frozen-v1\\features.pt": "ae0fef0d8670854b9bb3530d08aa8479bce177746550e8d0c6b04e3b1d8e7283",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E055-vit-large-svm-v1\\best_bundle.joblib": "52df14392f447dc84af9810984222065fce5e6e60f1fd31fdad35a7b5de24ce3",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E055-vit-large-svm-v1\\val_predictions.csv": "f82a29182e5d0231f1a4af19b79ffe41eaa03af68e7921b30c072c80bbead71f",
+  "submissions/final/E047_equal_S005.csv": "0fef62b74726cacdec9288635d30020b64306d05a0a3ac8911842a47e6534712",
+  "submissions/final/E047_fullfit_S007.csv": "409382ea976c535c9425a8c3ff62d032ea76e111dbdd39d7bbf106e9644ea6b0"
+}

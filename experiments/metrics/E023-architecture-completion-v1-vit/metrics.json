@@ -1,0 +1,45 @@
+{
+  "best_epoch": 25,
+  "checkpoint_sha256": "da32066e6cbac9cc35ac466c9d913c8120230398b703e46bb27edaa4d33e9b05",
+  "correct": 927,
+  "encoder_verification": {
+    "final_sha256": "649ec40773c1d68994e50cda294fc18a55fc6e23e5fefee91c6d03d3ade7c2b9",
+    "initial_sha256": "649ec40773c1d68994e50cda294fc18a55fc6e23e5fefee91c6d03d3ade7c2b9",
+    "unchanged": true
+  },
+  "epochs": 30,
+  "feature_device": "cpu",
+  "feature_extraction_seconds": 785.9198702999856,
+  "head_device": "cpu",
+  "head_training_seconds": 1.5171468001790345,
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "center",
+      "crop_pct": 0.9,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "pretrained_sha256": "c401d219603ac3e20b6373c7b198c78d3a733f80b755d148bda3bc320ae69800",
+  "pretrained_source": "https://huggingface.co/timm/vit_base_patch16_224.augreg_in21k_ft_in1k/blob/2ec9fb3d7bb664aac471ac44582c94d18de33780/model.safetensors",
+  "train_accuracy": 1.0,
+  "val_accuracy": 0.8696060037523452,
+  "val_examples": 1066,
+  "val_loss": 0.5317693948745728
+}

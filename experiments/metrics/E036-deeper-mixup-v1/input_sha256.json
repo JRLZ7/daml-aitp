@@ -1,0 +1,15 @@
+{
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E015-convnext-independent-v1-control\\best.pt": "464f140c02a9294f10d54492b53b0ee13157d605a020b942293a00e4c38f7b61",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E017-deit3-independent-v1\\best.pt": "4e24400d91ea89a0e3fd4e2a6f60b26d69968baba9f4d1d03926c6a68a953769",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E020-classifier-screen-v1\\best_bundle.joblib": "25e9edd5baf099d94f75c54a78757f8c49ed21159a3ca885d519894a183e1bfe",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E022-architecture-screen-v1-efficientnetv2\\best.pt": "5c6785f89e2de6215e1544ad38ac0b196bc1c17bd508efc7dd56c3a8d331546f",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E023-architecture-completion-v1-vit\\best.pt": "da32066e6cbac9cc35ac466c9d913c8120230398b703e46bb27edaa4d33e9b05",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E035-deeper-prefix-cache-v1\\augmentation_cache.json": "f0d52e40cb9751de5535e8de27088cf915efb1066ea2c8c81145c5e7aceb3c32",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E046-convnext384-svm-v1\\best_bundle.joblib": "112497d2a50e419a366d03ed2fd12017f5bf08b691324eafe20902eafe776a99",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\equal\\val_predictions.csv": "818b3db6a1ae295499b80d661228b2757214ad83a251a55de7c24a301bd3066e",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\full-image-recheck\\equal\\val_predictions.csv": "388945eabd900797adcfa76f2c6dd5467a0b664aa5b9ac6ebd81276b2dde3270",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\full-image-recheck\\member_probabilities.npz": "f3571a19fe17e015cb13c0a658e2ae533060ba8e0c0191bf17409bfbafe221a8",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\full-image-recheck\\verification.json": "f725d896d70839ac8d06ef5c1b2f13ffa9eb1419ed5a86151ef972ceac8b5e7f",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\manifest.json": "ac0ff0652a131c7350c6aed40ced223219f937cebd391009e0278dad0fbc665a",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E047-five-model-category-v1\\weights.json": "1d82cb55e38ae4b8961cd34e65414341ebf87e2b20269e67b20437907a58b471"
+}

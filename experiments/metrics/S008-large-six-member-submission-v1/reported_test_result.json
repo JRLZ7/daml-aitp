@@ -1,0 +1,11 @@
+{
+  "associated_csv": "submissions/final/E047_plus_Large_S008.csv",
+  "reported_accuracy": 0.91293,
+  "reported_percent": 91.293,
+  "source": "Spencer user report",
+  "independently_verified": false,
+  "reference_submission": "S007",
+  "reference_reported_percent": 91.293,
+  "difference_percentage_points": 0.0,
+  "used_for_parameter_or_weight_fitting": false
+}

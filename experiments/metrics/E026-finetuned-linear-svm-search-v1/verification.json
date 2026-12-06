@@ -1,0 +1,8 @@
+{
+  "all_validation_labels_match": true,
+  "validation_examples": 1066,
+  "max_probability_difference": 4.440892098500626e-16,
+  "checkpoint_sha256": "f896bb311621f137c3d10607c08f0444ca85ff372e80697127a39159aa2ff98d",
+  "verified_via": "outputs\\E027-three-model-voting-v1\\full-image-recheck\\verification.json",
+  "ensemble_manifest_sha256": "724f68345ffde5b5bffc1e3320a5446957cd56a7674d3236491216ebc2863db3"
+}

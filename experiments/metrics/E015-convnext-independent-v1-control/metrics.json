@@ -1,0 +1,8 @@
+{
+  "best_epoch": 9,
+  "checkpoint_sha256": "464f140c02a9294f10d54492b53b0ee13157d605a020b942293a00e4c38f7b61",
+  "correct": 947,
+  "parent_run": "E015-convnext-independent-v1",
+  "val_accuracy": 0.8883677298311444,
+  "val_examples": 1066
+}

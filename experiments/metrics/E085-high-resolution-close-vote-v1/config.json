@@ -1,0 +1,15 @@
+{
+  "blends": [
+    0.25,
+    0.5
+  ],
+  "fitting_gain": 3,
+  "margins": [
+    0.05,
+    0.15
+  ],
+  "member": "E052-convnextv2-large-svm-v1",
+  "reference": "E077-venue-pair-specialists-v1",
+  "resolution": 384,
+  "validation_gain": 2
+}

@@ -1,0 +1,14 @@
+{
+  "members": [
+    [
+      "configs/convnextv2_large_svm.yaml",
+      "E052-convnextv2-large-svm-v1"
+    ],
+    [
+      "configs/vit_large_svm.yaml",
+      "E055-vit-large-svm-v1"
+    ]
+  ],
+  "minimum_validation_correct": 978,
+  "new_weight": 0.14285714285714285
+}

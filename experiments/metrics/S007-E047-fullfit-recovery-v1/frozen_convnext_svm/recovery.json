@@ -1,0 +1,6 @@
+{
+  "sampled_fresh_images": 8,
+  "sampled_max_feature_difference": 7.152557373046875e-07,
+  "sha256": "782e9a7dbab9a2a79b04f91ab9c7de798cb8504e605fcb9f2e277f874b04ab8a",
+  "source": "outputs\\S006-E047-fullfit-v1\\frozen_convnext_svm\\test_features.pt"
+}

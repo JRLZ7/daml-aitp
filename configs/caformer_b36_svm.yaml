@@ -1,0 +1,14 @@
+data: {directory: data, split_directory: splits}
+reference_predictions: outputs/E062-maxvit-xl-uncertainty-v1/val_predictions.csv
+reference_run: E062-maxvit-xl-uncertainty-v1
+decision_id: D-E070
+seed: 42
+cpu_threads: 4
+folds: 3
+C_values: [1.0]
+scaling: [standardize_l2]
+class_weights: [null]
+component:
+  checkpoint: outputs/E068-caformer-b36-frozen-v1/best.pt
+  cache_directory: outputs/E068-caformer-b36-frozen-v1
+  cache_format: features_pt

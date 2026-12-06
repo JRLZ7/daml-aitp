@@ -1,0 +1,6 @@
+{
+  "checkpoint": "outputs/E034-manifold-mixup-v1/best.pt",
+  "checkpoint_sha256": "976140e65c2848e31a957985838667967c1e9ee44982f829db7f5ea21415432f",
+  "epochs_completed": 17,
+  "history_sha256": "258ef8e2433229d0d368b161cdc0b6d2aa54d8c7e7837b0310078d3e2fa06347"
+}

@@ -1,0 +1,41 @@
+{
+  "correct": 975,
+  "fitting_folds": [
+    {
+      "examples": 1421,
+      "fold": 0,
+      "seven_correct": 1289,
+      "six_correct": 1286
+    },
+    {
+      "examples": 1420,
+      "fold": 1,
+      "seven_correct": 1287,
+      "six_correct": 1287
+    },
+    {
+      "examples": 1420,
+      "fold": 2,
+      "seven_correct": 1288,
+      "six_correct": 1285
+    }
+  ],
+  "fitting_net": 6,
+  "fitting_wins": 2,
+  "gate_met": false,
+  "paired_vs_e053": {
+    "accuracy_difference": 0.001876172607879925,
+    "corrected": 6,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.00375234521575985,
+      0.0075046904315197
+    ],
+    "net_correct": 2,
+    "prediction_disagreements": 12,
+    "regressed": 4,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "status": "completed",
+  "val_accuracy": 0.9146341463414634,
+  "val_examples": 1066
+}

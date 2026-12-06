@@ -1,0 +1,44 @@
+{
+  "candidate_correct_on_shared_misses": 6,
+  "correct": 979,
+  "fitting_folds": [
+    {
+      "examples": 1421,
+      "fold": 0,
+      "seven_correct": 1289,
+      "six_correct": 1286
+    },
+    {
+      "examples": 1420,
+      "fold": 1,
+      "seven_correct": 1292,
+      "six_correct": 1287
+    },
+    {
+      "examples": 1420,
+      "fold": 2,
+      "seven_correct": 1296,
+      "six_correct": 1285
+    }
+  ],
+  "fitting_net": 19,
+  "fitting_wins": 3,
+  "gate_met": true,
+  "paired_vs_e053": {
+    "accuracy_difference": 0.005628517823639775,
+    "corrected": 8,
+    "descriptive_paired_bootstrap_95pct": [
+      0.0,
+      0.01125703564727955
+    ],
+    "net_correct": 6,
+    "prediction_disagreements": 13,
+    "regressed": 2,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "shared_validation_misses": 40,
+  "status": "completed",
+  "val_accuracy": 0.9183864915572233,
+  "val_examples": 1066,
+  "vote_correct_on_shared_misses": 0
+}

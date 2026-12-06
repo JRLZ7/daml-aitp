@@ -1,0 +1,11 @@
+{
+  "associated_csv": "submissions/final/E047_MaxViT_XL_uncertainty_S010.csv",
+  "reported_accuracy": 0.9171,
+  "reported_percent": 91.71,
+  "source": "Spencer user report",
+  "independently_verified": false,
+  "reference_submission": "S009",
+  "reference_reported_percent": 91.542,
+  "difference_percentage_points": 0.168,
+  "used_for_parameter_or_weight_fitting": false
+}

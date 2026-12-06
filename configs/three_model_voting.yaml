@@ -1,0 +1,15 @@
+data_directory: data
+split_directory: splits
+members:
+  - name: finetuned_convnext_svm
+    backend: sklearn
+    checkpoint: outputs/E026-finetuned-linear-svm-search-v1/best_bundle.joblib
+    predictions: outputs/E026-finetuned-linear-svm-search-v1/val_predictions.csv
+  - name: efficientnetv2
+    backend: neural
+    checkpoint: outputs/E022-architecture-screen-v1-efficientnetv2/best.pt
+    predictions: outputs/E022-architecture-screen-v1-efficientnetv2/val_predictions.csv
+  - name: deit384
+    backend: neural
+    checkpoint: outputs/E017-deit3-independent-v1/best.pt
+    predictions: outputs/E017-deit3-independent-v1/val_predictions.csv

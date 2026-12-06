@@ -1,0 +1,20 @@
+{
+  "C": 1.0,
+  "fitting_source": "E066-seven-member-pooling-v1",
+  "labels": [
+    "auditorium",
+    "concert_hall",
+    "movietheater"
+  ],
+  "margins": [
+    0.2,
+    null
+  ],
+  "minimum_gain": 3,
+  "reference": "E062-maxvit-xl-uncertainty-v1",
+  "weights": [
+    0.25,
+    0.5,
+    0.75
+  ]
+}

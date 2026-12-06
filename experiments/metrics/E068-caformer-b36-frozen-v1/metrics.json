@@ -1,0 +1,46 @@
+{
+  "best_epoch": 26,
+  "checkpoint_sha256": "67c2c0cb71e17c01f5dc9fb222e6324e4945f7a1605f9e0b97567d7b62cfa481",
+  "correct": 952,
+  "encoder_verification": {
+    "final_sha256": "ad520ad2659090d67457fe53a128ee9c35b010a2e14503797b9b59aacbd489f0",
+    "initial_sha256": "ad520ad2659090d67457fe53a128ee9c35b010a2e14503797b9b59aacbd489f0",
+    "unchanged": true
+  },
+  "epochs": 30,
+  "feature_device": "cpu",
+  "feature_extraction_seconds": 1238.5185201000131,
+  "head_device": "cpu",
+  "head_training_seconds": 1.2818121000018436,
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "center",
+      "crop_pct": 1.0,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "pretrained_sha256": "579f4fbe531bda77e1f46ac0c0c62d93208b751602576022a7848987548fa669",
+  "pretrained_source": "https://huggingface.co/timm/caformer_b36.sail_in22k_ft_in1k/blob/7c4e46359747712da85e678a5ed77c1beeeb48a7/model.safetensors",
+  "train_accuracy": 0.9969490766525269,
+  "train_minutes": 20.715586271666687,
+  "val_accuracy": 0.8930581613508443,
+  "val_examples": 1066,
+  "val_loss": 0.39215537905693054
+}

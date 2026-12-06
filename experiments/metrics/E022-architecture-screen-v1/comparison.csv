@@ -1,0 +1,36 @@
+slug,name,identifier,requested_identifier,authorized_substitution,status,run_id,val_accuracy,correct,val_examples,profile_batch_seconds,estimated_total_seconds,reason,best_epoch
+convnext,ConvNeXt V1,convnext_base.fb_in22k_ft_in1k,convnext_base.fb_in22k_ft_in1k,False,reused_verified,E015-convnext-independent-v1-control,0.8883677298311444,947.0,1066.0,,,,
+swinv2,Swin Transformer V2,swinv2_base_window8_256.ms_in1k,swinv2_base_window8_256.ms_in1k,False,failed,E022-architecture-screen-v1-swinv2,,,,2.731843200046569,3141.116928048432,"Error(s) in loading state_dict for SwinTransformerV2:
+	Unexpected key(s) in state_dict: ""layers.0.blocks.1.attn_mask"", ""layers.1.blocks.1.attn_mask"", ""layers.2.blocks.1.attn_mask"", ""layers.2.blocks.3.attn_mask"", ""layers.2.blocks.5.attn_mask"", ""layers.2.blocks.7.attn_mask"", ""layers.2.blocks.9.attn_mask"", ""layers.2.blocks.11.attn_mask"", ""layers.2.blocks.13.attn_mask"", ""layers.2.blocks.15.attn_mask"", ""layers.2.blocks.17.attn_mask"". ",
+efficientnetv2,EfficientNetV2,tf_efficientnetv2_m.in21k_ft_in1k,tf_efficientnetv2_m.in21k_ft_in1k,False,completed,E022-architecture-screen-v1-efficientnetv2,0.8874296435272045,946.0,1066.0,4.340484399814159,4814.103775806725,,18.0
+maxvit,MaxViT,maxvit_base_tf_224.in1k,maxvit_base_tf_224.in1k,False,deferred_time,,,,,3.4022566000930965,3838.3468640968204,Profile estimate exceeds remaining budget with verification reserve,
+deit224,DeiT III 224,deit3_base_patch16_224.fb_in1k,deit3_base_patch16_224.fb_in1k,False,completed,E022-architecture-screen-v1-deit224,0.8058161350844277,859.0,1066.0,1.2326651001349092,1581.9717041403055,,23.0
+coatnet,CoAtNet,coatnet_1_rw_224.sw_in1k,coatnet_1_rw_224.sw_in1k,False,deferred_time,,,,,1.4100490000564605,1766.450960058719,Profile estimate exceeds remaining budget with verification reserve,
+vit,Vision Transformer,vit_base_patch16_224.augreg_in21k_ft_in1k,vit_base_patch16_224.augreg_in21k_ft_in1k,False,deferred_time,,,,,1.200470499927178,1548.4893199242651,Profile estimate exceeds remaining budget with verification reserve,
+beit,BEiT,beit_base_patch16_224.in22k_ft_in22k_in1k,beit_base_patch16_224.in22k_ft_in22k_in1k,False,deferred_provenance,,,,,,,ImageNet-22k encoder uses DALL-E dVAE tokenizer; external tokenizer training provenance needs course clarification,
+efficientnet,EfficientNet V1,tf_efficientnet_b4.in1k,tf_efficientnet_b4.in1k,False,deferred_time,,,,,1.2869186999741942,1638.395447973162,Profile estimate exceeds remaining budget with verification reserve,
+resnet,ResNet,resnet50.a1_in1k,resnet50.a1_in1k,False,deferred_time,,,,,0.663582099834457,990.1253838278353,Profile estimate exceeds remaining budget with verification reserve,
+resnext,ResNeXt,resnext101_32x8d.tv_in1k,resnext101_32x8d.tv_in1k,False,deferred_time,,,,,1.355391199933365,1709.6068479306996,Profile estimate exceeds remaining budget with verification reserve,
+regnet,RegNet,regnety_160.deit_in1k,regnety_160.sw_in1k,True,deferred_time,,,,,2.0916578001342714,2475.3241121396422,Profile estimate exceeds remaining budget with verification reserve,
+densenet,DenseNet,densenet201.tv_in1k,densenet201.tv_in1k,False,deferred_time,,,,,0.5859046000987291,909.3407841026783,Profile estimate exceeds remaining budget with verification reserve,
+inception,InceptionV3,inception_v3.tv_in1k,inception_v3.tv_in1k,False,deferred_time,,,,,0.5666052999440581,889.2695119418204,Profile estimate exceeds remaining budget with verification reserve,
+mobilenet,MobileNetV4,mobilenetv4_conv_small.e2400_r224_in1k,mobilenetv4_conv_small.e2400_r224_in1k,False,profile_failed,,,,,,,"Traceback (most recent call last):
+  File ""C:\Users\Spencer\General\daml-aitp\src\backbone_screen.py"", line 130, in main
+    seconds = profile(entry, fit, classes, args.batch_size)
+  File ""C:\Users\Spencer\General\daml-aitp\src\backbone_screen.py"", line 74, in profile
+    raise ValueError('Encoder does not return the documented pooled feature shape')
+ValueError: Encoder does not return the documented pooled feature shape
+",
+efficientformer,EfficientFormer V2,efficientformerv2_s2.snap_dist_in1k,efficientformerv2_s2.snap_dist_in1k,False,completed,E022-architecture-screen-v1-efficientformer,0.7673545966228893,818.0,1066.0,0.20234369998797774,510.43744798749685,,24.0
+repvit,RepViT,repvit_m2_3.dist_450e_in1k,repvit_m2_3.dist_in1k,True,deferred_time,,,,,0.729427200043574,1058.604288045317,Profile estimate exceeds remaining budget with verification reserve,
+poolformer,PoolFormer,poolformer_m48.sail_in1k,poolformer_m48.sail_in1k,False,deferred_time,,,,,1.234508299967274,1583.888631965965,Profile estimate exceeds remaining budget with verification reserve,
+shufflenet,ShuffleNetV2,shufflenet_v2_x1_0,shufflenet_v2_x1_0,False,completed,E022-architecture-screen-v1-shufflenet,0.6144465290806754,655.0,1066.0,0.047146599972620606,349.03246397152543,,30.0
+vgg,VGG,vgg16.tv_in1k,vgg16.tv_in1k,False,profile_failed,,,,,,,"Traceback (most recent call last):
+  File ""C:\Users\Spencer\General\daml-aitp\src\backbone_screen.py"", line 130, in main
+    seconds = profile(entry, fit, classes, args.batch_size)
+  File ""C:\Users\Spencer\General\daml-aitp\src\backbone_screen.py"", line 63, in profile
+    model = TimmSceneClassifier(entry['identifier'], entry['model_config'], len(classes))
+  File ""C:\Users\Spencer\General\daml-aitp\src\timm_models.py"", line 73, in __init__
+    raise ValueError('Encoder feature dimensions differ from checkpoint configuration')
+ValueError: Encoder feature dimensions differ from checkpoint configuration
+",

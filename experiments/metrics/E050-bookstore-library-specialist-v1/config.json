@@ -1,0 +1,10 @@
+{
+  "C": 1.0,
+  "cpu_threads": 4,
+  "pair": [
+    "bookstore",
+    "library"
+  ],
+  "reference_config": "configs/e047_fusion_heads.yaml",
+  "seed": 42
+}
