@@ -1,0 +1,7 @@
+{
+  "changed_trainable_tensors": [
+    "head.weight",
+    "head.bias"
+  ],
+  "frozen_tensors_verified": 378
+}

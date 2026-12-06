@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "f752cc7277d337a322572f6cd5b88b10c87f4115252d9810aae0e364c358004d",
+  "correct": 945,
+  "epochs": 17,
+  "new_epoch_selection": false,
+  "original_winner": "tta_augmented",
+  "val_accuracy": 0.8864915572232646,
+  "val_examples": 1066,
+  "val_loss": 0.3800162993040076
+}

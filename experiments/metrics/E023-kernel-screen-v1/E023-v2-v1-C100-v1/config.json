@@ -1,0 +1,324 @@
+{
+  "C": 100.0,
+  "break_ties": true,
+  "classes": [
+    "airport_inside",
+    "artstudio",
+    "auditorium",
+    "bakery",
+    "bar",
+    "bathroom",
+    "bedroom",
+    "bookstore",
+    "bowling",
+    "buffet",
+    "casino",
+    "children_room",
+    "church_inside",
+    "classroom",
+    "cloister",
+    "closet",
+    "clothingstore",
+    "computerroom",
+    "concert_hall",
+    "corridor",
+    "deli",
+    "dentaloffice",
+    "dining_room",
+    "elevator",
+    "fastfood_restaurant",
+    "florist",
+    "gameroom",
+    "garage",
+    "greenhouse",
+    "grocerystore",
+    "gym",
+    "hairsalon",
+    "hospitalroom",
+    "inside_bus",
+    "inside_subway",
+    "jewelleryshop",
+    "kindergarden",
+    "kitchen",
+    "laboratorywet",
+    "laundromat",
+    "library",
+    "livingroom",
+    "lobby",
+    "locker_room",
+    "mall",
+    "meeting_room",
+    "movietheater",
+    "museum",
+    "nursery",
+    "office",
+    "operating_room",
+    "pantry",
+    "poolinside",
+    "prisoncell",
+    "restaurant",
+    "restaurant_kitchen",
+    "shoeshop",
+    "stairscase",
+    "studiomusic",
+    "subway",
+    "toystore",
+    "trainstation",
+    "tv_studio",
+    "videostore",
+    "waitingroom",
+    "warehouse",
+    "winecellar"
+  ],
+  "encoders": [
+    "v2",
+    "v1"
+  ],
+  "gamma": 1.0,
+  "kernel": "rbf",
+  "max_iter": -1,
+  "normalization": "Per-row L2 per encoder, concatenate, divide by sqrt(encoder count)",
+  "probability": false,
+  "reference_predictions": "outputs/E021-convnextv2-frozen-v1/val_predictions.csv",
+  "source": {
+    "v1": {
+      "checkpoint": "outputs/E013-convnext-frozen-v1/best.pt",
+      "checkpoint_sha256": "ca262189a9e4af966bc24420ad4168b468913e93f1926963cb3d1fa5805eced7",
+      "features_sha256": "ab7b9904ad119c9aa747139a90242eb12646ebb241703663a44b2e6c096de948",
+      "preprocessing": {
+        "data_config": {
+          "crop_mode": "center",
+          "crop_pct": 1.0,
+          "input_size": [
+            3,
+            288,
+            288
+          ],
+          "interpolation": "bicubic",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        },
+        "policy": "timm_published_eval",
+        "timm_version": "1.0.22"
+      },
+      "pretrained_source": {
+        "documentation": "https://huggingface.co/timm/convnext_base.fb_in22k_ft_in1k/blob/67758fcbcf9f007ec7630bf8636b74a8f24e52a0/README.md",
+        "file_sha256": {
+          "README.md": "c2f8389368950074b8b97d39b04a636aacffaf8b4846f416703d3431f40eecad",
+          "config.json": "df37e92cec6ee325bc0051d897fda7b91af037fa89a20a5a5e4682a3d31e6067",
+          "model.safetensors": "4853efc8d5dd3ed9b0f888a9c601d7556373599f944f9ac79af8b8ec81aa7381"
+        },
+        "identifier": "convnext_base.fb_in22k_ft_in1k",
+        "model_config": {
+          "architecture": "convnext_base",
+          "num_classes": 1000,
+          "num_features": 1024,
+          "pretrained_cfg": {
+            "classifier": "head.fc",
+            "crop_mode": "center",
+            "crop_pct": 0.875,
+            "custom_load": false,
+            "first_conv": "stem.0",
+            "fixed_input_size": false,
+            "input_size": [
+              3,
+              224,
+              224
+            ],
+            "interpolation": "bicubic",
+            "mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "num_classes": 1000,
+            "pool_size": [
+              7,
+              7
+            ],
+            "std": [
+              0.229,
+              0.224,
+              0.225
+            ],
+            "tag": "fb_in22k_ft_in1k",
+            "test_crop_pct": 1.0,
+            "test_input_size": [
+              3,
+              288,
+              288
+            ]
+          }
+        },
+        "preprocessing": {
+          "data_config": {
+            "crop_mode": "center",
+            "crop_pct": 1.0,
+            "input_size": [
+              3,
+              288,
+              288
+            ],
+            "interpolation": "bicubic",
+            "mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "std": [
+              0.229,
+              0.224,
+              0.225
+            ]
+          },
+          "policy": "timm_published_eval",
+          "timm_version": "1.0.22"
+        },
+        "revision": "67758fcbcf9f007ec7630bf8636b74a8f24e52a0",
+        "sha256": "4853efc8d5dd3ed9b0f888a9c601d7556373599f944f9ac79af8b8ec81aa7381",
+        "timm_version": "1.0.22",
+        "training_dataset": "ImageNet-22k pretraining; ImageNet-1k fine-tuning",
+        "transforms": "Compose(\n    Resize(size=288, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=[288, 288])\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+        "url": "https://huggingface.co/timm/convnext_base.fb_in22k_ft_in1k/blob/67758fcbcf9f007ec7630bf8636b74a8f24e52a0/model.safetensors"
+      }
+    },
+    "v2": {
+      "checkpoint": "outputs/E021-convnextv2-frozen-v1/best.pt",
+      "checkpoint_sha256": "b0884764da64382568404e178c1118c9f0d5c8e8c5e4e03b8da886bad2e7204a",
+      "features_sha256": "218773b5f515a788a2ddfcdeb29d99f19c7e6c4811551f2b320c8bdfa86a6308",
+      "preprocessing": {
+        "data_config": {
+          "crop_mode": "squash",
+          "crop_pct": 1.0,
+          "input_size": [
+            3,
+            384,
+            384
+          ],
+          "interpolation": "bicubic",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        },
+        "policy": "timm_published_eval",
+        "timm_version": "1.0.22"
+      },
+      "pretrained_source": {
+        "documentation": "https://huggingface.co/timm/convnextv2_base.fcmae_ft_in22k_in1k_384/blob/bea9dc139d5981aff6ce4d6d9690086e45ad8b56/README.md",
+        "file_sha256": {
+          "README.md": "c9a1c2ae7ed8f3c2b60a2fe6b2bc34af77ff93354393cc6b66028ee01d420953",
+          "config.json": "1210c9caf39c055d801bf8249c9327e9ba2ef649b510ad5808dda40560954331",
+          "model.safetensors": "972bcbb8d9965eca7a2f72d9592f54dfc890f9e6aef920cea4269963f46f2f42"
+        },
+        "identifier": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+        "model_config": {
+          "architecture": "convnextv2_base",
+          "num_classes": 1000,
+          "num_features": 1024,
+          "pretrained_cfg": {
+            "classifier": "head.fc",
+            "crop_mode": "squash",
+            "crop_pct": 1.0,
+            "custom_load": false,
+            "first_conv": "stem.0",
+            "fixed_input_size": false,
+            "input_size": [
+              3,
+              384,
+              384
+            ],
+            "interpolation": "bicubic",
+            "license": "cc-by-nc-4.0",
+            "mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "num_classes": 1000,
+            "origin_url": "https://github.com/facebookresearch/ConvNeXt-V2",
+            "paper_ids": "arXiv:2301.00808",
+            "paper_name": "ConvNeXt-V2: Co-designing and Scaling ConvNets with Masked Autoencoders",
+            "pool_size": [
+              12,
+              12
+            ],
+            "std": [
+              0.229,
+              0.224,
+              0.225
+            ],
+            "tag": "fcmae_ft_in22k_in1k_384"
+          }
+        },
+        "preprocessing": {
+          "data_config": {
+            "crop_mode": "squash",
+            "crop_pct": 1.0,
+            "input_size": [
+              3,
+              384,
+              384
+            ],
+            "interpolation": "bicubic",
+            "mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "std": [
+              0.229,
+              0.224,
+              0.225
+            ]
+          },
+          "policy": "timm_published_eval",
+          "timm_version": "1.0.22"
+        },
+        "revision": "bea9dc139d5981aff6ce4d6d9690086e45ad8b56",
+        "sha256": "972bcbb8d9965eca7a2f72d9592f54dfc890f9e6aef920cea4269963f46f2f42",
+        "timm_version": "1.0.22",
+        "training_dataset": "ImageNet-1k FCMAE pretraining; ImageNet-22k then ImageNet-1k fine-tuning",
+        "transforms": "Compose(\n    Resize(size=(384, 384), interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=[384, 384])\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+        "url": "https://huggingface.co/timm/convnextv2_base.fcmae_ft_in22k_in1k_384/blob/bea9dc139d5981aff6ce4d6d9690086e45ad8b56/model.safetensors"
+      }
+    }
+  },
+  "split_metadata": {
+    "classes": 67,
+    "config_sha256": "8ba233dbc90237ac0739c844415e12a5184d630a24e0fa5adb1e08b1a0a9e57a",
+    "images_verified_and_decoded": 6667,
+    "manifest_sha256": {
+      "classes": "4365d388c4e58d2b5c7a30ef202505f96bac0f0dc85ec3427afca7e6aeef2435",
+      "sample_submission": "80947e74df625474d9fabf95b0ba909d4603462b9dc85438b2daad86fdf4cdac",
+      "test": "63a13e8496614b5467bf2b1602ab9fbc4f8f0af088d9584faf303a2abd2bd5ee",
+      "train": "e8e744cccc840ecc1bb1444c29b2d006e9a165e321e384d0e35656a1bc6507be"
+    },
+    "seed": 42,
+    "sklearn_version": "1.9.1",
+    "split_method": "Sort training IDs; sklearn train_test_split with label stratification",
+    "split_sha256": {
+      "train_ids.csv": "c6dcdcb8ba8f26a30b44f5e15bfc912cf6b66a2e1e123cac9bb7fb8fceb24397",
+      "val_ids.csv": "bc36578c7ee062187e8aec786f7085c918b4085a18d9da7826496755a0acdb7a"
+    },
+    "test_rows": 1340,
+    "train_rows": 4261,
+    "validation_fraction": 0.2,
+    "validation_rows": 1066
+  },
+  "tolerance": 0.001
+}

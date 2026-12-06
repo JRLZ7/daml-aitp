@@ -300,3 +300,21 @@ D-E059 is running following the actual-image benchmark. The completion hook sequ
 E059 through E061 completed at 962, 969 and 979 correct of 1,066. E061 passed the preregistered gate and proceeds to E060 fresh-image verification, F003 final refit and S009 local export.
 
 F003 and S009 completed. The seventh model was fit on all 5,327 labeled images and exported in a verified equal vote. Official test accuracy remains pending.
+
+# Upstream experiment plans
+
+## E016 — augmented ConvNeXt GPU handoff (planned)
+
+Prepare matched head-only versus full encoder adaptation, with a lighter
+last-stage option, for a teammate's possible NVIDIA laptop. See D-E016,
+configs/convnext_augmented_finetune.yaml, the E016 note and docs/GPU_HANDOFF.md. Only local
+smoke/testing is authorized for the current handoff; full results await actual
+execution. No accuracy improvement or CUDA verification has yet been measured.
+
+
+## E017–E019 — local augmented-head and view factorial
+
+Run the fixed original/augmented-head by original/ten-view comparison described
+in D-E017-E019 and four pre-run notes. Keep the E016 GPU handoff independent.
+Candidate confirmation (if at least +5 correct images) uses predeclared split
+seed 1337 with fresh heads and locked epoch counts. No test inference/upload.

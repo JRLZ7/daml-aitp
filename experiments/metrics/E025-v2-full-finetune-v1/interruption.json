@@ -1,0 +1,15 @@
+{
+  "checkpoint_sha256": "7e714bef9b6572297c7ead83a64596220519118348c7cdf1aa04529681baced9",
+  "fresh_full_image_reload_performed": false,
+  "frozen_encoder_matches_parent": true,
+  "full_condition_started": false,
+  "head_control_completed_epochs": 1,
+  "optimizer_state_saved": false,
+  "partial_head_control_accuracy": 0.8911819887429644,
+  "partial_head_control_correct": 950,
+  "planned_epochs_per_condition": 3,
+  "reason": "Battery; finish current validation and stop before continuing",
+  "restart_note": "Preserve this incomplete run; reserve a new run/note and rerun both conditions from E021 when charging. Do not silently resume model-only weights as an identical AdamW trajectory.",
+  "saved_head_all_1066_cached_predictions_reproduce": true,
+  "status": "interrupted_at_user_request"
+}

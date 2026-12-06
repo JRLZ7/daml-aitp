@@ -1,0 +1,20 @@
+{
+  "augmentation_cache": null,
+  "augmentation_cache_sha256": null,
+  "epochs_locked_from_selection": 27,
+  "feature_cache": "outputs/E021-convnextv2-frozen-v1/features.pt",
+  "feature_cache_sha256": "218773b5f515a788a2ddfcdeb29d99f19c7e6c4811551f2b320c8bdfa86a6308",
+  "fitting_rows": 5327,
+  "reference_run": "E021-convnextv2-frozen-v1",
+  "source_checkpoint": "outputs/E021-convnextv2-frozen-v1/best.pt",
+  "source_checkpoint_sha256": "b0884764da64382568404e178c1118c9f0d5c8e8c5e4e03b8da886bad2e7204a",
+  "ten_view_inference": false,
+  "test_fitting_rows": 0,
+  "training": {
+    "head_batch_size": 128,
+    "learning_rate": 0.001,
+    "seed": 42,
+    "weight_decay": 0.0001
+  },
+  "validation_rows": 0
+}

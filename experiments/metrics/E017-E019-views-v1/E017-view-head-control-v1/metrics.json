@@ -1,0 +1,27 @@
+{
+  "all_parent_tensors_reproduced": true,
+  "augmented": false,
+  "best_epoch": 9,
+  "checkpoint_sha256": "73717fcaf4f902daf98af2e138ffbe8b41afd498870653f3db509d49fb0a055b",
+  "correct": 947,
+  "encoder_unchanged": true,
+  "evaluation_or_training_minutes": 0.029385066668813426,
+  "paired_vs_E013": {
+    "accuracy_difference": 0.0,
+    "corrected": 0,
+    "descriptive_paired_bootstrap_95pct": [
+      0.0,
+      0.0
+    ],
+    "net_correct": 0,
+    "prediction_disagreements": 0,
+    "regressed": 0,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "run_id": "E017-view-head-control-v1",
+  "train_original_accuracy": 0.9953062534332275,
+  "val_accuracy": 0.8883677298311444,
+  "val_examples": 1066,
+  "val_loss": 0.37971508502960205,
+  "views_at_inference": 1
+}

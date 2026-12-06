@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "8da3214fe97eb7c739f8a2233cd1646a959b2f3627dd27326cd4425f14e9dd0b",
+  "encoder_unchanged": true,
+  "epochs_locked": 27,
+  "fitting_rows": 5327,
+  "new_validation_accuracy_available": false,
+  "test_inference_performed": false,
+  "train_minutes": 0.06524944721798723,
+  "validation_rows": 0
+}

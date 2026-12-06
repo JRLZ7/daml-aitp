@@ -2254,3 +2254,276 @@ reported 91.71% submissions. Use the same trained fitting checkpoint for
 inference. Replay saved model scores on routed validation rows, infer only
 new test routes, and verify all 1,340 predictions against the sample order.
 The official score remains unknown until scored. Codex executes if qualified.
+
+# Upstream experiment history
+
+## D-E016 — GPU handoff for augmented ConvNeXt adaptation
+
+- Date: 2026-12-02. Jason requested a substantive accuracy push, then asked for
+  code/docs on GitHub so a teammate can use a possible NVIDIA laptop. Full CUDA
+  training remains planned; local smoke/testing is not evidence of an accuracy gain.
+- Both conditions start independently from the same pinned E013 ConvNeXt-Base
+  parent. Control trains only its scene head; default treatment adapts all encoder
+  and head parameters. A separately identified last-stage variant is available
+  for smaller GPUs/Mac. No shared-prefix shortcut is used for full adaptation.
+- Five epochs, effective batch 32 via microbatch 8/accumulation 4, seed42, moderate
+  random crops/flips/color jitter, smoothing 0.1, AdamW, head LR 1e-4 and backbone
+  LR 2e-5, gradient clip 1, cosine LR decay. See config/note for exact settings.
+- Per-ID/epoch CPU seeds and saved input/order digests make the conditions see
+  identical augmented images despite different model RNG. Validation uses the
+  parent's unchanged deterministic policy and fp32. CUDA training optionally uses
+  fp16 autocast/GradScaler; overflows are skipped/logged, not mistaken for updates.
+- Why: frozen model scaling and equal averaging did not improve measured accuracy;
+  regularized feature adaptation is still untested on ConvNeXt. Keep parent if
+  neither condition improves. Do not promise 92%, extend epochs or grid-search
+  after seeing scores. Fresh-split confirmation and all-data refits remain separate.
+- Pin parent weights; provide private-transfer and explicit new-parent rebuild
+  instructions because GitHub does not hold trained weights. Every source override
+  must include its path, checksum and run ID. Never relabel a rebuilt parent E013.
+- Save best weights during training, actual provenance/env, matched-input hashes,
+  complete state checks, histories and validation probabilities. Independent
+  verification reloads saved weights on actual validation images. New smoke IDs
+  use 16+16 diagnostic rows, never enter the accuracy registry and claim no gain.
+- Teammate owns actual GPU execution/results. Codex implements/smoke-tests the
+  handoff, with CUDA/AMP explicitly unverified until run on NVIDIA hardware.
+
+### Reported public score correction — S002
+
+Jason reports S002 public Kaggle score **0.88805 (88.805%)** on 2026-12-02,
+correcting an earlier rounded 88.84% statement. The local score remains 947/1066
+(88.8368%). Both measure accuracy on different examples; identical rounding would
+not imply a shared split. Submission ID/timestamp and the web result have not
+been independently verified. Opponent 92% is user-reported, not our model's score.
+
+
+### D-E016 local handoff verification
+
+On 2026-12-02, both MPS diagnostic conditions completed real-image forward/backward,
+checkpoint saving and exact label reload on 16 validation rows. Input digests match;
+head-control preserves 342 encoder tensors. 24 tests pass. Source 44dea27, clean at
+smoke launch. No CUDA execution, five-epoch accuracy measurement, new registry
+row or test inference occurred. Full GPU results await teammate execution.
+
+
+## D-MODEL-SHARE — Install the exact S002 model with one command
+
+- Date: 2026-12-03. Jason requested a much simpler way for teammates to get the
+  same trained ConvNeXt. Continue the existing GPU handoff PR so its prerequisites
+  and launch instructions remain together.
+- Bundle the immutable E013/S002 checkpoint with a small manifest/instructions
+  under ignored outputs/team-share/. Share the file privately within the team;
+  do not change repository visibility or upload weights into the public repo.
+- Teammates run scripts/convnext_model.py install. It finds the known Downloads
+  file or accepts an explicit ZIP/raw checkpoint path, verifies pinned size and
+  SHA256, and installs at the path already configured for fine-tuning.
+- Use only Python's standard library for installation. Do not load model pickle
+  content during installation, retrain, download replacement pretrained weights,
+  or silently overwrite another existing checkpoint. Packaging/installing creates
+  no training result, validation measurement or submission.
+- Alternatives: manual paths/checksums and rebuilding the parent were more work
+  and a rebuild would not guarantee identical weights. Keep rebuild instructions
+  as a secondary fallback; make the exact-byte install the main path.
+- Verify bundle roundtrip, corrupted/mismatched inputs, unchanged existing files,
+  and actual installed-model loading. Record the prepared bundle's hash/location.
+
+
+### D-MODEL-SHARE outcome — 2026-12-03
+
+Prepared outputs/team-share/convnext_S002.zip (350,659,367 bytes). ZIP SHA256:
+`79b5c1ea8a42c7e5f94b601756fbf853190f06734ead954891aeecbfb45d7121`.
+Installing the real bundle into a separate directory reproduced the exact pinned
+checkpoint bytes. The installed model loaded without weight downloads, retained
+87,635,139 parameters/67 classes, and matched source predictions on two validation
+images. All 27 unit tests pass; automatic Downloads discovery is also tested.
+Existing different model files are preserved and invalid ZIPs leave no checkpoint.
+No training result, accuracy measurement or Kaggle submission was added.
+The ZIP remains local/ignored for Jason to share privately; code/docs are pushed
+through the existing handoff PR. Evidence: experiments/metrics/S002-model-share-v1/.
+
+
+## D-E017-E019 — Frozen augmented features and fixed ten-view inference
+
+- Date: 2026-12-03. Jason authorized continued local accuracy work. E016 GPU
+  training remains a separate handoff; do not claim a CUDA/full adaptation result.
+- Fixed factorial: fresh original-view control, augmented-feature head, original
+  head with ten-view inference, augmented head with ten-view inference. Predeclare
+  all four outcomes; retain negatives. No post-hoc weighting/calibration/view grid.
+- Freeze/pin the E013 ImageNet encoder and cache. Reuse split/class mapping and
+  validate cached IDs/labels. Train original control and treatment heads from
+  the same seed with the same 30-epoch recipe and optimizer-step count. Pool one
+  original and two seeded augmented views, sampling one/image/epoch for treatment.
+- Why: improve spatial/lighting robustness cheaply on Mac without overlapping
+  teammate full-network adaptation. Validation feature computation is never fitting.
+- Ten-view policy: resize shorter edge 320, five 288 crops plus flips, bicubic;
+  average softmax probabilities. Shared frozen-encoder passes let both heads use
+  the same validation cache. Save recipes for reproducible inference, with the
+  actual compute cost acknowledged. No test inference/upload is authorized here.
+- Evidence: exact control tensor/prediction reproduction, encoder digests,
+  source/cache hashes, saved checkpoints/recipes, paired outcomes and reload/image
+  checks. If any candidate adds at least 5 correct images, confirmation seed 1337
+  is fixed now: rebuild heads with fitting IDs only and lock selected epoch counts
+  from this comparison. This is confirmation after selection, not an untouched test.
+
+
+## D-E020 — Conditional fresh-head confirmation
+
+Predeclared before treatment scores: eligibility +5 original-validation correct
+images, candidate selected by accuracy, lower inference cost then original head.
+New stratified seed 1337/fraction 0.2 split stays under ignored outputs, with class/ID
+checks through the shared loader. Fit new heads with fixed epoch counts from the
+original comparison (baseline 9, augmented count locked from E017). No validation
+epoch/seed/weight search. Frozen ImageNet features can be reused; fitted heads
+cannot. Record confirmation as selected-data confirmation, not a new final test.
+See E020 note and src.confirm_views for the exact conditional procedure.
+
+
+## D-E021 — ImageNet-only ConvNeXt V2 representation screen
+
+- Date: 2026-12-03. Predeclare one frozen ConvNeXt V2 Base checkpoint before
+  ten-view scores are known. FCMAE pretraining uses ImageNet-1k, followed by
+  ImageNet-22k/1k adaptation; pin the exact author weights/revision/source files.
+- Use the published 384 full-image squash policy and serialize it faithfully.
+  This changes representation, objective and input handling together, not one
+  isolated factor. Use the same 30-epoch head recipe and committed split as E013.
+- Why: test an alternative ImageNet representation after regularization/scaling
+  did not establish an improvement. No external scene data or prohibited models.
+- Preserve source license/source hashes, frozen encoder digest, full-image reload
+  parity and paired outcomes. No new weight grid, TTA, epochs or V2 ensemble in
+  this run. Any confirmation is a new declared comparison, not an E020 extension.
+
+
+### D-E017–E019 outcome
+
+Original control 947/1066, augmented head 944, original-head ten-view 948,
+augmented-head ten-view 957 (89.77%). The +10-image interaction gain is provisional;
+its descriptive paired uncertainty still spans zero after repeated selection.
+Run the already-predeclared seed 1337 fresh-head confirmation with locked epochs:
+original 9, augmented 17. All encoders unchanged, control tensors exactly reproduced,
+saved-head cache parity passed; augmented single-view full-image reload and 16-image
+independent checks per ten-view recipe passed. No test inference/upload occurred.
+
+
+## D-E022 and D-S003 — confirmation and locked final-data refit
+
+Before E021 scores are known, lock V2 confirmation to the existing seed 1337
+assignment and fresh source-selected epoch count, eligible only at +5 original
+validation correct images. Reuse the already-fresh 9-epoch baseline for comparison;
+this is reuse of a confirmation assignment, not an independent new test.
+
+For the next submission candidate, prefer the highest original-split point estimate
+that also improves directionally on the fresh-head confirmation, tie-breaking
+fewer views then original head. Otherwise conservatively refit the original E013
+recipe. Keep all validation models separate. Refit only the head, fresh seed 42,
+on all 5,327 provided labels with the original-selected epoch count. No final
+validation remains and no historical score becomes a new refit score.
+
+Prepare automated candidate predictions only after selection/refit, with exact
+weights/CSV/source checksums and reproducible inference. This is a separate S003
+step; no manual test labeling, test fitting, leaderboard tuning or Kaggle upload.
+Retain S002 and its private bundle unchanged for teammates. See the E022/S003 notes.
+
+
+### D-E020 outcome — directional gain repeated, uncertainty remains
+
+Fresh baseline 939/1066 versus augmented+ten-view 945/1066 (+6 images), with fixed
+9/17 epochs. Shared-loader split checks, fresh heads, encoder/cache/reload and
+16-image spot checks passed. The paired interval still spans zero; do not claim
+statistical proof or an independent held-out final test. Preserve the view recipe
+as a provisional candidate; E021/E022 remain separate predeclared comparisons.
+
+
+### D-E021 outcome
+
+Frozen ConvNeXt V2 Base 384 squash reached 964/1066 (90.4315%), versus
+947 for E013 and 957 for the augmented ten-view candidate. Selected epoch 27,
+frozen encoder unchanged, independent full-image saved-model reproduction
+passed for all validation rows. Proceed with the predeclared fixed-27-epoch
+E022 confirmation before selecting an all-data S003 refit. No test score claim.
+
+
+### D-E022 / D-S003 selection outcome
+
+V2 confirmation: 944/1066 versus baseline 939, fixed 27 epochs. The +5-image
+directional gain is uncertain; its descriptive paired interval includes zero.
+All actual-image saved-model predictions reproduced. Both V2 and views satisfy
+the locked eligibility rule; choose V2 because 964 original-fold correct exceeds
+957. Refit a fresh V2 head for 27 epochs on all 5327 provided labels. No remaining
+validation score exists for that refit, and 90.43% is a historical selection score.
+S002 remains unchanged. Prepare a candidate CSV; Kaggle upload stays with the team.
+
+
+## D-E023 / D-E024 — nonlinear and fused feature classification
+
+ the current linear head limits use of ImageNet representations.
+Test exactly four RBF SVMs: V2 alone and equal V2+original-ConvNeXt feature fusion,
+each C=10 and C=100. Gamma fixed 1.0. L2-normalize each image's encoder vector,
+concatenate and divide by sqrt(number of encoders). This uses no estimated
+validation/test statistics. No gamma grid, new encoders, calibration or external data.
+SVC probability=False, break_ties=True, tol=.001, max_iter=-1, cache1024MB, seed42.
+Retain all negative outcomes and convergence status. Classification labels only;
+SVM margins are not calibrated probabilities, so no invented log-loss/confidence.
+
+Original 4261/1066 fitting/validation IDs and classes.csv order. Validate source
+feature IDs/labels/split and frozen source checkpoint hashes. No test data used.
+Compare to E021: 964/1066. Choose highest original correct count; ties fewer
+encoders then lower C. Eligibility for confirmation: at least969 (+5 correct).
+Conditional E024: fit winning settings afresh on existing seed1337 assignment,
+compare directly with its fresh V2 reference944/1066. No parameter search or new
+split. Confirmation reuse and repeated model selection remain limitations.
+Only treat it as a new candidate if it beats944; no promise of statistical or
+independent-test improvement. No automatic test inference/upload in this suite.
+
+
+See E023 note for exact finite search, provenance and limitations. No scores yet.
+
+
+## D-E025 — full ConvNeXt V2 encoder adaptation
+
+ fitting the actual image representation can outperform frozen heads.
+Start from E021 original-fold checkpoint, never S003 (which saw all labels).
+Source SHA256 b0884764da64382568404e178c1118c9f0d5c8e8c5e4e03b8da886bad2e7204a.
+Keep shared 4261/1066 split/class order and pinned ImageNet-only source.
+
+Matched two conditions, both reset to exact E021 parent: augmented head-control
+and full encoder adaptation. Three fixed epochs, seed42, AdamW head1e-4,
+backbone1e-5, weight_decay.01 (no decay norm/bias), smoothing.1, gradient clip1,
+cosine multiplier1 to.1. Microbatch4, accumulate8 (effective32, final tail
+normalized by actual size). Encoder eval mode suppresses stochastic layers;
+gradients update full parameters only in treatment. No new grid or epoch extension.
+
+Train RRC224 (scale.7–1, ratio.8–1.25), flip.5, mild same E016 jitter.
+Validation retains the published full-image 384 squash transform. The lower
+training resolution reduces Mac backward cost; both conditions have it, so
+the adaptation comparison controls for it. Same actual per-ID/epoch augmentation
+hashes and shuffled order required in both arms. Full-source checkpoint/policy
+unchanged for validation. Initial full validation must reproduce E021964 correct.
+
+Diagnostic first: 16+16 real-image one-epoch smoke, not an accuracy experiment.
+If full-backprop diagnostics fail memory, record failure and reserve a new
+last-stage run/config rather than silently relabeling the method. Report timing;
+no inference about full-epoch accuracy from diagnostic rows. Mac must stay awake.
+
+Select earliest maximum validation accuracy among only three declared epochs.
+Require all frozen head-control tensors unchanged, treatment encoder changed,
+finite loss, expected optimizer steps, matching inputs, independent full-image
+reload for both saved heads. Report parent/control/treatment paired outcomes and
+all epochs including negative results. Confirmation, all-data refit and test
+predictions require separate recorded decisions; do not promote automatically
+from a small original-fold gain. CUDA/AMP remain unverified until actually run.
+
+
+### D-E023 outcome
+
+All RBF variants regressed:958,956,955,955 correct versus linear V2 964.
+Saved-estimator parity and convergence passed. E024 skipped as predeclared.
+Do not adopt or expand the grid. E025 separately tests full encoder adaptation.
+
+
+### D-E025 interruption
+
+User stopped for battery after first head-control validation. Preserve the
+incomplete run and saved checkpoint; register user-interrupted status as failed
+with no final score. Partial950/1066 regresses versus964; full treatment unrun.
+Diagnostic backpropagation/reload and31 tests pass. No new accuracy claim.
+Restart both conditions with new IDs from E021 when charged; optimizer state
+was not saved. S003 remains current. See run note/compact interruption evidence.

@@ -1,0 +1,121 @@
+{
+  "confirmation_eligible": false,
+  "runs": [
+    {
+      "C": 10.0,
+      "converged": true,
+      "correct": 958,
+      "encoders": [
+        "v2"
+      ],
+      "fitting_accuracy": 0.9997653133067355,
+      "model_sha256": "2c335a571ea5af006dd1b8e113972df14b6776b0a7e094885bdfcdeb9994a465",
+      "paired_vs_reference": {
+        "accuracy_difference": -0.005628517823639775,
+        "corrected": 19,
+        "descriptive_paired_bootstrap_95pct": [
+          -0.017823639774859287,
+          0.005628517823639775
+        ],
+        "net_correct": -6,
+        "prediction_disagreements": 51,
+        "regressed": 25,
+        "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+      },
+      "run_id": "E023-v2-C10-v1",
+      "saved_model_all_labels_reproduce": true,
+      "support_vectors": 3245,
+      "train_minutes": 0.2990799736153955,
+      "val_accuracy": 0.8986866791744841,
+      "val_examples": 1066
+    },
+    {
+      "C": 100.0,
+      "converged": true,
+      "correct": 956,
+      "encoders": [
+        "v2"
+      ],
+      "fitting_accuracy": 1.0,
+      "model_sha256": "55936cf086a84322efb0a52596256349541db5bfe2f7e511df091ffba157ac19",
+      "paired_vs_reference": {
+        "accuracy_difference": -0.0075046904315197,
+        "corrected": 19,
+        "descriptive_paired_bootstrap_95pct": [
+          -0.019699812382739212,
+          0.00375234521575985
+        ],
+        "net_correct": -8,
+        "prediction_disagreements": 53,
+        "regressed": 27,
+        "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+      },
+      "run_id": "E023-v2-C100-v1",
+      "saved_model_all_labels_reproduce": true,
+      "support_vectors": 3251,
+      "train_minutes": 0.30825442223188776,
+      "val_accuracy": 0.8968105065666041,
+      "val_examples": 1066
+    },
+    {
+      "C": 10.0,
+      "converged": true,
+      "correct": 955,
+      "encoders": [
+        "v2",
+        "v1"
+      ],
+      "fitting_accuracy": 1.0,
+      "model_sha256": "3d4bf972b8a1b666472a087592c765eeb037a6ae61db2afd295ff51536c57f0d",
+      "paired_vs_reference": {
+        "accuracy_difference": -0.008442776735459663,
+        "corrected": 22,
+        "descriptive_paired_bootstrap_95pct": [
+          -0.0225140712945591,
+          0.004690431519699813
+        ],
+        "net_correct": -9,
+        "prediction_disagreements": 63,
+        "regressed": 31,
+        "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+      },
+      "run_id": "E023-v2-v1-C10-v1",
+      "saved_model_all_labels_reproduce": true,
+      "support_vectors": 3379,
+      "train_minutes": 0.4333573361005013,
+      "val_accuracy": 0.8958724202626641,
+      "val_examples": 1066
+    },
+    {
+      "C": 100.0,
+      "converged": true,
+      "correct": 955,
+      "encoders": [
+        "v2",
+        "v1"
+      ],
+      "fitting_accuracy": 1.0,
+      "model_sha256": "2b2fcb1bd684f1b87a9cf7a25964041afcb2346a88d6763a6a6593224ec603c8",
+      "paired_vs_reference": {
+        "accuracy_difference": -0.008442776735459663,
+        "corrected": 22,
+        "descriptive_paired_bootstrap_95pct": [
+          -0.0225140712945591,
+          0.004690431519699813
+        ],
+        "net_correct": -9,
+        "prediction_disagreements": 63,
+        "regressed": 31,
+        "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+      },
+      "run_id": "E023-v2-v1-C100-v1",
+      "saved_model_all_labels_reproduce": true,
+      "support_vectors": 3381,
+      "train_minutes": 0.4192631388975618,
+      "val_accuracy": 0.8958724202626641,
+      "val_examples": 1066
+    }
+  ],
+  "selection_bias_note": "Finite selected comparison; not an independent test estimate",
+  "winner": "E023-v2-C10-v1"
+}

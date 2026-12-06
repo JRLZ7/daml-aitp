@@ -1,0 +1,26 @@
+{
+  "no_epoch_selection": true,
+  "runs": [
+    {
+      "all_spotcheck_labels_match": true,
+      "encoder_unchanged": true,
+      "fixed_epochs": 9,
+      "fresh_head": true,
+      "independent_image_spotcheck_rows": 16,
+      "max_probability_difference": 8.985765075353314e-07,
+      "role": "base",
+      "saved_head_cached_predictions_all_1066_match": true
+    },
+    {
+      "all_spotcheck_labels_match": true,
+      "encoder_unchanged": true,
+      "fixed_epochs": 17,
+      "fresh_head": true,
+      "independent_image_spotcheck_rows": 16,
+      "max_probability_difference": 1.4901161193847656e-07,
+      "role": "candidate",
+      "saved_head_cached_predictions_all_1066_match": true
+    }
+  ],
+  "split_membership_validated": true
+}

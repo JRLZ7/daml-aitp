@@ -29,5 +29,15 @@
   "rows": 1340,
   "source_run": "E013-convnext-frozen-v1",
   "source_validation_accuracy": 0.8883677298311444,
-  "status": "generated locally; user plans manual Kaggle upload; upload not verified"
+  "status": "generated locally; user plans manual Kaggle upload; upload not verified",
+  "user_reported_public_result": {
+    "independently_verified": false,
+    "note": "Corrects earlier user-reported rounded88.84%; separate from local validation.",
+    "percent": 88.805,
+    "reported_by": "Jason",
+    "reported_date": "2026-12-02",
+    "score": 0.88805,
+    "submission_id": null,
+    "submission_timestamp": null
+  }
 }

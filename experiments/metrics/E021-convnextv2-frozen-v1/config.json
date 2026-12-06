@@ -1,0 +1,33 @@
+{
+  "data": {
+    "batch_size": 8,
+    "directory": "data/raw",
+    "num_workers": 0,
+    "split_directory": "splits"
+  },
+  "experiment": {
+    "decision_id": "D-E021",
+    "hypothesis": "ImageNet FCMAE representation with published384-pixel full-image policy improves scene generalization",
+    "reference_run": "E013-convnext-frozen-v1"
+  },
+  "model": {
+    "architecture": "convnextv2_base",
+    "freeze_encoder": true,
+    "preprocessing": "timm_published_eval",
+    "pretrained_weights": "convnextv2_base.fcmae_ft_in22k_in1k_384"
+  },
+  "project": {
+    "seed": 42
+  },
+  "training": {
+    "cpu_threads": 4,
+    "device": "mps",
+    "epochs": 30,
+    "head_batch_size": 128,
+    "learning_rate": 0.001,
+    "loss": "cross_entropy",
+    "optimizer": "AdamW",
+    "selection_metric": "validation_accuracy",
+    "weight_decay": 0.0001
+  }
+}

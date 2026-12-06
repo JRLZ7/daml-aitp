@@ -17,6 +17,9 @@ kaggle.json
 /data/*
 !/data/README.md
 
+# Exact trained model bundle (shared privately)
+convnext_S002*.zip
+
 # Model weights and generated artifacts
 /checkpoints/*
 *.pt

@@ -11,11 +11,13 @@ from .common import sha256
 
 
 SOURCES = {
+    'convnextv2_base.fcmae_ft_in22k_in1k_384': 'bea9dc139d5981aff6ce4d6d9690086e45ad8b56',
     'convnext_base.fb_in22k_ft_in1k': '67758fcbcf9f007ec7630bf8636b74a8f24e52a0',
     'deit3_base_patch16_384.fb_in22k_ft_in1k': 'fbeda0e6c195155f112433b11c7374d91e25d695',
     'convnextv2_base.fcmae_ft_in22k_in1k': '9e250ed8f88b436472d2b24af26f82a8aa8c719d',
 }
 TRAINING_DATASETS = {
+    'convnextv2_base.fcmae_ft_in22k_in1k_384': 'ImageNet-1k FCMAE pretraining; ImageNet-22k then ImageNet-1k fine-tuning',
     'convnext_base.fb_in22k_ft_in1k': 'ImageNet-22k pretraining; ImageNet-1k fine-tuning',
     'deit3_base_patch16_384.fb_in22k_ft_in1k': 'ImageNet-22k pretraining; ImageNet-1k fine-tuning',
     'convnextv2_base.fcmae_ft_in22k_in1k': 'ImageNet-1k FCMAE pretraining; ImageNet-22k then ImageNet-1k fine-tuning',

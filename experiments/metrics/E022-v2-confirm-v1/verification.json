@@ -1,0 +1,9 @@
+{
+  "all_labels_match": true,
+  "cached_saved_head_all_labels_match": true,
+  "checkpoint_sha256": "283bb430a0654160c4fda3ec2d2c7d4a035e2812e96e3c0982c76d617fbf200b",
+  "frozen_encoder_matches_source": true,
+  "independent_full_image_rows": 1066,
+  "max_probability_difference": 2.810000000019741e-06,
+  "split_class_order_labels_match": true
+}

@@ -1,0 +1,40 @@
+experiment:
+  suite_id: E025-v2-full-finetune-v1
+  decision_id: D-E025
+  reference_run: E021-convnextv2-frozen-v1
+  hypothesis: Full V2 image representation adaptation improves over matched head-only
+  source_checkpoint: outputs/E021-convnextv2-frozen-v1/best.pt
+  source_checkpoint_sha256: b0884764da64382568404e178c1118c9f0d5c8e8c5e4e03b8da886bad2e7204a
+  source_architecture: convnextv2_base
+  source_identifier: convnextv2_base.fcmae_ft_in22k_in1k_384
+data:
+  directory: data/raw
+  split_directory: splits
+training:
+  seed: 42
+  device: auto
+  scope: full
+  epochs: 3
+  batch_size: 4
+  accumulation_steps: 8
+  cpu_threads: 4
+  head_lr: 0.0001
+  backbone_lr: 1.0e-05
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  gradient_clip: 1.0
+  cuda_amp: true
+augmentation:
+  scale:
+  - 0.7
+  - 1.0
+  ratio:
+  - 0.8
+  - 1.25
+  horizontal_flip: 0.5
+  color_jitter:
+    brightness: 0.15
+    contrast: 0.15
+    saturation: 0.1
+    hue: 0.02
+  input_size: 224
