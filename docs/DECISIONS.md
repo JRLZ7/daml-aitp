@@ -2545,3 +2545,13 @@ for checks, source roles, actual execution and limitations.
 Three fitting-only CV penalties selected C1. Calibrated linear SVM regressed
 by7 validation images (957 versus964); preserve negative result and existing
 V2 head. Saved-bundle exact prediction parity passed. E100 remains separate.
+
+
+### D-E100-JZ outcome — retain S010
+
+Actual supplied S010 scores pass source checksum/order checks.20%/50% V2 blends
+regress by8/13 correct (974/969 versus982). Both fail gate; no new submission.
+S010 independently reconstructed all1340 test labels from pinned cached members,
+including exact original Windows CSV bytes. Git LF checksum differs only by
+line endings. Source scores remain private/ignored. No official test-score or
+fresh-image inference claim. See run note for scoped/full-suite check outcomes.

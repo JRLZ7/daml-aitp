@@ -1,0 +1,25 @@
+{
+  "all_labels_match": true,
+  "crlf_csv_sha256": "242144a0db85a723205c7b7f729770bc692b92e4e3bac5b3a6d544dc0133f2cb",
+  "fresh_image_inference_performed": false,
+  "increased_weight_rows": 75,
+  "independent_validation_blend_checks": [
+    {
+      "all1066_labels_reproduce": true,
+      "v2_weight": 0.2
+    },
+    {
+      "all1066_labels_reproduce": true,
+      "v2_weight": 0.5
+    }
+  ],
+  "lf_csv_sha256": "019ef87ec469b2874870386461aaf194b1004ca4ad02e554f4a23621f12a3d24",
+  "line_endings_only_difference": true,
+  "member_archive_sha256": "4f398abe2f5318e6655ff588c110ca85ce3daf66b4ba6d4c73bbe6f48508758c",
+  "recorded_windows_csv_sha256": "242144a0db85a723205c7b7f729770bc692b92e4e3bac5b3a6d544dc0133f2cb",
+  "rows": 1340,
+  "sample_ids_and_class_order_match": true,
+  "test_accuracy_independently_verified": false,
+  "uploaded": false,
+  "working_csv_sha256": "019ef87ec469b2874870386461aaf194b1004ca4ad02e554f4a23621f12a3d24"
+}

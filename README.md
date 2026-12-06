@@ -1180,3 +1180,36 @@ Use a new suite ID and corresponding pre-run note; incomplete outputs are retain
 The required parent is the validation-safe E021 checkpoint (SHA256 in config),
 which Jason must share privately. Do not use all-data S003 for a validation
 experiment or use the S002 installer to overwrite a different checkpoint.
+
+
+## Final V2/S010 check — December5
+
+Retain **S010** (`submissions/final/E047_MaxViT_XL_uncertainty_S010.csv`).
+The fixed20% and50% V2 blends scored974/1066 and969/1066, below S010982/1066.
+The fitting-selected V2 SVM also regressed (957 versus964 for the original head).
+No new candidate was exported or uploaded. Notes E099-jz and E100-jz retain all
+results, source hashes, limitations and checks.
+
+To verify S010 from Spencer's privately shared saved member scores:
+
+```bash
+python scripts/verify_s010_scores.py --members /path/to/member_probabilities.npz --data-dir /path/to/course-data
+```
+
+The data directory contains classes.csv,test.csv,sample_submission.csv. No image
+access or GPU is needed. Choose a new `--output-dir` if the default exists.
+The command checks the pinned archive and reproduces every selected label.
+Its ignored output includes the exact original Windows CSV bytes, SHA256
+`242144a0db85a723205c7b7f729770bc692b92e4e3bac5b3a6d544dc0133f2cb`.
+The committed Git CSV has LF line endings, SHA256
+`019ef87ec469b2874870386461aaf194b1004ca4ad02e554f4a23621f12a3d24`,
+with identical labels. This score replay does not replace the final weights
+and image-inference code required for Gradescope. Include the selected file's
+actual checksum, Kaggle submission ID, model assets and source commit.
+
+`python scripts/share_s010_scores.py` packages the two required private score
+files on the machine that generated them; it includes no images or weights.
+The real transfer, fixed blends and score reconstruction have run. Seven
+focused checks passed; the broader suite has three documented failures in
+unchanged code/notebook artifacts, detailed in the E100 note. Codex implemented,
+executed and documented this check under Jason's direction.
