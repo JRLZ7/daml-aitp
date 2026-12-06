@@ -2527,3 +2527,14 @@ with no final score. Partial950/1066 regresses versus964; full treatment unrun.
 Diagnostic backpropagation/reload and31 tests pass. No new accuracy claim.
 Restart both conditions with new IDs from E021 when charged; optimizer state
 was not saved. S003 remains current. See run note/compact interruption evidence.
+
+
+## D-E099-JZ / D-E100-JZ — final independent V2 and S010 checks
+
+Jason authorized last pushes. E099 selects exactly three linear SVM penalties
+using fitting-only CV on already verified V2 features. E100 tests only20% and50%
+V2 probability blends against S010 development982 correct, require +3, tie lower
+V2 weight. No label-only blending, broad grid or new encoder. S010 arrays are
+not locally available: prepare a private export and wait for actual files.
+Never claim unexecuted blend results. Preserve all prior CSVs. See run notes
+for checks, source roles, actual execution and limitations.
