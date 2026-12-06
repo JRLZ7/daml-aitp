@@ -74,6 +74,9 @@ class CachedFinetuneTests(unittest.TestCase):
                                                    mean=(.485, .456, .406), std=(.229, .224, .225))
                 self.head = nn.Linear(32, num_classes)
 
+            def pretrained_backbone(self):
+                return self.encoder
+
             def forward(self, images):
                 return self.head(self.encoder(images))
 

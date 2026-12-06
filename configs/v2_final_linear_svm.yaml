@@ -1,0 +1,21 @@
+data:
+  directory: /Users/jasonzhou/Documents/Github/daml-aitp/data/raw
+  split_directory: splits
+component:
+  checkpoint: /Users/jasonzhou/Documents/Github/daml-aitp/outputs/E021-convnextv2-frozen-v1/best.pt
+  cache_directory: /Users/jasonzhou/Documents/Github/daml-aitp/outputs/E021-convnextv2-frozen-v1
+  cache_format: features_pt
+reference_predictions: /Users/jasonzhou/Documents/Github/daml-aitp/outputs/E021-convnextv2-frozen-v1/val_predictions.csv
+seed: 42
+cpu_threads: 4
+folds: 3
+C_values:
+- 0.1
+- 1.0
+- 10.0
+scaling:
+- none
+class_weights:
+- null
+decision_id: D-E099-JZ
+reference_run: E021-convnextv2-frozen-v1

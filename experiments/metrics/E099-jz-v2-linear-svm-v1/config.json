@@ -1,0 +1,28 @@
+{
+  "C_values": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "class_weights": [
+    null
+  ],
+  "component": {
+    "cache_directory": "/Users/jasonzhou/Documents/Github/daml-aitp/outputs/E021-convnextv2-frozen-v1",
+    "cache_format": "features_pt",
+    "checkpoint": "/Users/jasonzhou/Documents/Github/daml-aitp/outputs/E021-convnextv2-frozen-v1/best.pt"
+  },
+  "cpu_threads": 4,
+  "data": {
+    "directory": "/Users/jasonzhou/Documents/Github/daml-aitp/data/raw",
+    "split_directory": "splits"
+  },
+  "decision_id": "D-E099-JZ",
+  "folds": 3,
+  "reference_predictions": "/Users/jasonzhou/Documents/Github/daml-aitp/outputs/E021-convnextv2-frozen-v1/val_predictions.csv",
+  "reference_run": "E021-convnextv2-frozen-v1",
+  "scaling": [
+    "none"
+  ],
+  "seed": 42
+}

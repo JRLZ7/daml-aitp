@@ -2527,3 +2527,46 @@ with no final score. Partial950/1066 regresses versus964; full treatment unrun.
 Diagnostic backpropagation/reload and31 tests pass. No new accuracy claim.
 Restart both conditions with new IDs from E021 when charged; optimizer state
 was not saved. S003 remains current. See run note/compact interruption evidence.
+
+
+## D-E099-JZ / D-E100-JZ — final independent V2 and S010 checks
+
+Jason authorized last pushes. E099 selects exactly three linear SVM penalties
+using fitting-only CV on already verified V2 features. E100 tests only20% and50%
+V2 probability blends against S010 development982 correct, require +3, tie lower
+V2 weight. No label-only blending, broad grid or new encoder. S010 arrays are
+not locally available: prepare a private export and wait for actual files.
+Never claim unexecuted blend results. Preserve all prior CSVs. See run notes
+for checks, source roles, actual execution and limitations.
+
+
+### D-E099-JZ outcome
+
+Three fitting-only CV penalties selected C1. Calibrated linear SVM regressed
+by7 validation images (957 versus964); preserve negative result and existing
+V2 head. Saved-bundle exact prediction parity passed. E100 remains separate.
+
+
+### D-E100-JZ outcome — retain S010
+
+Actual supplied S010 scores pass source checksum/order checks.20%/50% V2 blends
+regress by8/13 correct (974/969 versus982). Both fail gate; no new submission.
+S010 independently reconstructed all1340 test labels from pinned cached members,
+including exact original Windows CSV bytes. Git LF checksum differs only by
+line endings. Source scores remain private/ignored. No official test-score or
+fresh-image inference claim. See run note for scoped/full-suite check outcomes.
+
+
+## D-S010-FREEZE — final reproducibility cleanup
+
+2026-12-05. Jason requested the most effective final push. Retain S010; both
+predeclared V2 blends and the calibrated V2 SVM regressed. No new model sweep.
+Fix the miniature test model to implement the existing pretrained_backbone API;
+keep production preprocessing unchanged. Actual-image float32 batch-size checks
+retain exact labels and use1e-7 probability tolerance, rather than invalid1e-12
+precision. Saved-classifier roundtrips remain strict. Clear generated notebook
+outputs under AGENTS policy and verify all source cells unchanged and parseable.
+All92 tests pass after cleanup. No weights, training configuration or selected
+CSV bytes changed. Add FINAL_S010_HANDOFF with actual scores, both line-ending
+hashes, reproducible cached-score command and missing private Gradescope assets.
+Codex implemented/checked under Jason direction. No Kaggle or Gradescope upload.
