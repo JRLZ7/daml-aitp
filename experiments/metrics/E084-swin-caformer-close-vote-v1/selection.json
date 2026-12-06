@@ -1,0 +1,109 @@
+{
+  "candidates": [
+    {
+      "changed": 29,
+      "correct_gain": 9,
+      "fixed": 17,
+      "fold_gains": [
+        4,
+        0,
+        5
+      ],
+      "margin": 0.1,
+      "order": 0,
+      "positive_folds": 2,
+      "regressed": 8,
+      "weight": 0.15
+    },
+    {
+      "changed": 29,
+      "correct_gain": 9,
+      "fixed": 17,
+      "fold_gains": [
+        4,
+        0,
+        5
+      ],
+      "margin": 0.2,
+      "order": 0,
+      "positive_folds": 2,
+      "regressed": 8,
+      "weight": 0.15
+    },
+    {
+      "changed": 46,
+      "correct_gain": 7,
+      "fixed": 22,
+      "fold_gains": [
+        7,
+        0,
+        0
+      ],
+      "margin": 0.2,
+      "order": 1,
+      "positive_folds": 1,
+      "regressed": 15,
+      "weight": 0.25
+    },
+    {
+      "changed": 41,
+      "correct_gain": 6,
+      "fixed": 20,
+      "fold_gains": [
+        7,
+        -1,
+        0
+      ],
+      "margin": 0.1,
+      "order": 1,
+      "positive_folds": 1,
+      "regressed": 14,
+      "weight": 0.25
+    },
+    {
+      "changed": 18,
+      "correct_gain": 4,
+      "fixed": 10,
+      "fold_gains": [
+        3,
+        -3,
+        4
+      ],
+      "margin": 0.1,
+      "order": 2,
+      "pair_support": 0.55,
+      "positive_folds": 2,
+      "regressed": 6
+    },
+    {
+      "changed": 26,
+      "correct_gain": 3,
+      "fixed": 12,
+      "fold_gains": [
+        3,
+        -4,
+        4
+      ],
+      "margin": 0.2,
+      "order": 2,
+      "pair_support": 0.55,
+      "positive_folds": 2,
+      "regressed": 9
+    }
+  ],
+  "selected": {
+    "changed": 29,
+    "correct_gain": 9,
+    "fixed": 17,
+    "fold_gains": [
+      4,
+      0,
+      5
+    ],
+    "margin": 0.1,
+    "order": 0,
+    "positive_folds": 2,
+    "regressed": 8,
+    "weight": 0.15
+  }
+}

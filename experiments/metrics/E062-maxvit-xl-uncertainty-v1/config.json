@@ -1,0 +1,24 @@
+{
+  "margins": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "members": [
+    [
+      "configs/convnextv2_large_svm.yaml",
+      "E052-convnextv2-large-svm-v1"
+    ],
+    [
+      "configs/maxvit_xl_svm.yaml",
+      "E060-maxvit-xl-svm-v1"
+    ]
+  ],
+  "minimum_validation_gain": 3,
+  "reference": "E061-maxvit-xl-seven-member-v1",
+  "weights": [
+    0.2,
+    0.25,
+    0.3333333333333333
+  ]
+}

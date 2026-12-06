@@ -1,0 +1,138 @@
+{
+  "candidates": [
+    {
+      "changed": 48,
+      "correct_gain": 3,
+      "fixed": 19,
+      "fold_gains": [
+        3,
+        -2,
+        2
+      ],
+      "index": 1,
+      "margin": null,
+      "positive_folds": 2,
+      "regressed": 16,
+      "weight": 0.2
+    },
+    {
+      "changed": 28,
+      "correct_gain": 2,
+      "fixed": 12,
+      "fold_gains": [
+        2,
+        -3,
+        3
+      ],
+      "index": 0,
+      "margin": null,
+      "positive_folds": 2,
+      "regressed": 10,
+      "weight": 0.1
+    },
+    {
+      "changed": 28,
+      "correct_gain": 2,
+      "fixed": 12,
+      "fold_gains": [
+        2,
+        -3,
+        3
+      ],
+      "index": 3,
+      "margin": 0.15,
+      "positive_folds": 2,
+      "regressed": 10,
+      "weight": 0.1
+    },
+    {
+      "changed": 44,
+      "correct_gain": 2,
+      "fixed": 17,
+      "fold_gains": [
+        3,
+        -2,
+        1
+      ],
+      "index": 4,
+      "margin": 0.15,
+      "positive_folds": 2,
+      "regressed": 15,
+      "weight": 0.2
+    },
+    {
+      "changed": 63,
+      "correct_gain": 2,
+      "fixed": 28,
+      "fold_gains": [
+        3,
+        -2,
+        1
+      ],
+      "index": 6,
+      "positive_folds": 2,
+      "regressed": 26,
+      "replace": 2
+    },
+    {
+      "changed": 44,
+      "correct_gain": -1,
+      "fixed": 18,
+      "fold_gains": [
+        2,
+        -1,
+        -2
+      ],
+      "index": 7,
+      "positive_folds": 1,
+      "regressed": 19,
+      "replace": 3
+    },
+    {
+      "changed": 67,
+      "correct_gain": -6,
+      "fixed": 23,
+      "fold_gains": [
+        2,
+        -7,
+        -1
+      ],
+      "index": 5,
+      "margin": 0.15,
+      "positive_folds": 1,
+      "regressed": 29,
+      "weight": 0.3
+    },
+    {
+      "changed": 77,
+      "correct_gain": -7,
+      "fixed": 27,
+      "fold_gains": [
+        1,
+        -7,
+        -1
+      ],
+      "index": 2,
+      "margin": null,
+      "positive_folds": 1,
+      "regressed": 34,
+      "weight": 0.3
+    }
+  ],
+  "selected": {
+    "changed": 48,
+    "correct_gain": 3,
+    "fixed": 19,
+    "fold_gains": [
+      3,
+      -2,
+      2
+    ],
+    "index": 1,
+    "margin": null,
+    "positive_folds": 2,
+    "regressed": 16,
+    "weight": 0.2
+  },
+  "swin_standalone_correct": 3781
+}

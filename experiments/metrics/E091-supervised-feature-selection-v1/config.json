@@ -1,0 +1,26 @@
+{
+  "blends": [
+    0.15,
+    0.3
+  ],
+  "dimensions": [
+    512,
+    1024
+  ],
+  "features": [
+    "configs/convnextv2_large_svm.yaml",
+    "configs/maxvit_xl_svm.yaml",
+    "configs/vit_large_svm.yaml",
+    "configs/caformer_b36_svm.yaml",
+    "configs/swin_large_svm.yaml"
+  ],
+  "fitting_gain": 3,
+  "margin": 0.2,
+  "penalties": [
+    0.5,
+    2.0
+  ],
+  "reference": "E077-venue-pair-specialists-v1",
+  "temperature": 0.1,
+  "validation_gain": 2
+}

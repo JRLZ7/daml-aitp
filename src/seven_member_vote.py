@@ -33,7 +33,7 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def compare(output, runs=RUNS):
+def compare(output, runs=RUNS, *, fitting_selector=None, fold_observer=None):
     source = load_config(repo_path('configs/e047_final_refit.yaml'))
     mp = repo_path(source['source_manifest'])
     manifest = checked_manifest(mp)
@@ -70,6 +70,9 @@ def compare(output, runs=RUNS):
         bundles.append(bundle)
     counts = []
     coverage = np.zeros(len(target), dtype=int)
+    if fitting_selector is not None:
+        six_oof, new_oof = np.empty_like(retained_predictions), np.empty_like(retained_predictions)
+        fold_ids = np.empty(len(target), dtype=int)
     for fold in folds:
         training, scoring = set(fold['fitting_ids']), set(fold['heldout_ids'])
         if training & scoring or training | scoring != set(ids):
@@ -77,10 +80,19 @@ def compare(output, runs=RUNS):
         a, b = [np.isin(ids, list(part)) for part in [training, scoring]]
         joined = retained_predictions[b].copy()
         fold_counts = []
-        for bundle, (train, _) in zip(bundles, features):
+        fold_models, fold_members = [], []
+        for index, (bundle, (train, _)) in enumerate(zip(bundles, features)):
             model, _ = fit_svm(bundle, train[a], target[a], classes, metadata, 42)
-            joined += probabilities(model, normalized_features([train[b]]).double().numpy(), len(classes))
+            member = probabilities(model, normalized_features([train[b]]).double().numpy(), len(classes))
+            if fitting_selector is not None and index == 1:
+                six_oof[b], new_oof[b], fold_ids[b] = joined / 6, member, fold['fold']
+            if fold_observer is not None:
+                fold_models.append(model)
+                fold_members.append(member)
+            joined += member
             fold_counts.append(int((joined.argmax(1) == target[b]).sum()))
+        if fold_observer is not None:
+            fold_observer(b, fold_models, fold_members, (joined-fold_members[-1])/6)
         coverage[b] += 1
         counts.append({'fold': fold['fold'], 'examples': int(b.sum()),
                        'six_correct': fold_counts[0], 'seven_correct': fold_counts[1]})
@@ -89,6 +101,8 @@ def compare(output, runs=RUNS):
     old = read(reference/'metrics.json')
     if [row['six_correct'] for row in counts] != [row['six_member_correct'] for row in old['fitting_folds']]:
         raise ValueError('Current E053 fitting control does not reproduce the stored result')
+    if fitting_selector is not None:
+        fitting_selector(six_oof, new_oof, target, fold_ids, counts, [train for train, _ in features])
     six_path, candidate_path = reference/'val_predictions.csv', folders[1]/'val_predictions.csv'
     for p in [six_path, candidate_path]:
         hashes[str(p)] = sha256(p)

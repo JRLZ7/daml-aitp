@@ -1,0 +1,85 @@
+{
+  "source": {
+    "identifier": "swin_large_patch4_window7_224.ms_in22k_ft_in1k",
+    "revision": "e05e58ff5362edd212120dffaff3206a633c5534",
+    "url": "https://huggingface.co/timm/swin_large_patch4_window7_224.ms_in22k_ft_in1k/blob/e05e58ff5362edd212120dffaff3206a633c5534/model.safetensors",
+    "documentation": "https://huggingface.co/timm/swin_large_patch4_window7_224.ms_in22k_ft_in1k/blob/e05e58ff5362edd212120dffaff3206a633c5534/README.md",
+    "training_dataset": "ImageNet-22k pretraining; ImageNet-1k fine-tuning by the original Swin authors",
+    "sha256": "ccdcb5b425de65ed85875d5897681a72f7406c3fc07e087e933bace0c83807fd",
+    "file_sha256": {
+      "config.json": "0e9b97a0e84ef34376eb5a696814e1f2d46d74456b55013ff8e8f85a6c67ca3e",
+      "model.safetensors": "ccdcb5b425de65ed85875d5897681a72f7406c3fc07e087e933bace0c83807fd",
+      "README.md": "e6ca8c38eecdc908faf1769c5630855e270a8151483ed021fd1fd33c54ef0e4f"
+    },
+    "model_config": {
+      "architecture": "swin_large_patch4_window7_224",
+      "num_classes": 1000,
+      "num_features": 1536,
+      "global_pool": "avg",
+      "pretrained_cfg": {
+        "tag": "ms_in22k_ft_in1k",
+        "custom_load": false,
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "fixed_input_size": true,
+        "interpolation": "bicubic",
+        "crop_pct": 0.9,
+        "crop_mode": "center",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "num_classes": 1000,
+        "pool_size": [
+          7,
+          7
+        ],
+        "first_conv": "patch_embed.proj",
+        "classifier": "head.fc",
+        "license": "mit"
+      }
+    },
+    "timm_version": "1.0.22",
+    "checkpoint_filter": "timm.models.swin_transformer.checkpoint_filter_fn (regenerated buffers only)",
+    "transforms": "Compose(\n    Resize(size=248, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=[224, 224])\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+    "preprocessing": {
+      "policy": "timm_published_eval",
+      "timm_version": "1.0.22",
+      "data_config": {
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "interpolation": "bicubic",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "crop_pct": 0.9,
+        "crop_mode": "center"
+      }
+    }
+  },
+  "samples": 16,
+  "cpu_threads": 4,
+  "batch_size": 4,
+  "seconds": 5.36670499999309,
+  "projected_extraction_minutes": 29.779622432253323,
+  "available_gib": 13.96718978881836
+}

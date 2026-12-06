@@ -1,0 +1,154 @@
+{
+  "candidates": [
+    {
+      "active": 164,
+      "changed": 14,
+      "correct_gain": 2,
+      "fold_deltas": [
+        -1,
+        3,
+        0
+      ],
+      "margin": 0.1,
+      "positive_folds": 1,
+      "weight": 0.2
+    },
+    {
+      "active": 321,
+      "changed": 24,
+      "correct_gain": 2,
+      "fold_deltas": [
+        -1,
+        2,
+        1
+      ],
+      "margin": 0.2,
+      "positive_folds": 2,
+      "weight": 0.2
+    },
+    {
+      "active": 321,
+      "changed": 40,
+      "correct_gain": 1,
+      "fold_deltas": [
+        1,
+        2,
+        -2
+      ],
+      "margin": 0.2,
+      "positive_folds": 2,
+      "weight": 0.25
+    },
+    {
+      "active": 89,
+      "changed": 7,
+      "correct_gain": 0,
+      "fold_deltas": [
+        0,
+        2,
+        -2
+      ],
+      "margin": 0.05,
+      "positive_folds": 1,
+      "weight": 0.2
+    },
+    {
+      "active": 89,
+      "changed": 10,
+      "correct_gain": 0,
+      "fold_deltas": [
+        0,
+        2,
+        -2
+      ],
+      "margin": 0.05,
+      "positive_folds": 1,
+      "weight": 0.25
+    },
+    {
+      "active": 164,
+      "changed": 19,
+      "correct_gain": 0,
+      "fold_deltas": [
+        -1,
+        2,
+        -1
+      ],
+      "margin": 0.1,
+      "positive_folds": 1,
+      "weight": 0.25
+    },
+    {
+      "active": 164,
+      "changed": 26,
+      "correct_gain": 0,
+      "fold_deltas": [
+        0,
+        2,
+        -2
+      ],
+      "margin": 0.1,
+      "positive_folds": 1,
+      "weight": 0.3333333333333333
+    },
+    {
+      "active": 89,
+      "changed": 12,
+      "correct_gain": -1,
+      "fold_deltas": [
+        0,
+        1,
+        -2
+      ],
+      "margin": 0.05,
+      "positive_folds": 1,
+      "weight": 0.3333333333333333
+    },
+    {
+      "active": 321,
+      "changed": 61,
+      "correct_gain": -3,
+      "fold_deltas": [
+        0,
+        -1,
+        -2
+      ],
+      "margin": 0.2,
+      "positive_folds": 0,
+      "weight": 0.3333333333333333
+    }
+  ],
+  "equal_fitting_folds": [
+    {
+      "examples": 1421,
+      "fold": 0,
+      "seven_correct": 1289,
+      "six_correct": 1286
+    },
+    {
+      "examples": 1420,
+      "fold": 1,
+      "seven_correct": 1292,
+      "six_correct": 1287
+    },
+    {
+      "examples": 1420,
+      "fold": 2,
+      "seven_correct": 1296,
+      "six_correct": 1285
+    }
+  ],
+  "selected": {
+    "active": 321,
+    "changed": 24,
+    "correct_gain": 2,
+    "fold_deltas": [
+      -1,
+      2,
+      1
+    ],
+    "margin": 0.2,
+    "positive_folds": 2,
+    "weight": 0.2
+  }
+}

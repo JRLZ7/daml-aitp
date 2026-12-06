@@ -1,0 +1,18 @@
+{
+  "changed_vs_s010": 4,
+  "csv": "submissions/final/E047_MaxViT_XL_venue_S011.csv",
+  "csv_sha256": "e604b563c59f62e1696422d0cc898d83761618389f7de7cc1d29636fad5cb6ed",
+  "feature_replay_max_abs_diff": [
+    0.0,
+    1.043081283569336e-07,
+    8.58306884765625e-06
+  ],
+  "routed": 54,
+  "rows": 1340,
+  "s010_sha256": "242144a0db85a723205c7b7f729770bc692b92e4e3bac5b3a6d544dc0133f2cb",
+  "specialist_fitting_rows": 242,
+  "test_accuracy": null,
+  "uploaded": false,
+  "validation_replay_rows": 6,
+  "weight": 0.75
+}

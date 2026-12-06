@@ -1,0 +1,24 @@
+{
+  "fitting_gain": 3,
+  "margins": [
+    0.1,
+    0.2
+  ],
+  "recipes": [
+    {
+      "weight": 0.15
+    },
+    {
+      "weight": 0.25
+    },
+    {
+      "pair_support": 0.55
+    }
+  ],
+  "reference": "E077-venue-pair-specialists-v1",
+  "sources": [
+    "E079-swin-large-svm-v1",
+    "E070-caformer-b36-svm-v1"
+  ],
+  "validation_gain": 2
+}

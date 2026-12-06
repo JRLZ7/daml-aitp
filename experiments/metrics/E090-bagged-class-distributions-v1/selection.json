@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "blend": 0.15,
+      "changed": 55,
+      "class_fraction": 0.4,
+      "correct_gain": 11,
+      "dimensions": 48,
+      "fixed": 29,
+      "fold_gains": [
+        9,
+        -1,
+        3
+      ],
+      "order": 0,
+      "positive_folds": 2,
+      "regressed": 18
+    },
+    {
+      "blend": 0.3,
+      "changed": 80,
+      "class_fraction": 0.4,
+      "correct_gain": 7,
+      "dimensions": 48,
+      "fixed": 35,
+      "fold_gains": [
+        10,
+        -6,
+        3
+      ],
+      "order": 1,
+      "positive_folds": 2,
+      "regressed": 28
+    }
+  ],
+  "eligible": 206,
+  "selected": {
+    "blend": 0.15,
+    "changed": 55,
+    "class_fraction": 0.4,
+    "correct_gain": 11,
+    "dimensions": 48,
+    "fixed": 29,
+    "fold_gains": [
+      9,
+      -1,
+      3
+    ],
+    "order": 0,
+    "positive_folds": 2,
+    "regressed": 18
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "minimum_validation_gain": 3,
+  "offset_bound": 0.05,
+  "recipes": [
+    {
+      "penalty": 1
+    },
+    {
+      "penalty": 5
+    },
+    {
+      "penalty": 20
+    },
+    {
+      "blend": 0.2,
+      "power": 0.5
+    },
+    {
+      "blend": 0.35,
+      "power": 0.5
+    },
+    {
+      "blend": 0.2,
+      "power": 2.0
+    },
+    {
+      "blend": 0.35,
+      "power": 2.0
+    }
+  ],
+  "reference": "E062-maxvit-xl-uncertainty-v1"
+}

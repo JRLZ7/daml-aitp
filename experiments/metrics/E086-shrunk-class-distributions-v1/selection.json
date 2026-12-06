@@ -1,0 +1,149 @@
+{
+  "candidates": [
+    {
+      "blend": 0.3,
+      "changed": 102,
+      "class_fraction": 0.4,
+      "correct_gain": 14,
+      "dimensions": 48,
+      "fixed": 48,
+      "fold_gains": [
+        15,
+        -4,
+        3
+      ],
+      "order": 3,
+      "positive_folds": 2,
+      "regressed": 34
+    },
+    {
+      "blend": 0.15,
+      "changed": 71,
+      "class_fraction": 0.1,
+      "correct_gain": 12,
+      "dimensions": 96,
+      "fixed": 35,
+      "fold_gains": [
+        11,
+        0,
+        1
+      ],
+      "order": 4,
+      "positive_folds": 2,
+      "regressed": 23
+    },
+    {
+      "blend": 0.15,
+      "changed": 59,
+      "class_fraction": 0.1,
+      "correct_gain": 11,
+      "dimensions": 48,
+      "fixed": 31,
+      "fold_gains": [
+        9,
+        3,
+        -1
+      ],
+      "order": 0,
+      "positive_folds": 2,
+      "regressed": 20
+    },
+    {
+      "blend": 0.15,
+      "changed": 60,
+      "class_fraction": 0.4,
+      "correct_gain": 11,
+      "dimensions": 48,
+      "fixed": 30,
+      "fold_gains": [
+        10,
+        -1,
+        2
+      ],
+      "order": 2,
+      "positive_folds": 2,
+      "regressed": 19
+    },
+    {
+      "blend": 0.3,
+      "changed": 104,
+      "class_fraction": 0.1,
+      "correct_gain": 11,
+      "dimensions": 96,
+      "fixed": 47,
+      "fold_gains": [
+        14,
+        -1,
+        -2
+      ],
+      "order": 5,
+      "positive_folds": 1,
+      "regressed": 36
+    },
+    {
+      "blend": 0.3,
+      "changed": 109,
+      "class_fraction": 0.4,
+      "correct_gain": 11,
+      "dimensions": 96,
+      "fixed": 48,
+      "fold_gains": [
+        9,
+        -3,
+        5
+      ],
+      "order": 7,
+      "positive_folds": 2,
+      "regressed": 37
+    },
+    {
+      "blend": 0.15,
+      "changed": 73,
+      "class_fraction": 0.4,
+      "correct_gain": 9,
+      "dimensions": 96,
+      "fixed": 34,
+      "fold_gains": [
+        8,
+        -3,
+        4
+      ],
+      "order": 6,
+      "positive_folds": 2,
+      "regressed": 25
+    },
+    {
+      "blend": 0.3,
+      "changed": 104,
+      "class_fraction": 0.1,
+      "correct_gain": 8,
+      "dimensions": 48,
+      "fixed": 45,
+      "fold_gains": [
+        12,
+        -3,
+        -1
+      ],
+      "order": 1,
+      "positive_folds": 1,
+      "regressed": 37
+    }
+  ],
+  "eligible": 275,
+  "selected": {
+    "blend": 0.3,
+    "changed": 102,
+    "class_fraction": 0.4,
+    "correct_gain": 14,
+    "dimensions": 48,
+    "fixed": 48,
+    "fold_gains": [
+      15,
+      -4,
+      3
+    ],
+    "order": 3,
+    "positive_folds": 2,
+    "regressed": 34
+  }
+}

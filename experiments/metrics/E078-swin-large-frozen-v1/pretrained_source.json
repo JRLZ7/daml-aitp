@@ -1,0 +1,77 @@
+{
+  "checkpoint_filter": "timm.models.swin_transformer.checkpoint_filter_fn (regenerated buffers only)",
+  "documentation": "https://huggingface.co/timm/swin_large_patch4_window7_224.ms_in22k_ft_in1k/blob/e05e58ff5362edd212120dffaff3206a633c5534/README.md",
+  "file_sha256": {
+    "README.md": "e6ca8c38eecdc908faf1769c5630855e270a8151483ed021fd1fd33c54ef0e4f",
+    "config.json": "0e9b97a0e84ef34376eb5a696814e1f2d46d74456b55013ff8e8f85a6c67ca3e",
+    "model.safetensors": "ccdcb5b425de65ed85875d5897681a72f7406c3fc07e087e933bace0c83807fd"
+  },
+  "identifier": "swin_large_patch4_window7_224.ms_in22k_ft_in1k",
+  "model_config": {
+    "architecture": "swin_large_patch4_window7_224",
+    "global_pool": "avg",
+    "num_classes": 1000,
+    "num_features": 1536,
+    "pretrained_cfg": {
+      "classifier": "head.fc",
+      "crop_mode": "center",
+      "crop_pct": 0.9,
+      "custom_load": false,
+      "first_conv": "patch_embed.proj",
+      "fixed_input_size": true,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "license": "mit",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "num_classes": 1000,
+      "pool_size": [
+        7,
+        7
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "tag": "ms_in22k_ft_in1k"
+    }
+  },
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "center",
+      "crop_pct": 0.9,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "revision": "e05e58ff5362edd212120dffaff3206a633c5534",
+  "sha256": "ccdcb5b425de65ed85875d5897681a72f7406c3fc07e087e933bace0c83807fd",
+  "timm_version": "1.0.22",
+  "training_dataset": "ImageNet-22k pretraining; ImageNet-1k fine-tuning by the original Swin authors",
+  "transforms": "Compose(\n    Resize(size=248, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=[224, 224])\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+  "url": "https://huggingface.co/timm/swin_large_patch4_window7_224.ms_in22k_ft_in1k/blob/e05e58ff5362edd212120dffaff3206a633c5534/model.safetensors"
+}

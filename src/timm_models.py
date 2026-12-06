@@ -56,6 +56,18 @@ def state_digest(module):
     return digest.hexdigest()
 
 
+class DinoSceneFeatures(nn.Module):
+    def __init__(self, backbone):
+        super().__init__()
+        self.backbone = backbone
+
+    def forward(self, images):
+        layers = self.backbone.get_intermediate_layers(images, n=4, return_prefix_tokens=True, norm=True)
+        class_tokens = [tokens[:, 0] for _, tokens in layers]
+        final_patches = layers[-1][0].mean(1)
+        return torch.cat([*class_tokens, final_patches], dim=1)
+
+
 class TimmSceneClassifier(nn.Module):
     def __init__(self, identifier, model_config, num_classes):
         super().__init__()
@@ -79,7 +91,13 @@ class TimmSceneClassifier(nn.Module):
         if model_config['num_features'] not in (self.encoder.num_features, feature_size):
             raise ValueError('Encoder feature dimensions differ from checkpoint configuration')
         self.encoder.reset_classifier(0)
+        if identifier == 'vit_small_patch8_224.dino':
+            self.encoder = DinoSceneFeatures(self.encoder)
+            feature_size *= 5
         self.head = nn.Linear(feature_size, num_classes)
+
+    def pretrained_backbone(self):
+        return self.encoder.backbone if isinstance(self.encoder, DinoSceneFeatures) else self.encoder
 
     def forward(self, images):
         return self.head(self.encoder(images))
@@ -88,7 +106,7 @@ class TimmSceneClassifier(nn.Module):
 def input_policy(model):
     from timm.data import create_transform, resolve_model_data_config
     # Published test resolution/crop where provided; deterministic for both splits.
-    data = canonical(resolve_model_data_config(model.encoder, use_test_size=True))
+    data = canonical(resolve_model_data_config(model.pretrained_backbone(), use_test_size=True))
     transform = create_transform(**data, is_training=False)
     return transform, {'policy': 'timm_published_eval', 'timm_version': TIMM_VERSION,
                        'data_config': data}
@@ -120,9 +138,18 @@ def prepare_model(identifier, num_classes):
         from timm.models.swin_transformer_v2 import checkpoint_filter_fn
         state = checkpoint_filter_fn(state, original)
         compatibility = 'timm.models.swin_transformer_v2.checkpoint_filter_fn'
+    elif identifier == 'swin_large_patch4_window7_224.ms_in22k_ft_in1k':
+        from timm.models.swin_transformer import checkpoint_filter_fn
+        filtered = checkpoint_filter_fn(state, original)
+        removed = state.keys()-filtered.keys()
+        if (any(not name.endswith(('relative_position_index', 'attn_mask')) for name in removed) or
+                any(name not in state or state[name] is not value for name, value in filtered.items())):
+            raise ValueError('Swin Large checkpoint filtering changed more than regenerated buffers')
+        state = filtered
+        compatibility = 'timm.models.swin_transformer.checkpoint_filter_fn (regenerated buffers only)'
     original.load_state_dict(state, strict=True)
     original.reset_classifier(0)
-    model.encoder.load_state_dict(original.state_dict(), strict=True)
+    model.pretrained_backbone().load_state_dict(original.state_dict(), strict=True)
     del original
     transform, preprocessing = input_policy(model)
     source = {
@@ -136,6 +163,8 @@ def prepare_model(identifier, num_classes):
         'checkpoint_filter': compatibility,
         'transforms': repr(transform), 'preprocessing': preprocessing,
     }
+    if isinstance(model.encoder, DinoSceneFeatures):
+        source['feature_policy'] = 'four normalized class tokens plus final mean patch token'
     return model, transform, preprocessing, source
 
 

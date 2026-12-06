@@ -1,0 +1,14 @@
+{
+  "candidate": "E070-caformer-b36-svm-v1",
+  "margins": [
+    null,
+    0.15
+  ],
+  "minimum_gain": 3,
+  "reference": "E062-maxvit-xl-uncertainty-v1",
+  "weights": [
+    0.1,
+    0.2,
+    0.3
+  ]
+}

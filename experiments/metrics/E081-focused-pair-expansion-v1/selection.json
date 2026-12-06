@@ -1,0 +1,145 @@
+{
+  "accepted_pairs": [],
+  "candidates": [
+    {
+      "changed": 3,
+      "correct_gain_vs_venue": 3,
+      "fold_gains": [
+        1,
+        0,
+        2
+      ],
+      "margin": null,
+      "positive_folds": 2,
+      "weight": 0.75
+    },
+    {
+      "changed": 8,
+      "correct_gain_vs_venue": -2,
+      "fold_gains": [
+        -2,
+        0,
+        0
+      ],
+      "margin": null,
+      "positive_folds": 0,
+      "weight": 1.0
+    },
+    {
+      "changed": 3,
+      "correct_gain_vs_venue": -3,
+      "fold_gains": [
+        0,
+        -2,
+        -1
+      ],
+      "margin": null,
+      "positive_folds": 0,
+      "weight": 0.5
+    }
+  ],
+  "expansion": [
+    {
+      "accepted": false,
+      "changed": 2,
+      "correct_gain": -1,
+      "fold_gains": [
+        -1,
+        0,
+        0
+      ],
+      "labels": [
+        "bookstore",
+        "library"
+      ],
+      "routed": 72
+    },
+    {
+      "accepted": false,
+      "changed": 3,
+      "correct_gain": 1,
+      "fold_gains": [
+        2,
+        0,
+        -1
+      ],
+      "labels": [
+        "bakery",
+        "deli"
+      ],
+      "routed": 59
+    },
+    {
+      "accepted": false,
+      "changed": 3,
+      "correct_gain": -1,
+      "fold_gains": [
+        0,
+        0,
+        -1
+      ],
+      "labels": [
+        "deli",
+        "grocerystore"
+      ],
+      "routed": 67
+    },
+    {
+      "accepted": false,
+      "changed": 1,
+      "correct_gain": -1,
+      "fold_gains": [
+        0,
+        0,
+        -1
+      ],
+      "labels": [
+        "classroom",
+        "kindergarden"
+      ],
+      "routed": 49
+    },
+    {
+      "accepted": false,
+      "changed": 1,
+      "correct_gain": 1,
+      "fold_gains": [
+        0,
+        1,
+        0
+      ],
+      "labels": [
+        "bar",
+        "restaurant"
+      ],
+      "routed": 36
+    },
+    {
+      "accepted": false,
+      "changed": 3,
+      "correct_gain": 1,
+      "fold_gains": [
+        1,
+        0,
+        0
+      ],
+      "labels": [
+        "airport_inside",
+        "subway"
+      ],
+      "routed": 33
+    }
+  ],
+  "selected": {
+    "changed": 3,
+    "correct_gain_vs_venue": 3,
+    "fold_gains": [
+      1,
+      0,
+      2
+    ],
+    "margin": null,
+    "positive_folds": 2,
+    "weight": 0.75
+  }
+}

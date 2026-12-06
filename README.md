@@ -921,4 +921,83 @@ The MaxViT XL pilot sequences E059 through E061 via scripts/run_maxvit_xl_pipeli
 
 E061 reached 979/1,066 and passed the gate. The fresh-image verifier scripts/verify_maxvit_xl.ps1 runs the actual E060 classifier. The final-fit controller scripts/run_maxvit_xl_submission.ps1 waits for its proof, then runs the refit and export subcommands of python -m src.large_final_submission with --maxvit-xl. See the E060 category audit for descriptive strengths and regressions.
 
+E062 tests a larger MaxViT XL vote on examples with a small top-two probability
+margin among the other six members. Run `python -m src.uncertainty_vote` with
+the saved E047, E052, E053, E060, and E061 artifacts and a fresh run ID and
+note. It uses cached features on CPU and writes `selection.json` before
+scoring validation. `completion.json` records the outcome. E062 reached
+982/1,066 against E061's 979/1,066. `python -m src.uncertainty_vote --export`
+applies the passing rule to the verified S009 cache and writes a separate CSV.
+Use a fresh export ID and destination when reproducing this export.
+[Validation metrics](experiments/metrics/E062-maxvit-xl-uncertainty-v1/metrics.json)
+[Export verification](experiments/metrics/S010-maxvit-xl-uncertainty-v1/verification.json)
+
+E063 tests whether the closest labeled images agree on the runner-up when
+the fixed E062 vote is close. Run `python -m src.neighbor_vote` with a fresh
+run ID and note, the E062 artifacts, and the same frozen CPU caches. The
+experiment locks its rule in `selection.json` before validation and writes
+`completion.json` at exit. E063 retained E062 because no candidate improved
+two fitting folds. [Fitting results](experiments/metrics/E063-dual-encoder-neighbors-v1/selection.json)
+
+`python -m src.kernel_fusion` reproduces the E064 kernel-fusion comparison
+with a fresh run ID and note and the E052, E060, and E055 feature artifacts.
+The selected blend scored 977/1,066, below E062's 982. The run also saves
+E062's reconstructed fitting predictions for selective-view experiments.
+[Validation metrics](experiments/metrics/E064-kernel-fusion-v1/metrics.json)
+
+The follow-up modules `src.selective_flip`, `src.member_pooling`,
+`src.all_member_kernel`, `src.classwise_pooling`, and `src.top_two_vote`
+compare the respective E065, E066, E067, E069, and E072 rules with E062.
+Use the saved artifacts named in each run's config and a fresh run ID and
+note. E066's `member_fitting_probabilities.npz` contains the aligned seven
+fitting-fold vote arrays for the later cached comparisons. These runs did
+not advance a candidate over E062.
+
+E068 uses `configs/caformer_b36_frozen.yaml` with the shared trainer and
+the benchmarked CAFormer B36 source. The pinned repository revision and
+file digests live in `configs/backbone_sources.json`. The loader verifies
+them before extracting features.
+
+After E068, use the fixed `configs/caformer_b36_svm.yaml` recipe with
+`src.svm_search` and compare using `python -m src.caformer_vote`. E071 did
+not pass its validation gate. `python -m src.selective_flip --context`
+tests selective long-axis views and `python -m src.classwise_pooling --prune`
+tests one-member removal. Reserve fresh IDs and notes for reproductions.
+
+`python -m src.venue_specialist --pairs` evaluates the E077 pair-specific
+venue rule. It scored 983/1,066, up from 982/1,066 for E062. The runnable
+`python -m src.venue_submission` comparison export uses the verified E077,
+E062, S009 and S010 artifacts and the pinned feature caches. Use a fresh
+export ID and destination to reproduce it. S011 is a separate comparison
+with four labels changed from S010 and an unknown official score.
+[Validation metrics](experiments/metrics/E077-venue-pair-specialists-v1/metrics.json)
+[Export verification](experiments/metrics/S011-venue-pair-comparison-v1/verification.json)
+
+The follow-up comparisons `python -m src.venue_specialist --expand-pairs`,
+`python -m src.kernel_agreement`, and `python -m src.selective_flip --wide-frame`
+reproduce E081, E082, and E083 with fresh run IDs and the same input caches.
+None qualified for a new submission.
+
+`scripts/run_swin_large_pipeline.ps1` benchmarks the verified offline Swin
+Large source, then runs E078, E079, and E080 sequentially and writes a
+completion record. Its inputs are `configs/swin_large_frozen.yaml`,
+`configs/swin_large_svm.yaml`, and the pinned hub snapshot in the configured
+workspace cache. E080 scored 981/1,066. `python -m src.new_member_agreement`
+uses the E071 and E080 fitting probabilities for E084, which scored 982/1,066.
+Use fresh run IDs and notes to reproduce the pipeline.
+[Swin vote](experiments/metrics/E080-swin-large-complement-v1/metrics.json)
+[Joint vote](experiments/metrics/E084-swin-caformer-close-vote-v1/metrics.json)
+
+`python -m src.high_resolution_vote` evaluates E085 from the existing
+ConvNeXt checkpoints and fitting votes. It extracts the 384-pixel views
+for the eligible fitting rows. The tested rules changed no fitting labels
+and no new submission was selected.
+[Fitting results](experiments/metrics/E085-high-resolution-close-vote-v1/selection.json)
+
+`python -m src.shrunk_class_vote` and `python -m src.shrunk_class_vote --bagged`
+run the E086 and E090 class-distribution comparisons. Use
+`python -m src.supervised_feature_vote` for E091 and
+`python -m src.venue_third_vote` for E092. Reserve fresh run IDs and notes
+for reproductions. None of these rules improved on E077.
+
 The MaxViT XL trial produced a verified [S009 submission](submissions/final/E047_plus_MaxViT_XL_S009.csv). The final model uses all 5,327 labeled images for each classifier. It changes 15 labels versus S008. See [verification](experiments/metrics/S009-maxvit-xl-seven-member-v1/verification.json).

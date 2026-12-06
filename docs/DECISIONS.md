@@ -1597,3 +1597,547 @@ refit and local export for Spencer, and new official scoring is pending.
 D-F003 image verification reproduced 979/1,066. The MaxViT XL SVM final refit on 5,327 labeled rows converged without warnings and passed exact reload parity. The children's-room sample contains 16 positives. MaxViT XL alone scored 14, while both votes scored 13. The new equal vote reduced false positives from four to three. No class-specific weight was selected.
 
 D-F003 complete. S009 contains 1,340 verified local predictions. Exact equality of the first six saved member arrays confirms the S008 votes were reused. A separate equal-vote recomputation matched the entire new CSV. It differs from S008 on 15 images.
+
+## D-E062 - Test uncertainty-weighted MaxViT XL voting
+
+2026-12-05. Spencer requested an uncertainty-weighted vote against E061. Use
+the difference between the top two calibrated scores in the six-member vote
+to decide when to increase MaxViT XL's weight. On fitting predictions, compare
+the equal vote against margins of 0.05, 0.10 and 0.20 and MaxViT XL weights of
+0.20, 0.25 and 1/3. The other six members retain equal weight, and the vote is
+unchanged above the selected margin. Select before evaluating the shared
+validation set. A rule must add correct predictions overall and improve at
+least two fitting folds. Prefer more net correct predictions, then fewer
+changed predictions, then the smaller margin and lower weight. Require at
+least three more correct predictions than E061 on shared validation to export.
+The gate reflects the cost of promoting a small development-set change and
+does not establish statistical significance. Leave class-specific rules and
+final-fit comparisons outside this experiment. Reuse S009's cached test votes
+for a new local submission only if E062 passes. Codex runs the test for Spencer.
+
+E062 selected a 0.20 margin and 0.20 MaxViT XL weight. The fitting gains
+were -1, +2 and +1. Shared validation gained three correct predictions
+(five fixed, two regressed), reaching 982/1,066. The gate passed. S010 will
+apply the locked rule to verified S009 member probabilities. The small gain
+on reused validation warrants an official comparison when available.
+
+S010 completed. The export reproduced S009 before applying the fixed rule.
+An independent check matched all 1,340 output labels and verified the sample
+order and S009 checksum. The rule increased MaxViT XL's weight on 75 test
+rows and changed eight predicted labels. Official S010 accuracy is unknown.
+
+## D-E063 - Use neighbor agreement to resolve close calls
+
+2026-12-05. Spencer reports 91.71% external test accuracy for S010 and
+approved a fitting-only search for a neighbor agreement rule. Keep the E062
+weighted vote fixed. For its top-two probability gaps of at most 0.025,
+0.05, or 0.10, consider swapping the first and second predictions only when
+both ConvNeXt V2 Large and MaxViT XL neighborhoods favor the runner-up. Test
+at least four of the five closest neighbors or six of the seven, in each
+raw L2-normalized encoder feature space with cosine similarity. Use only
+fitting references outside each scored fold. The earlier standalone KNN
+underperformed, so use neighbors only to settle close decisions. Select by
+net correct, then fewer changes, tighter margin, and the smaller neighborhood.
+Require a positive net across fitting folds and improvements in at least
+two. If no rule qualifies, retain the control. Score the fixed rule once on
+the committed validation split with the 4,261 fitting rows as the reference
+index. A new local submission requires four extra correct validation examples
+over E062. If the gate passes, use the 5,327 labeled rows as the final
+reference index and extract test features only for rows meeting the locked
+margin. No test labels or reported test accuracy enter the rule selection.
+Codex implements and runs this experiment for Spencer.
+
+E063 completed. The best fitting result fixed one example in one fold.
+The broadest four-of-five rule fixed two errors and introduced two. No
+rule improved two folds, so validation reproduced E062 at 982/1,066 and
+S010 remains the current submission. Revisit retrieval if a different
+representation gives stronger fitting-fold agreement on close calls.
+[Fitting results](../experiments/metrics/E063-dual-encoder-neighbors-v1/selection.json)
+
+## D-E064 - Blend a classifier trained across encoder feature spaces
+
+2026-12-05. Spencer asked to continue improving from S010. E063's agreement
+rule affected too few fitting rows. Test whether fitting all labeled examples
+jointly in several encoder feature spaces adds useful evidence. Use cached
+ConvNeXt V2 Large, MaxViT XL, and the previously screened ViT Large. Keep
+E062 fixed as the control. Fit kernel ridge on L2-normalized blocks, with a
+linear kernel on the two larger S010 members, and linear and RBF kernels
+adding ViT Large. Give blocks equal weight. Use linear alpha 1 and RBF
+alpha 0.1, gamma 2 on unit-vector squared distances. Convert the one-hot
+regression scores with softmax temperature 0.10. Try blend weights of 0.10,
+0.20 and 0.30 on identical fitting folds. Each kernel's labels come only from
+the training partition of its fold. Select the rule with the highest net
+fitting gain, then fewer changed labels, lower weight and fixed listed
+recipe order. Require at least three additional fitting hits over E062,
+positive differences in two fitting folds, and at least three additional
+correct validation rows for a local export. Save the fitting predictions for
+reproduction. If the gate passes, use the locked rule and all labeled rows
+for the new classifier and confirm the resulting local CSV against the
+sample order and original S010 checksum. Codex runs the experiment for Spencer.
+
+E064 selected the three-block RBF blend at 30%. It gained 12 fitting hits
+across all three folds, but validation lost five (one correction, six
+regressions), reaching 977/1,066. The gate failed. Preserve S010.
+
+## D-E065 - Try a second image view for close ensemble decisions
+
+2026-12-05. E064's fusion failed the shared validation gate. Test actual
+horizontal flips for ConvNeXt V2 Large and MaxViT XL on close votes. Apply
+the flip to the transformed crop so crop geometry remains fixed. On rows
+where E062's top-two gap is at most 0.05, 0.10, or 0.15, keep the original
+E062 routing and member weights but average the original and flipped scores
+for MaxViT XL alone or for both large encoders. Train each SVM exclusively
+inside its existing fitting partition for fitting-fold predictions. Select
+using positive fitting net and gains in at least two folds. Rank by net,
+fewer changed predictions, smaller margin, and fewer flipped members.
+Only then extract the selected views on shared validation. A local export
+requires at least three additional correct validation predictions versus
+E062. The older crop experiment was on a different ensemble and motivates
+limiting image passes to cases with modest vote margins. Codex runs E065
+for Spencer on CPU.
+
+E065 selected both encoders at margin 0.05, with +2 fitting examples. On
+19 routed validation rows it introduced two errors and fixed none. The
+score was 980/1,066 and no export was promoted. [Metrics](../experiments/metrics/E065-selective-flip-v1/metrics.json)
+
+## D-E066 - Compare constrained global weights and power means
+
+2026-12-05. Spencer asked for continued improvement after S010. Preserve
+E062's original MaxViT routing and seven member scores. Compare a shared
+zero-sum correction to the seven weights, capped at ±0.05 per member, with
+power means using exponents 0.5 and 2 blended into E062 at 0.20 and 0.35.
+Fit the weight correction on log loss with L2 penalties 1, 5, and 20.
+Train the correction on cached predictions from two fitting folds and score
+it on the remaining fold. Constituent predictions remain out of fold, but
+the original member fits share training examples across folds, so treat
+these results as development diagnostics. Rank by gains, fewest changes
+and the fixed grid order. Require positive net and gains in two folds.
+Fit the selected weight correction on all fitting OOF predictions if used,
+then score the locked candidate on shared validation. Require at least
+three more correct validation predictions to export. A passing result uses
+only the existing S009 member archive for test inference. Preserve S010.
+Codex implements and executes E066 for Spencer.
+
+E066 selected the 20% square-root power mean. It corrected two fitting
+examples and made no changes on validation. E062's 982/1,066 stood.
+
+## D-E067 - Fit a single classifier across all seven feature sets
+
+2026-12-05. The E064 RBF model had a strong standalone validation result but
+used only three blocks and its blend regressed. E066 also found little room
+to improve by moving vote weights. Test whether a classifier using all seven
+verified feature sets can use fine-grained features missed by independent
+heads. Reuse the fitting OOF votes saved in E066. Average the cosine kernels
+with equal block weights and compare linear ridge alpha 1 and RBF gamma 2
+with alpha 0.1 or 1. Convert scores using the fixed E064 temperature and
+test blend weights 0.15, 0.25 and 0.40. Use the same committed fitting folds
+and E062 control. Require at least three fitting gains across at least two
+folds, then score one selected rule on shared validation. Require at least
+three more correct validation rows to export. When weights are tied prefer
+fewer label changes, smaller blend, and listed recipe order. Preserve all
+submissions. Codex executes for Spencer.
+
+E067 selected a seven-block RBF blend at 40%. It gained 14 fitting hits but
+lost five on shared validation (two fixed, seven regressed). The score was
+977/1,066. Preserve S010.
+
+## D-E068 - Benchmark a new CAFormer feature source
+
+2026-12-05. Cached-feature pooling and additional views have yielded no
+passing improvement over S010. Benchmark independently sourced CAFormer B36
+at its published 224 pixels. The authors report ImageNet-21k pretraining
+followed by ImageNet-1k fine-tuning. Use timm's 22k-tagged mirror at revision
+7c4e46359747712da85e678a5ed77c1beeeb48a7 and verify the published weight digest
+and fetched config and card hashes before strict loading. Compare actual
+image batches on CPU before a full frozen feature run and fit a new linear
+SVM only after this preflight. Reuse the shared split and do not select the
+encoder based on test outcomes. This is a separate checkpoint from the
+stopped architecture screen. Codex runs the experiment for Spencer.
+
+The pinned source loaded strictly. Sixteen fitting images at batch four and
+four CPU threads took 3.25 seconds after warmup, with 12.97 GiB available.
+Use these settings for E068. Estimated full-split extraction is 18 minutes.
+
+## D-E069 - Test shrunk class-specific voting weights
+
+While E068 is prepared, use E066's verified seven-member OOF scores to check
+whether consistent class-specific strengths remain after global weights tied
+the baseline. Fit zero-sum weight corrections per class by minimizing
+balanced Brier loss with ridge penalties 0.001, 0.003, 0.01. Balance the positive
+and negative row groups, then scale each class correction if its largest
+absolute coefficient exceeds 0.05. Preserve E062's routing and normalize each
+row after applying the corrections. Estimate in two fitting folds and score
+the remaining fold, requiring at least three aggregate fitting gains and
+positive gains in two folds. Use one locked candidate on shared validation,
+with a three-example promotion gate. Reuse only the cached S009 arrays for
+any export. Codex implements and executes E069 for Spencer.
+
+E069 found no fitting candidate meeting the gate. Shared validation
+reproduced 982/1,066. Keep S010.
+
+## D-E070 - Measure CAFormer as a complementary vote
+
+2026-12-05. After E068, fit the same one-setting standardized, L2-normalized
+calibrated linear SVM used for the previous large frozen encoders. Score the
+new member on the verified fitting folds. Use E062's fixed, verified scores
+as control. Try adding CAFormer at weights 0.10, 0.20, 0.30 on all rows or
+only when E062's top-two gap is at most 0.15. Also try replacing either of
+the two most error-prone members among the first six, determined only using
+fitting OOF accuracy. Retain the original E062 routing in replacements. Rank
+by fitting gains, fewer changed labels, lower weight, then listed order.
+Require positive fitting net and gains in at least two folds. Promote only
+if the single locked rule adds at least three validation hits over E062.
+If promoted, verify actual-image probabilities and fit the new fixed SVM
+on all 5,327 labeled records. Use the existing members' cached S009 outputs
+for test scoring and preserve S010's CSV. Codex executes for Spencer.
+
+## D-E072 - Learn a restrained top-two correction for close calls
+
+While E068 extracts CPU features, test a low-capacity binary residual model
+on the seven existing vote arrays. Use the E062 log odds as a fixed offset
+and regress the probability that the runner-up is correct from each member's
+log-odds residual and a shared intercept. Limit input log-odds residuals to
+±3 and fit on rows with E062 gap at most 0.30 containing the true class among
+the top two. Fit on two fitting folds and test on the held-out fold. Test L2
+penalties 0.05, 0.20 and 1.0 and routing gaps 0.05, 0.10 and 0.15. Apply to
+all routed rows when scoring, including those where neither class is right.
+Select by fitting gain and fewer changes, then tighter margin and stronger
+penalty. Require positive gains in two folds and at least three extra
+validation correct to export. Reuse the existing test member cache if
+promoted. Codex executes this separate experiment for Spencer.
+
+E072 selected margin 0.15 and penalty 0.05, improving fitting by five.
+It scored 975/1,066 on validation (one fixed, eight regressed). No export.
+
+E068's frozen CAFormer head reached 952/1,066 and E070's SVM reached
+954/1,066. E071 selected replacement of member index 3 on fitting evidence
+(+9), then lost nine validation hits (two fixed, eleven regressed), scoring
+973/1,066. The gate failed and S010 remains the current submission.
+
+## D-E073 - Add off-center room context on a small set of close votes
+
+2026-12-05. The earlier horizontal flip kept all image content fixed. Test
+whether the room edges add useful evidence to E062's close decisions. Use
+the same ConvNeXt V2 Large and MaxViT XL encoders with fixed low and high
+long-axis crop positions, retaining original resizing and normalization.
+At E062 gap at most 0.05 or 0.10, keep the original routing and average
+center and the mean of the two extra views. Compare MaxViT only against
+both members. Select by fitting gains across existing folds, with the same
+tie-break and shared validation gate as E065. The older broad crop attempt
+tied a different ensemble. E073 tests selective use on the two current large
+members. Codex executes for Spencer.
+
+## D-E074 - Check one-member removal on the current vote
+
+While E073 extracts features, check whether a redundant prior member weakens
+the current composition. Score six candidates, removing exactly one of the
+first six members. Hold the E062 MaxViT weight and routing fixed and divide
+the remaining share equally among the other five. Select with E066's fitting
+archive, requiring at least three fitting hits and gains in two folds. Rank
+by gains, then fewer prediction changes and original model order. Score
+only the selected candidate on shared validation, with the usual three-hit
+export gate. Codex runs E074 for Spencer.
+
+The best E074 removal gained one fitting hit in aggregate. No rule qualified
+and shared validation reproduced E062 at 982/1,066.
+
+## D-E075 - Test a specialist for auditorium, concert hall, and movie theater
+
+The E062 fitting-only error audit found 382 misses, with the true class
+second in 265. Auditorium versus concert hall recurred 13 times and
+auditorium versus movie theater 10 times among those errors. Both pairs
+appeared in all three folds. Test a single three-class specialist trained
+only on labeled rows in those classes, with the normalized ConvNeXt V2
+Large, MaxViT XL and ViT Large caches, fixed L2 logistic regression C=1.
+Route predictions whose E062 top two are both in the three-class group.
+Keep their total group probability unchanged while blending the conditional
+distribution at 25%, 50% or 75%, either for all routed rows or those with
+an E062 margin up to 0.20. Score all routed rows, including other true
+classes. Select by fitting net, fewer changes, tighter margin, smaller
+weight. Require at least three aggregate fitting gains, gains in two folds,
+and at least three more correct on validation for a local export. If the gate
+passes, train the fixed specialist on the full labeled group and apply it
+only to routed rows in the verified S010 probability cache. Codex runs this
+comparison for Spencer while E073 extracts features.
+
+E075 selected the 75% conditional venue blend. It fixed five fitting
+errors (+1, +3, +1) and one shared-validation error, with no regressions
+on either set. The result is 983/1,066, a one-row improvement over E062.
+It did not clear the three-row export gate.
+
+## D-E076 - Combine specialists for disjoint confusion groups
+
+2026-12-05. Retain the fixed E075 venue rule as a component. The same
+fitting-only audit identified bookstore/library, bakery/deli/grocery store,
+classroom/kindergarten, and bar/restaurant as recurring pairs or triplets
+with errors in all three folds. Test those disjoint groups with the E075
+feature and logistic recipe. For each new group test weights 0.50 and 0.75
+and gaps 0.20 or unrestricted. Use only rules with a net of at least two
+additional fitting hits across two folds, choosing by net, fewer changes,
+smaller margin and smaller weight. Route by the original E062 scores so
+the disjoint groups cannot trigger one another. Validate the completed
+composition once and require at least three extra correct versus E062 to
+export. If promoted, fit the fixed group heads on all labeled records and
+extract the three new feature blocks only for test rows routed by the locked
+rules. Codex runs this comparison for Spencer.
+
+No additional E076 group passed fitting selection. The composition reduced
+to E075 and reproduced 983/1,066 with one fix and no regressions.
+
+## D-E077 - Try pair-specific venue decisions
+
+The E075 gains were consistent but small. Fit one binary logistic model for
+each pair of the three venue labels using the same three encoder blocks,
+fixed C=1 and the same fitting folds. For E062 top-two venue rows, keep the
+top pair's total probability and combine its conditional scores with the
+matched binary model at 50%, 75%, or 100%. On other rows preserve E062.
+Require the pair-specific rule to add at least two fitting hits versus the
+fixed E075 venue rule and gains in at least two folds. If it qualifies,
+select using the same tie-break and evaluate once against E062 on shared
+validation. Require three extra correct predictions versus E062 for
+promotion. Codex executes the comparison for Spencer.
+
+E077's 75% blend added three fitting hits over E075, with gains in two folds.
+It matched E075 at 983/1,066 and had one fix and zero regressions versus E062.
+E073's selective off-center views scored 980/1,066 after +4 fitting hits.
+
+## D-S011 - Prepare a comparison submission for the improved venue rule
+
+2026-12-05. E077 improved shared validation by one image and missed the
+three-hit promotion gate. Spencer asked to continue until a better result
+was found. Export the fixed E077 rule as a separate test comparison, with
+the modest gain disclosed and S010 kept as the official benchmark. E077
+matched E075 on validation and had three more fitting hits. Refit only its
+three binary heads on the corresponding course-labeled examples, verify a
+small image replay against cached center features, and score only test
+rows routed by the original verified S010 vote. Keep the threshold and
+conditional mixture fixed. The official S011 score is unknown. Codex
+prepares the local comparison for Spencer.
+
+S011 completed. It applies the rule to 54 routed test rows and changes four
+labels relative to S010. The specialist fitting set contains 242 labeled
+venue examples. Six actual validation images matched cached encoder features
+within 8.59e-6. An independent verification checked all 1,340 output labels in
+sample order and both CSV checksums. The official S011 result is pending.
+[Export verification](../experiments/metrics/S011-venue-pair-comparison-v1/verification.json)
+
+## D-E078 - Benchmark a new Swin Large feature source
+
+2026-12-05. Spencer asked to keep improving. Test the original authors'
+Swin Large at 224 pixels trained on ImageNet-22k and fine-tuned on
+ImageNet-1k. Use the exact timm revision e05e58ff5362edd212120dffaff3206a633c5534
+and match the weight digest, config, and model card. This is a new Swin V1
+checkpoint outside the paused screen. Verify the actual image forward path
+and CPU cost before the full run. Reuse the committed split. E079 uses the
+existing fixed calibrated-SVM recipe and E080 checks an additional vote or
+replacement using the same fitting-only rule search as E071. Require a
+positive fitting net, gains in at least two folds, and at least three more
+validation hits over E062 for export. S010 is the confirmed test benchmark
+and S011 remains a pending separate comparison. Codex executes for Spencer.
+
+The initial strict-load preflight found saved attention masks and position
+indices that the installed timm release regenerates. Use its official
+Swin filter and verify it removes only those derived buffers and leaves
+every other tensor unmodified before strict loading. Retry the preflight
+before reserving the frozen training run.
+
+The converted checkpoint passed the actual-image benchmark. Sixteen images
+took 5.37 seconds at batch four, with 13.97 GiB available. Full-split
+extraction was projected at about 30 minutes before running E078.
+
+E078 and E079 both scored 949/1,066. The fitting-selected E080 Swin blend
+used 20% Swin weight and gained three fitting hits, but shared validation
+scored 981/1,066, below E062 and E077. Swin got one of the 34 errors shared
+by E062 and all seven individual members right. No export was promoted.
+
+## D-E081 - Test focused non-venue pair specialists
+
+The fitting-only E062 audit found recurring bookstore/library, bakery/deli,
+deli/grocery store, classroom/kindergarten, bar/restaurant, and airport/subway
+confusions. The earlier group models skipped those groups. Try exact top-two
+pair routing and fixed 75% conditional blending, using the E077 feature
+blocks and the same binary logistic recipe. Fit inside the existing training
+folds. Retain a pair only if it adds at least two fitting hits and improves
+two folds. Preserve the fixed E077 venue rule and require the disjoint
+non-venue changes to add at least two shared-validation hits versus E077 for
+export. Score all routed rows. Codex executes for Spencer.
+
+E081 found no fitting-qualified new pairs. It reproduced E077 exactly on
+shared validation, including all predicted labels.
+
+## D-E082 - Require agreement between two joint feature classifiers
+
+While Swin Large extracts features, test whether both E064 and E067 kernel
+classifiers agreeing on the E062 runner-up can resolve ambiguous decisions.
+Use their fitting-selected RBF recipes and the archived out-of-fold votes.
+Require both kernels' top class to be the E062 runner-up and both conditional
+probabilities for that runner-up within the top pair to meet 0.55 or 0.65.
+Compare E062 margin limits 0.05, 0.10 and 0.20. Require at least three net
+correct across fitting folds and gains in two folds, selecting by net, fewer
+changes, tighter margin and stronger support. Score one fixed rule on the
+shared split. A local export requires three extra hits versus E062. Unlike
+the earlier broad blends, preserve the existing vote unless both kernels
+strongly support the same correction. Codex runs the comparison for Spencer.
+
+E082 selected a 0.20 margin with 0.55 supporting probability. It gained
+15 fitting hits across all three folds but lost six validation hits (two
+fixed and eight regressed), scoring 976/1,066. No export was promoted.
+
+## D-E083 - Keep the full frame for unusually wide or tall images
+
+The fitting-only E062 audit found 14 errors among 119 images with aspect
+ratio at least 1.60 (11.76%), versus 103 among 1,381 near-square images
+(7.46%). These descriptive rates could reflect class mix. E073's edge crops
+still discarded part of each image. Test a single full-frame resize into
+the published model input dimensions, keeping interpolation and normalization
+fixed. The additional view may distort proportions. Use it only at original
+aspect ratios of at least 1.60. Average center and full-frame probabilities
+for MaxViT XL alone or for both large models, keeping original E062 routing.
+Select on the same fitting folds and require positive fitting net and gains
+in two folds, followed by three extra validation correct to export. Codex
+runs this comparison for Spencer while Swin extracts features.
+
+E083 found no fitting gain on the 119 wide or tall images. MaxViT-only
+averaging changed zero labels, and two-member averaging changed one label
+incorrectly. E062 was retained.
+
+## D-E084 - Check Swin and CAFormer on non-venue close calls
+
+2026-12-05. Compare two newer independent feature sources as complementary
+evidence while retaining the E077 venue decisions. Use their fold-held SVM
+scores outside E062 venue-pair routes. At E062 gaps up to 0.10 or 0.20, test
+the mean of their scores at 15% or 25%, or swap to the runner-up if it is
+the top class of both new heads and holds at least 55% of each head's
+probability within the leading pair. Require at least three fitting gains
+and gains in two folds. Rank by net, fewer changes, tighter margin, and
+listed order. Lock one rule for shared validation and require two more
+correct than E077 before export. Codex runs the comparison for Spencer.
+
+E084 selected the 15% blend at margin 0.10. It improved fitting by nine
+but lost one shared-validation hit versus E077 (one fixed, two regressed).
+No export was promoted.
+
+## D-E085 - Add a higher-resolution view for eligible close calls
+
+2026-12-05. Test whether inference at 384 pixels preserves small scene
+details better than the existing 288-pixel ConvNeXt V2 Large input. Use its
+same weights, original center-crop geometry, interpolation, and
+normalization. Exclude E077 venue routes. Evaluate only original image short
+edges of at least 384 pixels with an E062 top-two gap at most 0.05 or 0.15.
+Blend the higher-resolution ConvNeXt scores into that member at 25% or 50%,
+preserving its original ensemble weight and E062 routing. Use the same
+fitting folds, requiring at least three corrected fitting examples in net
+and positive gains in two folds. Select by net, then fewer changed labels,
+smaller margin and lower blend. Score one fixed rule on shared validation
+and require two additional hits over E077 to export. Codex runs this
+comparison for Spencer.
+
+E085 extracted 37 higher-resolution fitting views. None of the four
+settings changed a fitting label. The control reproduced E077 at
+983/1,066 and S011 remains the pending comparison.
+
+## D-E086 - Test class-specific feature distributions on close calls
+
+2026-12-05. Spencer requested continued improvement. Previous attempts
+mostly combined individual classifier scores or used a shared similarity
+kernel. Test whether classes have distinct patterns of variation in the
+joint ConvNeXt V2 Large, MaxViT XL, ViT Large, CAFormer and Swin features.
+Use equal L2-normalized blocks, fit PCA within each existing fitting fold,
+and compare 48 and 96 dimensions. Estimate pooled within-class covariance
+with five percent isotropic shrinkage, then add 10% or 40% of each class's
+own covariance. Use equal class priors and a fixed log-likelihood temperature
+of four. Blend the resulting probabilities at 15% or 30% on E062 gaps of
+at most 0.20, outside E077 venue routes. Require at least three net fitting
+hits and gains in two folds, choosing by net, fewer changes and listed order.
+Score only the locked rule on shared validation, with a two-hit gain over
+E077 required for export. Codex implements and runs this comparison for
+Spencer.
+
+E086 selected 48 dimensions, 40% class covariance and a 30% vote. It
+gained 14 fitting hits and lost five validation hits, scoring 978/1,066.
+No export was promoted.
+
+## D-E087 - Test ImageNet-only self-supervised DINO features
+
+2026-12-05. Existing supervised feature sources and new pooling rules have
+struggled to add consistent corrections. Benchmark the original DINO
+ViT-S/8, trained self-supervised on ImageNet-1k, at published 224 pixels.
+Pin the timm mirror at revision 35030b73013bb9fcbf66a5b542b96a7e2fd9ec9e and
+verify its model card, configuration and weights. Use the four final
+normalized class tokens and the mean of the final patch tokens as a local
+scene feature variant, yielding 1,920 values. Strictly load the original
+headless weights. Verify actual-image features and offline reload before
+full extraction. E088 fits the existing fixed calibrated-SVM recipe. E089
+tests fitting-selected addition or replacement against E062, checks E077
+separately, and requires the same three-hit validation gain as E080 to
+export. Codex executes for Spencer.
+
+The DINO preflight passed strict loading, image feature extraction, and
+exact offline reload parity. Sixteen timed images took 3.10 seconds at
+four CPU threads, projecting about 17 minutes for the shared image split.
+
+## D-E090 - Test bagging for the class-distribution classifier
+
+The E086 fitting gains differed sharply by fold (+15, -4, +3). Test whether
+averaging over stratified subsets improves stability. Freeze its fitting-
+selected 48 dimensions, 40% class covariance, and temperature of four.
+Average the probabilities of three 80% stratified subsamples. Fit the PCA
+and covariance separately inside each subsample. All subsamples must come
+only from the existing outer fitting partition. Try a 15% or 30% blend on
+non-venue E062 gaps up to 0.15. Require at least three net fitting hits
+and gains in two folds, then score one fixed recipe against E077 on shared
+validation. Require at least two additional validation hits to export.
+Codex runs the comparison for Spencer.
+
+E090 selected the 15% blend and gained 11 fitting hits (+9, -1, +3).
+It scored 979/1,066 in validation (three fixed, seven regressed), four
+below E077. No export was promoted.
+
+## D-E091 - Select features by fitting-class separation
+
+2026-12-05. PCA emphasizes total feature variation, which may include
+lighting or decor shared across room categories. Test fixed supervised
+feature selection using the same five frozen blocks. Within each fitting
+partition rank channels by between-class versus within-class variation.
+Standardize the selected channels from fitting statistics and use multiclass
+ridge regression on the one-hot targets. Compare 512 or 1,024 channels and
+ridge penalties 0.5 or 2. Use temperature 0.10 and blend at 15% or 30% on
+non-venue E062 top-two gaps up to 0.20. Require three net fitting hits with
+gains in two folds and at least two extra shared-validation hits versus
+E077 to export. Select by net, fewer changes, then listed order. Codex runs
+this comparison for Spencer.
+
+E091 selected 1,024 features, ridge penalty 0.5 and a 15% blend. It gained
+five fitting hits but lost five shared-validation hits, scoring 978/1,066.
+No export was promoted.
+
+## D-E092 - Let venue pairs use a closely ranked third label
+
+Test a narrow extension of the fixed E077 venue rule. Preserve its original
+top-two decisions. On other rows, route only if exactly two of the E062
+top three labels are venues and the third probability is within 0.10 or
+0.20 of the leader. Keep all remaining probabilities unchanged and apply
+the same 75% conditional pair blend to those two venue labels. Estimate
+fitting gains from the existing held-out pair models and require positive
+gains in two folds and at least two net correct. Choose by net, fewer
+changes, and the smaller margin. Score only a qualified extension against
+E077, requiring two additional correct predictions to export. Codex runs
+this comparison for Spencer.
+
+E092 did not select an extension on the fitting folds. It reproduced the
+983/1,066 E077 control without changes.
+
+## D-E093 - Preserve venue decisions when evaluating DINO
+
+If E089 selects a DINO rule, test that exact rule outside E062 venue routes,
+retaining the E077 decisions on those routes. Recheck the fixed rule after
+masking on the stored fitting folds. Require a positive fitting net and
+gains in at least two folds before applying it to shared validation.
+Require at least two extra correct predictions over E077 to export. Do not
+search additional DINO weights after E089 validation. Codex executes this
+dependent comparison for Spencer if its fitting evidence qualifies.
+
+Spencer subsequently reported that S011 tied S010 at 91.71% on the official
+test. Preserve both submissions. This report does not change the DINO
+selection or promotion rules already set for E089 and E093.
+[Reported result](../experiments/metrics/S011-venue-pair-comparison-v1/reported_test_result.json)

@@ -1,0 +1,11 @@
+{
+  "member_archive": "E066-seven-member-pooling-v1",
+  "minimum_gain": 3,
+  "offset_bound": 0.05,
+  "penalties": [
+    0.001,
+    0.003,
+    0.01
+  ],
+  "reference": "E062-maxvit-xl-uncertainty-v1"
+}

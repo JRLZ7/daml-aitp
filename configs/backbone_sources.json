@@ -1160,5 +1160,48 @@
       "config.json": "d950d8f101a377cf9773fb718cda22ac572c52b70d3742348aa019cceb0531cb",
       "model.safetensors": "fd2469306176b033f5f5f29fb481ea0b871fe82b8b6a5477f3c794c503d8aef1"
     }
+  },
+  {
+    "identifier": "caformer_b36.sail_in22k_ft_in1k",
+    "revision": "7c4e46359747712da85e678a5ed77c1beeeb48a7",
+    "status": "approved",
+    "backend": "timm",
+    "reviewed_on": "2026-12-05",
+    "training_dataset": "ImageNet-21k pretraining; ImageNet-1k fine-tuning by the CAFormer authors",
+    "documentation": "https://huggingface.co/timm/caformer_b36.sail_in22k_ft_in1k/blob/7c4e46359747712da85e678a5ed77c1beeeb48a7/README.md",
+    "file_sha256": {
+      "README.md": "802672b261081369b88797fb1e66a39a1c3a6cf60fa683549a5b0389bac821a8",
+      "config.json": "53da233846e264ed805f8c8347805ba2025c3227a457090ce732b5da3f18edc9",
+      "model.safetensors": "579f4fbe531bda77e1f46ac0c0c62d93208b751602576022a7848987548fa669"
+    }
+  },
+  {
+    "identifier": "swin_large_patch4_window7_224.ms_in22k_ft_in1k",
+    "revision": "e05e58ff5362edd212120dffaff3206a633c5534",
+    "status": "approved",
+    "backend": "timm",
+    "reviewed_on": "2026-12-05",
+    "training_dataset": "ImageNet-22k pretraining; ImageNet-1k fine-tuning by the original Swin authors",
+    "documentation": "https://huggingface.co/timm/swin_large_patch4_window7_224.ms_in22k_ft_in1k/blob/e05e58ff5362edd212120dffaff3206a633c5534/README.md",
+    "file_sha256": {
+      "README.md": "e6ca8c38eecdc908faf1769c5630855e270a8151483ed021fd1fd33c54ef0e4f",
+      "config.json": "0e9b97a0e84ef34376eb5a696814e1f2d46d74456b55013ff8e8f85a6c67ca3e",
+      "model.safetensors": "ccdcb5b425de65ed85875d5897681a72f7406c3fc07e087e933bace0c83807fd"
+    }
+  },
+  {
+    "identifier": "vit_small_patch8_224.dino",
+    "revision": "35030b73013bb9fcbf66a5b542b96a7e2fd9ec9e",
+    "status": "approved",
+    "backend": "timm",
+    "reviewed_on": "2026-12-05",
+    "training_dataset": "ImageNet-1k self-supervised DINO training by the original authors",
+    "source_classes": 0,
+    "documentation": "https://huggingface.co/timm/vit_small_patch8_224.dino/blob/35030b73013bb9fcbf66a5b542b96a7e2fd9ec9e/README.md",
+    "file_sha256": {
+      "README.md": "35cfe24e329366f82151dddc21d204000bf2afaf1aa0238edfa8a5fbf6bc42c5",
+      "config.json": "0ebd6248f1de14fe9dcafbd23c0705a3dfc7b6c0a9d43b11180ee215b062e942",
+      "model.safetensors": "e1b79616ce6d1b8dc3cc0d5952b6d0958356a189122882493e665d28f20654a0"
+    }
   }
 ]

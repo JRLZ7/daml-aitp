@@ -1,0 +1,13 @@
+{
+  "member_archive": "E066-seven-member-pooling-v1",
+  "minimum_gain": 3,
+  "reference": "E062-maxvit-xl-uncertainty-v1",
+  "removals": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

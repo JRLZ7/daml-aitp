@@ -1,0 +1,6 @@
+{
+  "comparison_only": true,
+  "destination": "submissions/final/E047_MaxViT_XL_venue_S011.csv",
+  "reference": "E077-venue-pair-specialists-v1",
+  "source": "S010-maxvit-xl-uncertainty-v1"
+}

@@ -1,0 +1,105 @@
+{
+  "baseline_fitting_correct": [
+    1288,
+    1294,
+    1297
+  ],
+  "candidates": [
+    {
+      "changed": 1,
+      "correct_gain": 1,
+      "fixed": 1,
+      "fold_gains": [
+        0,
+        1,
+        0
+      ],
+      "margin": 0.025,
+      "neighbors": 5,
+      "positive_folds": 1,
+      "regressed": 0,
+      "votes": 4
+    },
+    {
+      "changed": 1,
+      "correct_gain": 1,
+      "fixed": 1,
+      "fold_gains": [
+        0,
+        1,
+        0
+      ],
+      "margin": 0.025,
+      "neighbors": 7,
+      "positive_folds": 1,
+      "regressed": 0,
+      "votes": 6
+    },
+    {
+      "changed": 1,
+      "correct_gain": 1,
+      "fixed": 1,
+      "fold_gains": [
+        0,
+        1,
+        0
+      ],
+      "margin": 0.05,
+      "neighbors": 7,
+      "positive_folds": 1,
+      "regressed": 0,
+      "votes": 6
+    },
+    {
+      "changed": 1,
+      "correct_gain": 1,
+      "fixed": 1,
+      "fold_gains": [
+        0,
+        1,
+        0
+      ],
+      "margin": 0.1,
+      "neighbors": 7,
+      "positive_folds": 1,
+      "regressed": 0,
+      "votes": 6
+    },
+    {
+      "changed": 6,
+      "correct_gain": 0,
+      "fixed": 2,
+      "fold_gains": [
+        -1,
+        0,
+        1
+      ],
+      "margin": 0.1,
+      "neighbors": 5,
+      "positive_folds": 1,
+      "regressed": 2,
+      "votes": 4
+    },
+    {
+      "changed": 3,
+      "correct_gain": -1,
+      "fixed": 1,
+      "fold_gains": [
+        -1,
+        0,
+        0
+      ],
+      "margin": 0.05,
+      "neighbors": 5,
+      "positive_folds": 0,
+      "regressed": 2,
+      "votes": 4
+    }
+  ],
+  "queries_per_fold": [
+    40,
+    54,
+    52
+  ],
+  "selected": null
+}

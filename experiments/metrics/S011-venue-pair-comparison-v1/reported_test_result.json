@@ -1,0 +1,11 @@
+{
+  "associated_csv": "submissions/final/E047_MaxViT_XL_venue_S011.csv",
+  "reported_accuracy": 0.9171,
+  "reported_percent": 91.71,
+  "source": "Spencer user report that S011 tied S010",
+  "independently_verified": false,
+  "reference_submission": "S010",
+  "reference_reported_percent": 91.71,
+  "difference_percentage_points": 0.0,
+  "used_for_parameter_or_weight_fitting": false
+}
