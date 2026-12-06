@@ -1,0 +1,12 @@
+{
+  "all_full_image_labels_match": true,
+  "changed_tensors": 380,
+  "checkpoint_sha256": "f7046b29a135c2503ff10d94851703961707c156519b8b96a1f109244b11f857",
+  "classes_and_shared_split_match": true,
+  "encoder_and_head_updated": true,
+  "matched_control_hash_and_steps": true,
+  "max_probability_difference": 0.0,
+  "original_three_epoch_plan_completed": false,
+  "rows": 1066,
+  "test_inference_performed": false
+}

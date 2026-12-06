@@ -22,3 +22,26 @@ for the frozen head is not silently transferred to the adapted encoder.
 No test export without the blend gate, matching inputs and reload verification.
 No late Kaggle upload if the stated deadline expires. Codex executes under Jason
 direction. Negative or resource/deadline interruption remains recorded.
+
+## Outcome — 2026-12-05
+
+Completed the one declared full-network epoch: 940/1066 (88.1801%), below
+parent964 (90.4315%) and matched head-control950 (89.1182%). Corrected15 and
+regressed39 versus parent; corrected16 and regressed26 versus control. NLL .42994
+versus parent .36494. Reject this recipe. Candidate gate failed, so the conditional
+S010 blend, test export and any new submission were not run. No extra epoch/grid.
+
+All87,761,475 parameters trainable. Exactly134 optimizer steps, no AMP skips.
+Actual image augmentation and order hashes match preserved control exactly;
+control checksum matches the immutable interruption record. Encoder and head
+changed as intended. Independent saved-model evaluation on all1066 actual images
+reproduced every label and probabilities within1e-5. No test-image inference.
+Source d5e6e1b820bb62ea35e989e16c4d0a9340776b91, clean at launch. Original source
+snapshot retained. CPU thread cap was not explicitly applied by this wrapper,
+leaving PyTorch defaults; it was configured as4. Actual matched input hashes and
+MPS optimizer steps still verify. Future wrapper now applies/captures the limit.
+
+The original3-epoch E025 comparison remains incomplete; this is a separately
+declared one-epoch result under the deadline budget. Codex implemented/executed
+under Jason's direction. No inference that all fine-tuning methods fail. Preserve
+S010 as final choice; Spencer is handling the Gradescope package per Jason.

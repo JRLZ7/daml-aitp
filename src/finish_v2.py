@@ -22,6 +22,7 @@ def main():
     run_id = 'E102-jz-v2-full-one-epoch-v1'
     config = load_config(ROOT / 'configs/convnextv2_finetune.yaml')
     config['training']['device'] = 'mps'
+    torch.set_num_threads(config['training']['cpu_threads'])
     control = ROOT / 'outputs/E025-v2-full-finetune-v1/E025-v2-full-finetune-v1-head-control'
     old_config = json.loads((control / 'config.json').read_text())
     if (config['training'] != old_config['training'] or config['augmentation'] != old_config['augmentation'] or
@@ -37,6 +38,9 @@ def main():
     try:
         snapshot_sources(output)
         write_json(output / 'config.json', config)
+        write_json(output / 'environment.json', {'torch': str(torch.__version__),
+                   'device': 'mps', 'cpu_threads': torch.get_num_threads(),
+                   'cpu_thread_limit_explicitly_applied': True})
         metrics = run_condition(config, 'full', output, torch.device('mps'), provenance, False)
         actual = pd.read_csv(output / 'history.csv')
         expected = pd.read_csv(control / 'history.csv').iloc[:1]

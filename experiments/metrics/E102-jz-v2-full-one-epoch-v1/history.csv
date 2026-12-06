@@ -1,0 +1,2 @@
+epoch,train_online_smoothed_loss,train_online_augmented_accuracy,optimizer_steps,amp_skipped_steps,train_order_sha256,augmented_inputs_sha256,val_accuracy,val_loss,learning_rates,epoch_seconds
+1,1.1097196651103771,0.9549401548932176,134,0,0e4b916f427fd51fa98cdab6ce1dde393166d5a95b2916c2b096e65919c51946,23d163120f96282d2bd6cab399c21cc5fecacac66bddafa4c54a3e1ca8287f3e,0.8818011257035647,0.4299435615539551,"[0.0001, 0.0001, 1e-05, 1e-05]",1048.39221966709

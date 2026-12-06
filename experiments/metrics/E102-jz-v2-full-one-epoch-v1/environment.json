@@ -1,0 +1,9 @@
+{
+  "note": "Original wrapper left CPU threads at PyTorch default. Both actual augmentation/order hashes and GPU optimizer steps match the control. Future wrapper explicitly applies the limit; original source snapshot and commit are retained.",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.11.9 (main, Apr  2 2024, 08:25:04) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "requested_cpu_threads": 4,
+  "torch": "2.15.0",
+  "training_cpu_thread_limit_explicitly_applied": false,
+  "training_device": "mps"
+}

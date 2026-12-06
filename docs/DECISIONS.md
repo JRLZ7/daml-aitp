@@ -2589,3 +2589,14 @@ No late/automatic upload or unmeasured gain.
 Fitting-only OOF temperature1.1593 improves NLL but fixed blend remains974/1066
 versus S010982. Reject candidate, keep S010. Partition/coverage and all-label
 replay passed. E102 one-epoch adaptation is a separate declared experiment.
+
+
+### D-E102-JZ outcome — reject the shortened adaptation recipe
+
+One full V2 epoch940/1066 versus frozen parent964 and matched control950.
+Actual augmentation/order hashes and134 optimizer steps match. Saved model
+independently reproduces every validation label; encoder/head updated. Do not
+promote, extend epochs, blend or export. The original3-epoch plan is not claimed
+complete. Calibration also failed to improve S010, which remains selected.
+Thread-limit application for future wrapper runs is fixed; the actual source
+and execution caveat are preserved. Spencer handles Gradescope, per Jason.

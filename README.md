@@ -1222,3 +1222,14 @@ verified checksums, score-reconstruction command and remaining Gradescope assets
 The final reproducibility cleanup resolved the three earlier check failures;
 **all92 tests pass**. Notebook source cells, model weights and selected CSVs
 are unchanged. Private final weights must still be supplied by the team.
+
+
+## Last calibration and adaptation check
+
+E101 fitted V2 temperature1.1593 using fitting-only OOF predictions. OOF NLL
+improved, but the fixed20% V2/S010 blend still scored974/1066 versus S010982.
+E102 completed one fixed full-network V2 epoch (separate from the interrupted
+three-epoch plan), scoring940/1066 versus parent964 and matched head-only950.
+All actual input hashes/steps match the control; independent saved-weight replay
+reproduced every validation label. Neither candidate was promoted or exported.
+Keep S010. See E101/E102 notes for provenance, execution caveats and AI assistance.
