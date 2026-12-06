@@ -14,3 +14,13 @@ Retain all outcomes, folds, logits, head weights, source hashes and temperature.
 Any final-data calibration/refit/export is separate and needs the same procedure
 on5327 provided labels, no test labels, exact recipe/checksums and originalS010
 archive validation. No automatic Kaggle upload.
+
+## Outcome
+
+Completed. Temperature1.159324874966009, fitting OOF NLL .3740245->.3658390.
+Fixed calibrated blend974/1066, identical correct count to raw20% blend and
+below S010982: corrected5, regressed13. Gate failed; no export or new T/weight
+search. Sourcee31f482, clean at launch. All4261 OOF IDs covered once, fitting
+folds exclude main validation, saved1066 blend labels independently reproduce.
+V2 argmax unchanged. No test inference or upload. Codex executed under Jason
+direction. Proceed only to separately declared E102 representation adaptation.

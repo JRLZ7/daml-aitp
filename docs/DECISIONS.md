@@ -2582,3 +2582,10 @@ new shorter experiment, not completion of the original3-epoch plan. Confirm
 actual input/order hashes and optimizer steps, preserve old checkpoints, run
 independent image reload before use. See notes for exact settings/conditions.
 No late/automatic upload or unmeasured gain.
+
+
+### D-E101-JZ outcome
+
+Fitting-only OOF temperature1.1593 improves NLL but fixed blend remains974/1066
+versus S010982. Reject candidate, keep S010. Partition/coverage and all-label
+replay passed. E102 one-epoch adaptation is a separate declared experiment.

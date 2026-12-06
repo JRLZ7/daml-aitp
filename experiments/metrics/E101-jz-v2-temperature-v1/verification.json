@@ -1,0 +1,8 @@
+{
+  "all1066_blend_labels_reproduce": true,
+  "fitting_oof_coverage": 4261,
+  "no_main_validation_calibration": true,
+  "temperature_keeps_v2_argmax": true,
+  "test_inference_performed": false,
+  "three_fold_partitions_disjoint": true
+}

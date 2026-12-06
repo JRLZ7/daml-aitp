@@ -1,0 +1,10 @@
+{
+  "bounds": [
+    0.25,
+    4.0
+  ],
+  "oof_nll_after": 0.36583895252748067,
+  "oof_nll_before": 0.3740245076937202,
+  "scope": "fitting_only_oof",
+  "temperature": 1.159324874966009
+}

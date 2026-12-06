@@ -1,0 +1,30 @@
+{
+  "calibration": {
+    "bounds": [
+      0.25,
+      4.0
+    ],
+    "oof_nll_after": 0.36583895252748067,
+    "oof_nll_before": 0.3740245076937202,
+    "scope": "fitting_only_oof",
+    "temperature": 1.159324874966009
+  },
+  "calibration_fit_excludes_main_validation": true,
+  "correct": 974,
+  "gate_met": false,
+  "paired_vs_s010": {
+    "accuracy_difference": -0.0075046904315197,
+    "corrected": 5,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.01594746716697936,
+      0.0
+    ],
+    "net_correct": -8,
+    "prediction_disagreements": 23,
+    "regressed": 13,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "test_inference_performed": false,
+  "val_accuracy": 0.9136960600375235,
+  "val_examples": 1066
+}
