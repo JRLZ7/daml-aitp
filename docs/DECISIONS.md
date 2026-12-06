@@ -2570,3 +2570,15 @@ All92 tests pass after cleanup. No weights, training configuration or selected
 CSV bytes changed. Add FINAL_S010_HANDOFF with actual scores, both line-ending
 hashes, reproducible cached-score command and missing private Gradescope assets.
 Codex implemented/checked under Jason direction. No Kaggle or Gradescope upload.
+
+
+## D-E101-JZ / D-E102-JZ — last calibration and bounded adaptation
+
+Jason requested calibration followed by fine-tuning directly on main. E101 uses
+three fitting-only frozen V2 OOF heads and one bounded temperature, fixed20%
+blend, +3-image gate. E102 uses one complete full V2 epoch against the preserved
+matching control's first epoch to fit the remaining deadline window. It is a
+new shorter experiment, not completion of the original3-epoch plan. Confirm
+actual input/order hashes and optimizer steps, preserve old checkpoints, run
+independent image reload before use. See notes for exact settings/conditions.
+No late/automatic upload or unmeasured gain.
