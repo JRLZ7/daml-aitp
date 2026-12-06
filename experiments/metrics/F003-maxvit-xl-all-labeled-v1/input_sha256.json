@@ -1,0 +1,8 @@
+{
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E053-large-six-member-equal-v1\\val_predictions.csv": "e1eea07a30a6d38e19f273b593c1200910c39fa83d4d2e6f6516ee07fd968be8",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E059-maxvit-xl-frozen-v1\\best.pt": "c732e040ef72133917f14b822b1e1e8ac018d0ca4f28432e377cd5e58282f8e6",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E059-maxvit-xl-frozen-v1\\features.pt": "0b35c7c44cd9122b686c0f74524a79676b068839a012715b8b5db7e0d221b4ca",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E060-maxvit-xl-svm-v1\\best_bundle.joblib": "80864dd25eb2e561c008699bdce6263eacdc93a027f9d3222cb2e34e71409d37",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E060-maxvit-xl-svm-v1\\full-image-recheck\\val_predictions.csv": "de6d20f4488ec409d253c2ce48f2d67b7c07988982fa3384fcdf441e6453f45a",
+  "C:\\Users\\Spencer\\General\\daml-aitp\\outputs\\E060-maxvit-xl-svm-v1\\val_predictions.csv": "70a91ea37aa542665c5c96c4d6077b3242a22a1ff402f97111c9bd27c2c3099a"
+}

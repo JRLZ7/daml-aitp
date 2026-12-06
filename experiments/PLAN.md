@@ -290,3 +290,13 @@ D-E052 staged while E051 is extracting. A one-run process-exit hook runs fixed E
 D-E054 runs E054 through E056 after the reported S008 tie with S007 at 91.293%. The pinned ViT Large uses published 224-pixel preprocessing and the fixed five-member comparison replaces the ViT Base member. The process exit hook carries the result without periodic model checks.
 
 E054/E055/E056 completed. Standalone ViT Large did not improve the best members, and the replacement vote tied E047. E057 kept both ViTs and scored 975/1,066, with six additional correct predictions across the fitting folds. It missed the 978 gate. No new final submission was selected.
+
+D-E058 started after the S008 tie. Compare verified Large global features with global-plus-four regions and the matched six-way vote on the original split. The controller writes a single completion record. Promotion requires at least 978 correct validation examples, positive fitting net and two fitting-fold wins.
+
+E058 completed at 972/1,066 for the spatial replacement vote, one below the matched global vote. The promotion gate failed.
+
+D-E059 is running following the actual-image benchmark. The completion hook sequences E059, E060 and E061 and releases its temporary Windows activity request at exit.
+
+E059 through E061 completed at 962, 969 and 979 correct of 1,066. E061 passed the preregistered gate and proceeds to E060 fresh-image verification, F003 final refit and S009 local export.
+
+F003 and S009 completed. The seventh model was fit on all 5,327 labeled images and exported in a verified equal vote. Official test accuracy remains pending.

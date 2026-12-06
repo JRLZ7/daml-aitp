@@ -1,0 +1,57 @@
+{
+  "all_prior_members_wrong": 40,
+  "checkpoint_sha256": "d26f75eae8fe061b7461cb73c9593b6dd828b72d0edfbf2277f5e3a3a363bce7",
+  "correct": 972,
+  "fitting_folds": [
+    {
+      "examples": 1421,
+      "fold": 0,
+      "global_correct": 1302,
+      "global_vote_correct": 1286,
+      "spatial_correct": 1288,
+      "spatial_vote_correct": 1285
+    },
+    {
+      "examples": 1420,
+      "fold": 1,
+      "global_correct": 1280,
+      "global_vote_correct": 1287,
+      "spatial_correct": 1267,
+      "spatial_vote_correct": 1287
+    },
+    {
+      "examples": 1420,
+      "fold": 2,
+      "global_correct": 1272,
+      "global_vote_correct": 1285,
+      "spatial_correct": 1279,
+      "spatial_vote_correct": 1285
+    }
+  ],
+  "fitting_net": -1,
+  "fitting_wins": 0,
+  "gate_met": false,
+  "global_feature_max_differences": [
+    0.0,
+    0.0
+  ],
+  "global_member_correct": 964,
+  "paired_vs_e053": {
+    "accuracy_difference": -0.0009380863039399625,
+    "corrected": 0,
+    "descriptive_paired_bootstrap_95pct": [
+      -0.0028142589118198874,
+      0.0
+    ],
+    "net_correct": -1,
+    "prediction_disagreements": 3,
+    "regressed": 1,
+    "uncertainty_note": "Not corrected for repeated model selection; not an independent test estimate"
+  },
+  "spatial_member_correct": 958,
+  "spatial_member_right_on_shared_errors": 0,
+  "spatial_vote_right_on_prior_shared_errors": 0,
+  "val_accuracy": 0.9118198874296435,
+  "val_examples": 1066,
+  "warnings": []
+}

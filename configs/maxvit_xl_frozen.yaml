@@ -1,0 +1,22 @@
+project: {seed: 42}
+data: {directory: data, split_directory: splits, batch_size: 4, num_workers: 0}
+model:
+  architecture: maxvit_xlarge_tf_224
+  backend: timm
+  pretrained_weights: maxvit_xlarge_tf_224.in21k
+  freeze_encoder: true
+  preprocessing: timm_published_eval
+training:
+  device: cpu
+  cpu_threads: 4
+  head_batch_size: 128
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: AdamW
+  loss: cross_entropy
+  selection_metric: validation_accuracy
+experiment:
+  decision_id: D-E059
+  reference_run: E023-architecture-completion-v1-maxvit
+  hypothesis: ImageNet-21k MaxViT XL captures complementary scene errors

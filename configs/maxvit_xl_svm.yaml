@@ -1,0 +1,14 @@
+data: {directory: data, split_directory: splits}
+reference_predictions: outputs/E047-five-model-category-v1/full-image-recheck/equal/val_predictions.csv
+reference_run: E047-five-model-category-v1-equal
+decision_id: D-E059
+seed: 42
+cpu_threads: 4
+folds: 3
+C_values: [1.0]
+scaling: [standardize_l2]
+class_weights: [null]
+component:
+  checkpoint: outputs/E059-maxvit-xl-frozen-v1/best.pt
+  cache_directory: outputs/E059-maxvit-xl-frozen-v1
+  cache_format: features_pt

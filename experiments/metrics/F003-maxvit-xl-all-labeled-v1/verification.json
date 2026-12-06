@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "5716feaa920ef1243e839fc3f9ae83f8491dbc7d50efdf320803448e576935c3",
+  "classifier_reload_exact": true,
+  "development_examples": 1066,
+  "fitting_rows": 5327,
+  "fresh_image_vote_matches": true,
+  "independent_validation_accuracy": null,
+  "verified_development_correct": 979,
+  "warnings": []
+}

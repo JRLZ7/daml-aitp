@@ -1,5 +1,6 @@
 """Matched comparison of E053 with a fixed seven-member equal vote."""
 
+import argparse
 import json
 import time
 import traceback
@@ -32,7 +33,7 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def compare(output):
+def compare(output, runs=RUNS):
     source = load_config(repo_path('configs/e047_final_refit.yaml'))
     mp = repo_path(source['source_manifest'])
     manifest = checked_manifest(mp)
@@ -51,7 +52,7 @@ def compare(output):
     retained_predictions = np.sum(arrays, axis=0)
     folders, features, bundles = [], [], []
     folds = read(fold_path)
-    for config_path, run in RUNS:
+    for config_path, run in runs:
         config = load_config(repo_path(config_path))
         folder = repo_path('outputs')/run
         bundle_path = folder/'best_bundle.joblib'
@@ -88,20 +89,38 @@ def compare(output):
     old = read(reference/'metrics.json')
     if [row['six_correct'] for row in counts] != [row['six_member_correct'] for row in old['fitting_folds']]:
         raise ValueError('Current E053 fitting control does not reproduce the stored result')
-    six_path, vit_path = reference/'val_predictions.csv', folders[1]/'val_predictions.csv'
-    for p in [six_path, vit_path]:
+    six_path, candidate_path = reference/'val_predictions.csv', folders[1]/'val_predictions.csv'
+    for p in [six_path, candidate_path]:
         hashes[str(p)] = sha256(p)
-    ids, targets, arrays = load_prediction_arrays([six_path, vit_path], val, classes)
+    ids, targets, arrays = load_prediction_arrays([six_path, candidate_path], val, classes)
     reloaded = probabilities(bundles[1]['classifier'], normalized_features([features[1][1]]).double().numpy(), len(classes))
     np.testing.assert_allclose(reloaded, arrays[1], rtol=0, atol=1e-12)
     if int((arrays[0].argmax(1) == targets).sum()) != old['correct']:
         raise ValueError('E053 validation control differs')
-    metrics = save_validation(output, ids, targets, (6*arrays[0]+arrays[1])/7, classes)
+    candidate_vote = (6*arrays[0]+arrays[1])/7
+    metrics = save_validation(output, ids, targets, candidate_vote, classes)
+    image_dir = mp.parent/'full-image-recheck'
+    member_path = image_dir/'member_probabilities.npz'
+    hashes[str(member_path)] = read(image_dir/'verification.json')['member_probabilities_sha256']
+    check_hashes({str(member_path): hashes[str(member_path)]})
+    _, _, baselines = load_prediction_arrays([image_dir/'equal/val_predictions.csv', folders[0]/'val_predictions.csv'], val, classes)
+    np.testing.assert_allclose((5*baselines[0]+baselines[1])/6, arrays[0], atol=1e-12, rtol=0)
+    with np.load(member_path) as archive:
+        if (archive['ids'].tolist() != ids or archive['classes'].tolist() != classes or
+                archive['checkpoint_sha256'].tolist() != [m['checkpoint_sha256'] for m in manifest['members']]):
+            raise ValueError('Image-verified member archive order differs')
+        members = archive['probabilities']
+    np.testing.assert_allclose(members.mean(0), baselines[0], atol=1e-7, rtol=0)
+    shared_misses = (arrays[0].argmax(1) != targets) & np.all(
+        np.concatenate([members, baselines[1][None]]).argmax(2) != targets, axis=0)
     scores = [row['seven_correct']-row['six_correct'] for row in counts]
     wins = sum(score > 0 for score in scores)
     paired = paired_comparison(pd.read_csv(six_path, dtype={'id': str}),
                                pd.read_csv(output/'val_predictions.csv', dtype={'id': str}))
     summary = {**metrics, 'fitting_folds': counts, 'fitting_net': sum(scores), 'fitting_wins': wins,
+               'shared_validation_misses': int(shared_misses.sum()),
+               'candidate_correct_on_shared_misses': int((shared_misses & (arrays[1].argmax(1) == targets)).sum()),
+               'vote_correct_on_shared_misses': int((shared_misses & (candidate_vote.argmax(1) == targets)).sum()),
                'paired_vs_e053': paired, 'gate_met': wins >= 2 and sum(scores) > 0 and metrics['correct'] >= 978}
     check_hashes(hashes)
     write_json(output/'input_sha256.json', hashes)
@@ -110,19 +129,27 @@ def compare(output):
 
 
 def main():
-    output, provenance = reserve_run(RUN_ID)
-    row = result_row(RUN_ID, 'Codex', provenance, 'seven_member_equal_voting',
-                     'E053 plus E055', 'D-E057')
-    row.update(hypothesis='ViT Large adds complementary errors when ViT Base remains',
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--maxvit-xl', action='store_true')
+    args = parser.parse_args()
+    if args.maxvit_xl:
+        run_id, decision = 'E061-maxvit-xl-seven-member-v1', 'D-E059'
+        runs = [RUNS[0], ('configs/maxvit_xl_svm.yaml', 'E060-maxvit-xl-svm-v1')]
+    else:
+        run_id, decision, runs = RUN_ID, 'D-E057', RUNS
+    output, provenance = reserve_run(run_id)
+    row = result_row(run_id, 'Codex', provenance, 'seven_member_equal_voting',
+                     'E053 plus ' + runs[1][1], decision)
+    row.update(hypothesis='The added encoder corrects different images from E053',
                reference_run='E053-large-six-member-equal-v1')
     started = time.perf_counter()
     completion = {'status': 'failed'}
     try:
         torch.set_num_threads(4)
         snapshot_sources(output)
-        write_json(output/'config.json', {'members': RUNS, 'new_weight': 1/7, 'minimum_validation_correct': 978})
+        write_json(output/'config.json', {'members': runs, 'new_weight': 1/7, 'minimum_validation_correct': 978})
         with threadpool_limits(limits=4):
-            metrics = compare(output)
+            metrics = compare(output, runs)
         row.update(status='completed', val_accuracy=metrics['val_accuracy'], val_examples=metrics['val_examples'])
         completion = {'status': 'completed', **metrics}
         print(json.dumps(completion), flush=True)

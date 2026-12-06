@@ -1,0 +1,8 @@
+{
+  "all_ids_targets_classes_match": true,
+  "all_validation_labels_match": true,
+  "bundle_sha256": "80864dd25eb2e561c008699bdce6263eacdc93a027f9d3222cb2e34e71409d37",
+  "fresh_predictions_sha256": "de6d20f4488ec409d253c2ce48f2d67b7c07988982fa3384fcdf441e6453f45a",
+  "max_probability_difference": 2.220446049250313e-16,
+  "reference_predictions_sha256": "70a91ea37aa542665c5c96c4d6077b3242a22a1ff402f97111c9bd27c2c3099a"
+}

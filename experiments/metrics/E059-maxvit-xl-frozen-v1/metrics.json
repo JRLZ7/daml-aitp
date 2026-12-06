@@ -1,0 +1,46 @@
+{
+  "best_epoch": 26,
+  "checkpoint_sha256": "c732e040ef72133917f14b822b1e1e8ac018d0ca4f28432e377cd5e58282f8e6",
+  "correct": 962,
+  "encoder_verification": {
+    "final_sha256": "9a06a2067bddf6b675087575b2fbf1b282ca39cd0ccedf1b605dce52fd6032da",
+    "initial_sha256": "9a06a2067bddf6b675087575b2fbf1b282ca39cd0ccedf1b605dce52fd6032da",
+    "unchanged": true
+  },
+  "epochs": 30,
+  "feature_device": "cpu",
+  "feature_extraction_seconds": 21979.3216923,
+  "head_device": "cpu",
+  "head_training_seconds": 1.8492270999995526,
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "center",
+      "crop_pct": 0.95,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "pretrained_sha256": "fd2469306176b033f5f5f29fb481ea0b871fe82b8b6a5477f3c794c503d8aef1",
+  "pretrained_source": "https://huggingface.co/timm/maxvit_xlarge_tf_224.in21k/blob/9872cc8ef1dc0abb3544e296e6ca9a7d931093ac/model.safetensors",
+  "train_accuracy": 0.9582257866859436,
+  "train_minutes": 366.6180430816668,
+  "val_accuracy": 0.9024390243902439,
+  "val_examples": 1066,
+  "val_loss": 0.36478522419929504
+}

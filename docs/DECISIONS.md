@@ -1552,3 +1552,48 @@ rules in the same fitting folds. The gate in the run note was set before this
 vote was scored. Shared validation remains a reused development measure.
 
 D-E057 outcome. Seven-member voting gained six fitting predictions across three folds and two validation predictions over the six-member control (975/1,066). The descriptive paired interval spans zero. This missed the promotion gate. Preserve S007/S008 as tied official benchmarks at the reported 91.293%.
+
+## D-E058 - Preserve room layout in the Large encoder features
+
+2026-12-05. Add a fixed 2 by 2 spatial grid after the final frozen ConvNeXt V2
+Large feature map. Preserve the native global feature and separately normalize
+each region and the global vector before concatenation. The control and the
+spatial variant use the same pinned encoder, image transform and fixed calibrated
+linear SVM recipe. Extract both with one forward pass per image and check native
+pooled features against the original cache before fitting. Report standalone and
+six-way replacement votes with matched fitting folds and count how many all-member
+validation misses the variant fixes. Keep the original comparison and submission
+artifacts. Advance only at 978 or more validation correct, a positive fitting
+net and at least two fitting-fold improvements. No test data enters development.
+Spencer requested the experiment and Codex implements and executes it.
+
+D-E058 outcome. Both extracted native global blocks exactly matched the stored features. The spatial head scored 958, down from 964 for the matched global SVM. Replacing the global member produced 972/1,066 versus E053's 973, with no shared errors recovered. Fitting vote deltas were -1, 0, 0. The test offered no evidence for promoting this regional pooling rule.
+
+## D-E059 - Evaluate MaxViT XL as a different feature representation
+
+2026-12-05. Spencer requested the MaxViT XL pilot. Test independently sourced
+ImageNet-21k MaxViT XL at the published 224 pixels. The original 21,843-class
+checkpoint must load strictly before discarding its classifier. Pin weights,
+revision, card and config. Benchmark matching actual image batches on CPU and
+check memory before extracting on the committed split. E059 uses the frozen
+head as a standalone control. E060 applies the fixed E052 linear SVM recipe.
+E061 adds E060 to E053's fixed equal vote, including the existing ConvNeXt V2
+Large and ViT Base members. Require at least 978 correct on shared validation,
+positive fitting net and improvement in at least two fitting folds. Measure
+recoveries among shared misses. Preserve the original submissions and source
+provenance. Codex executes and verifies the experiment.
+
+## D-F003 - Promote the passing MaxViT XL addition to a final fit
+
+E061 scored 979/1,066 against E053's 973, correcting eight and regressing two.
+Fitting-fold net gains were +3, +5, and +11. The fixed gate passed. MaxViT XL
+alone recovered six of 40 shared errors, while the equal vote recovered none of
+those particular six. Category findings are descriptive and do not change any
+weights. Verify E060 from all validation images, reconstruct E061, then refit
+the one new classifier on all labeled rows. S009 adds it to the unchanged S008
+full-fit composition. Test labels remain unavailable to fitting. Codex runs the
+refit and local export for Spencer, and new official scoring is pending.
+
+D-F003 image verification reproduced 979/1,066. The MaxViT XL SVM final refit on 5,327 labeled rows converged without warnings and passed exact reload parity. The children's-room sample contains 16 positives. MaxViT XL alone scored 14, while both votes scored 13. The new equal vote reduced false positives from four to three. No class-specific weight was selected.
+
+D-F003 complete. S009 contains 1,340 verified local predictions. Exact equality of the first six saved member arrays confirms the S008 votes were reused. A separate equal-vote recomputation matched the entire new CSV. It differs from S008 on 15 images.

@@ -62,7 +62,9 @@ class TimmSceneClassifier(nn.Module):
         if identifier not in SOURCES:
             raise ValueError('Unsupported ImageNet checkpoint')
         architecture = identifier.split('.')[0]
-        if model_config['architecture'] != architecture or model_config['num_classes'] != 1000:
+        source_classes = SOURCE_DETAILS.get(identifier, {}).get('source_classes', 1000)
+        if (model_config['architecture'] != architecture or model_config['num_classes'] != source_classes or
+                model_config['pretrained_cfg'].get('num_classes', source_classes) != source_classes):
             raise ValueError('Model configuration does not match the pinned ImageNet source')
         model_args = model_config.get('model_args', {})
         if {'pretrained', 'pretrained_cfg', 'checkpoint_path', 'cache_dir'} & set(model_args):
@@ -105,10 +107,13 @@ def prepare_model(identifier, num_classes):
         if name in expected_hashes and sha256(files[name]) != expected_hashes[name]:
             raise ValueError(f'Pinned {name} differs from audited source hash')
     model = TimmSceneClassifier(identifier, model_config, num_classes)
-    # Load the original 1000-way model strictly before removing its classifier.
+    # Load the original source classifier strictly before removing it.
+    original_args = dict(model_config.get('model_args', {}))
+    if model_config['num_classes'] != 1000:
+        original_args['num_classes'] = model_config['num_classes']
     original = library().create_model(
         identifier, pretrained=False, pretrained_cfg=model_config['pretrained_cfg'],
-        **model_config.get('model_args', {}))
+        **original_args)
     state = load_file(str(files['model.safetensors']))
     compatibility = 'none'
     if identifier.startswith('swinv2_'):

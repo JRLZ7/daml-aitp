@@ -1,6 +1,7 @@
 """Refit the verified sixth member and extend S007's equal vote for S008."""
 
 import argparse
+from dataclasses import dataclass
 import json
 from pathlib import Path
 import time
@@ -28,30 +29,52 @@ F002 = repo_path('outputs/F002-large-svm-all-labeled-v1')
 S007 = repo_path('outputs/S007-E047-fullfit-recovery-v1')
 
 
+@dataclass(frozen=True)
+class Recipe:
+    member: Path
+    development: Path
+    final_fit: Path
+    prior_export: Path
+    prior_validation: Path
+    prior_members: int
+    development_minimum: int
+    export_id: str
+    config_path: str
+    decision: str
+
+
+DEFAULT = Recipe(E052, E053, F002, S007,
+                 repo_path('outputs/E047-five-model-category-v1/full-image-recheck/equal/val_predictions.csv'),
+                 5, 973, 'S008-large-six-member-submission-v1', 'configs/convnextv2_large_svm.yaml', 'D-F002')
+MAXVIT = Recipe(repo_path('outputs/E060-maxvit-xl-svm-v1'), repo_path('outputs/E061-maxvit-xl-seven-member-v1'),
+                repo_path('outputs/F003-maxvit-xl-all-labeled-v1'), repo_path('outputs/S008-large-six-member-submission-v1'),
+                E053/'val_predictions.csv', 6, 978, 'S009-maxvit-xl-seven-member-v1', 'configs/maxvit_xl_svm.yaml', 'D-F003')
+
+
 def read(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
-def refit(config, output):
-    reference = load_config(repo_path('configs/e047_fusion_heads.yaml'))
+def refit(config, output, recipe=DEFAULT):
     data, split = (repo_path(config['data'][name]) for name in ['directory', 'split_directory'])
     fit, val, classes, metadata = load_training_records(data, split)
-    dev = read(E053/'metrics.json')
-    if not dev['gate_met'] or dev['correct'] < 973:
+    dev = read(recipe.development/'metrics.json')
+    if not dev['gate_met'] or dev['correct'] < recipe.development_minimum:
         raise ValueError('Development comparison did not pass')
-    check_hashes(read(E053/'input_sha256.json'))
-    proof = read(E052/'full-image-recheck/verification.json')
-    bundle_path = E052/'best_bundle.joblib'
-    fresh = E052/'full-image-recheck/val_predictions.csv'
+    comparison_inputs = read(recipe.development/'input_sha256.json')
+    check_hashes(comparison_inputs)
+    proof = read(recipe.member/'full-image-recheck/verification.json')
+    bundle_path = recipe.member/'best_bundle.joblib'
+    fresh = recipe.member/'full-image-recheck/val_predictions.csv'
     inputs = {str(bundle_path): proof['bundle_sha256'], str(fresh): proof['fresh_predictions_sha256'],
-              str(E052/'val_predictions.csv'): proof['reference_predictions_sha256'],
-              reference['reference_predictions']: reference['reference_sha256']}
+              str(recipe.member/'val_predictions.csv'): proof['reference_predictions_sha256'],
+              str(recipe.prior_validation): comparison_inputs[str(recipe.prior_validation)]}
     if not proof['all_validation_labels_match']:
         raise ValueError('Large-member image verification failed')
     check_hashes(inputs)
-    _, truth, arrays = load_prediction_arrays([repo_path(reference['reference_predictions']), fresh,
-                                                E053/'val_predictions.csv'], val, classes)
-    actual_vote = (5*arrays[0]+arrays[1])/6
+    _, truth, arrays = load_prediction_arrays([recipe.prior_validation, fresh,
+                                                recipe.development/'val_predictions.csv'], val, classes)
+    actual_vote = (recipe.prior_members*arrays[0]+arrays[1])/(recipe.prior_members+1)
     np.testing.assert_allclose(actual_vote, arrays[2], rtol=0, atol=1e-5)
     np.testing.assert_array_equal(actual_vote.argmax(1), arrays[2].argmax(1))
     if int((actual_vote.argmax(1) == truth).sum()) != dev['correct']:
@@ -80,12 +103,13 @@ def refit(config, output):
             'independent_validation_accuracy': None}
 
 
-def export(config, output, destination):
+def export(config, output, destination, recipe=DEFAULT):
     if destination.exists():
         raise ValueError('Submission already exists')
-    prior = read(S007/'verification.json')
-    final = read(F002/'verification.json')
-    if not prior['independent_csv_and_equal_vote_checks_passed'] or not final['fresh_image_vote_matches']:
+    prior = read(recipe.prior_export/'verification.json')
+    final = read(recipe.final_fit/'verification.json')
+    if not (prior.get('independent_csv_and_equal_vote_checks_passed') or
+            prior.get('independent_equal_vote_check_passed')) or not final['fresh_image_vote_matches']:
         raise ValueError('Expected verified final-fit inputs')
     data = repo_path(config['data']['directory'])
     records = pd.read_csv(data/'test.csv', dtype=str)
@@ -93,14 +117,17 @@ def export(config, output, destination):
     if (list(records.columns) != ['id', 'file_path'] or list(sample.columns) != ['id', 'label'] or
             len(records) != 1340 or not records.id.is_unique or not sample.id.is_unique or set(records.id) != set(sample.id)):
         raise ValueError('Test or sample submission differs')
-    if set(records.id) & set(read(F002/'fitting_membership.json')['ids']):
+    if set(records.id) & set(read(recipe.final_fit/'fitting_membership.json')['ids']):
         raise ValueError('Test IDs overlap fitting IDs')
-    saved = F002/'best_bundle.joblib'
-    archive = S007/'member_probabilities.npz'
+    saved = recipe.final_fit/'best_bundle.joblib'
+    archive = recipe.prior_export/'member_probabilities.npz'
     prior_csv = repo_path(prior['csv'])
+    original = load_config(repo_path('configs/e047_final_refit.yaml'))
+    earlier = load_config(repo_path('configs/e047_fusion_heads.yaml'))
     hashes = {str(saved): final['checkpoint_sha256'], str(archive): prior['member_probabilities_sha256'],
-              str(prior_csv): prior['csv_sha256'], 'submissions/final/E047_equal_S005.csv': prior['prior_S005_sha256']}
-    old_inputs = read(S007/'input_sha256.json')
+              str(prior_csv): prior['csv_sha256'], original['protected_submission']: original['protected_submission_sha256'],
+              'submissions/final/E047_fullfit_S007.csv': earlier['protected_s007_sha256']}
+    old_inputs = read(recipe.prior_export/'input_sha256.json')
     image_root = (data/'images').resolve()
     test_inputs = [data/name for name in ['test.csv', 'sample_submission.csv', 'classes.csv']]
     for file in records.file_path:
@@ -120,8 +147,8 @@ def export(config, output, destination):
         if previous['ids'].tolist() != records.id.tolist() or previous['classes'].tolist() != classes:
             raise ValueError('S007 member probability order differs')
         values = previous['probabilities']
-    if values.shape != (5, 1340, len(classes)):
-        raise ValueError('S007 member array dimensions differ')
+    if values.shape != (recipe.prior_members, 1340, len(classes)):
+        raise ValueError('Previous member array dimensions differ')
     for values_member in values:
         check_probabilities(values_member, len(records), len(classes))
     prior_labels = pd.read_csv(prior_csv, dtype=str)
@@ -129,12 +156,12 @@ def export(config, output, destination):
     old_labels = pd.Series([classes[i] for i in old_scores.argmax(1)], index=records.id)
     if (prior_labels.id.tolist() != sample.id.tolist() or
             prior_labels.label.tolist() != sample.id.map(old_labels).tolist()):
-        raise ValueError('S007 arrays do not reproduce its CSV')
+        raise ValueError('Previous probability arrays do not reproduce their CSV')
     ids, new = infer(bundle, records, image_root, torch.device('cpu'), 4)
     if ids != records.id.tolist():
         raise ValueError('New member ID order differs')
     check_probabilities(new, len(records), len(classes))
-    scores = (5*old_scores+new)/6
+    scores = (recipe.prior_members*old_scores+new)/(recipe.prior_members+1)
     check_probabilities(scores, len(records), len(classes))
     mapped = pd.Series([classes[i] for i in scores.argmax(1)], index=records.id)
     csv = pd.DataFrame({'id': sample.id, 'label': sample.id.map(mapped)})
@@ -146,33 +173,39 @@ def export(config, output, destination):
                         ids=records.id.to_numpy(dtype=str), classes=np.asarray(classes, dtype=str))
     csv.to_csv(destination, index=False, mode='x')
     pd.testing.assert_frame_equal(csv, pd.read_csv(destination, dtype=str))
-    return {'csv': str(destination), 'rows': len(csv), 'csv_sha256': sha256(destination),
+    proof = {'csv': str(destination), 'rows': len(csv), 'csv_sha256': sha256(destination),
             'sample_order_and_labels_verified': True, 'member_probabilities_sha256': sha256(output/'member_probabilities.npz'),
-            's007_preserved': True, 'differing_labels_vs_s007': int((csv.label != prior_labels.label).sum()),
+            's007_preserved': True, 'prior_submission_preserved': True,
+            'differing_labels_vs_prior': int((csv.label != prior_labels.label).sum()),
             'test_accuracy': None, 'uploaded': False}
+    if recipe == DEFAULT:
+        proof['differing_labels_vs_s007'] = proof['differing_labels_vs_prior']
+    return proof
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('operation', choices=['refit', 'export'])
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--maxvit-xl', action='store_true')
     args = parser.parse_args()
     if args.operation == 'export' and args.output is None:
         parser.error('export requires --output')
-    config = load_config(repo_path('configs/convnextv2_large_svm.yaml'))
+    recipe = MAXVIT if args.maxvit_xl else DEFAULT
+    config = load_config(repo_path(recipe.config_path))
     torch.set_num_threads(config['cpu_threads'])
     fitting = args.operation == 'refit'
-    name = F002.name if fitting else 'S008-large-six-member-submission-v1'
+    name = recipe.final_fit.name if fitting else recipe.export_id
     output, provenance = reserve_run(name)
-    row = result_row(name, 'Codex', provenance, 'six_member_final_'+args.operation, 'E053', 'D-F002')
+    row = result_row(name, 'Codex', provenance, 'equal_vote_final_'+args.operation, recipe.development.name, recipe.decision)
     row.update(hypothesis='Apply the verified equal-vote recipe to all labeled fitting rows',
-               reference_run='E053-large-six-member-equal-v1')
+               reference_run=recipe.development.name)
     start = time.perf_counter()
     try:
         snapshot_sources(output)
         write_json(output/'config.json', {**config, 'operation': args.operation, 'output': str(args.output)})
         with threadpool_limits(limits=config['cpu_threads']):
-            proof = refit(config, output) if fitting else export(config, output, args.output)
+            proof = refit(config, output, recipe) if fitting else export(config, output, args.output, recipe)
         write_json(output/'verification.json', proof)
         row['status'] = 'completed'
         print(json.dumps(proof), flush=True)
