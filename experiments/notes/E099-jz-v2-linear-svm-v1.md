@@ -10,3 +10,11 @@ at main validation. Reuse src.svm_search, independently verified saved bundle.
 Compare once to E021964/1066. Gate +3 images for further attention; negatives
 retained. No automatic promotion, test labels, Kaggle upload or claim of an
 independent test estimate. This can run while S010 probability transfer is pending.
+
+## Outcome
+
+Completed: fitting-only CV chose C1 (3811/4261,89.4391%). Main validation957/1066
+(89.7749%) versus original linear964/1066. Corrected17, regressed24; do not adopt.
+All candidates and selected calibration converged; saved-estimator probabilities
+reproduce exactly. Source991c4a9, clean at launch. No new encoder passes or test
+inference. Codex executed; team member credit not inferred. Bundle remains local.

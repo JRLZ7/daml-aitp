@@ -2538,3 +2538,10 @@ V2 weight. No label-only blending, broad grid or new encoder. S010 arrays are
 not locally available: prepare a private export and wait for actual files.
 Never claim unexecuted blend results. Preserve all prior CSVs. See run notes
 for checks, source roles, actual execution and limitations.
+
+
+### D-E099-JZ outcome
+
+Three fitting-only CV penalties selected C1. Calibrated linear SVM regressed
+by7 validation images (957 versus964); preserve negative result and existing
+V2 head. Saved-bundle exact prediction parity passed. E100 remains separate.
