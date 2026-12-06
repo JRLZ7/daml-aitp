@@ -1,0 +1,62 @@
+{
+  "candidates": [
+    {
+      "blend": 0.5,
+      "changed": 27,
+      "correct_gain": 2,
+      "fixed": 13,
+      "fold_gains": [
+        5,
+        1,
+        -4
+      ],
+      "kind": "frozen",
+      "positive_folds": 2,
+      "regressed": 11
+    },
+    {
+      "blend": 0.5,
+      "changed": 28,
+      "correct_gain": 1,
+      "fixed": 13,
+      "fold_gains": [
+        4,
+        0,
+        -3
+      ],
+      "kind": "adapted",
+      "positive_folds": 1,
+      "regressed": 12
+    },
+    {
+      "blend": 0.75,
+      "changed": 38,
+      "correct_gain": 1,
+      "fixed": 18,
+      "fold_gains": [
+        4,
+        1,
+        -4
+      ],
+      "kind": "adapted",
+      "positive_folds": 2,
+      "regressed": 17
+    },
+    {
+      "blend": 0.75,
+      "changed": 36,
+      "correct_gain": -1,
+      "fixed": 16,
+      "fold_gains": [
+        4,
+        -1,
+        -4
+      ],
+      "kind": "frozen",
+      "positive_folds": 1,
+      "regressed": 17
+    }
+  ],
+  "fitting_routed": 453,
+  "selected": null
+}

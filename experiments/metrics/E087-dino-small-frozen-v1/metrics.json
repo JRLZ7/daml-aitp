@@ -1,0 +1,46 @@
+{
+  "best_epoch": 12,
+  "checkpoint_sha256": "01e59ae2847ae2ae9c2476c78f31775f922257b6b5251fa857eccb824eb8fa7b",
+  "correct": 851,
+  "encoder_verification": {
+    "final_sha256": "bf00c8f4a2768193a62c5afdd77601c8c5caa387fdce7e51b8e0656507f06822",
+    "initial_sha256": "bf00c8f4a2768193a62c5afdd77601c8c5caa387fdce7e51b8e0656507f06822",
+    "unchanged": true
+  },
+  "epochs": 30,
+  "feature_device": "cpu",
+  "feature_extraction_seconds": 1030.8392634000047,
+  "head_device": "cpu",
+  "head_training_seconds": 2.6662641000002623,
+  "preprocessing": {
+    "data_config": {
+      "crop_mode": "center",
+      "crop_pct": 0.9,
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "policy": "timm_published_eval",
+    "timm_version": "1.0.22"
+  },
+  "pretrained_sha256": "e1b79616ce6d1b8dc3cc0d5952b6d0958356a189122882493e665d28f20654a0",
+  "pretrained_source": "https://huggingface.co/timm/vit_small_patch8_224.dino/blob/35030b73013bb9fcbf66a5b542b96a7e2fd9ec9e/model.safetensors",
+  "train_accuracy": 1.0,
+  "train_minutes": 17.243171675000244,
+  "val_accuracy": 0.798311444652908,
+  "val_examples": 1066,
+  "val_loss": 0.8299817442893982
+}

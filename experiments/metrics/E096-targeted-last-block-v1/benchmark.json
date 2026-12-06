@@ -1,0 +1,22 @@
+{
+  "cache_rows": 24,
+  "cache_seconds": 15.250898600002984,
+  "activation_shape": [
+    1536,
+    9,
+    9
+  ],
+  "image_logit_parity": true,
+  "steps": [
+    {
+      "threads": 4,
+      "batch": 12,
+      "mean_train_seconds": 0.548802674995386
+    },
+    {
+      "threads": 8,
+      "batch": 12,
+      "mean_train_seconds": 0.3607861749987933
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "C_values": [
+    1.0
+  ],
+  "class_weights": [
+    null
+  ],
+  "component": {
+    "cache_directory": "outputs/E087-dino-small-frozen-v1",
+    "cache_format": "features_pt",
+    "checkpoint": "outputs/E087-dino-small-frozen-v1/best.pt"
+  },
+  "cpu_threads": 4,
+  "data": {
+    "directory": "data",
+    "split_directory": "splits"
+  },
+  "decision_id": "D-E087",
+  "folds": 3,
+  "reference_predictions": "outputs/E062-maxvit-xl-uncertainty-v1/val_predictions.csv",
+  "reference_run": "E062-maxvit-xl-uncertainty-v1",
+  "scaling": [
+    "standardize_l2"
+  ],
+  "seed": 42
+}

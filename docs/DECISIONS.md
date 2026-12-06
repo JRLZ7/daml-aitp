@@ -2076,6 +2076,11 @@ The DINO preflight passed strict loading, image feature extraction, and
 exact offline reload parity. Sixteen timed images took 3.10 seconds at
 four CPU threads, projecting about 17 minutes for the shared image split.
 
+E087 and E088 scored 851/1,066 and 863/1,066 respectively. E089 selected
+replacement of member index 3 and gained four fitting hits, but scored
+978/1,066, five below E077. DINO independently corrected one of the 34
+errors shared by the seven voters and their aggregate.
+
 ## D-E090 - Test bagging for the class-distribution classifier
 
 The E086 fitting gains differed sharply by fold (+15, -4, +3). Test whether
@@ -2141,3 +2146,111 @@ Spencer subsequently reported that S011 tied S010 at 91.71% on the official
 test. Preserve both submissions. This report does not change the DINO
 selection or promotion rules already set for E089 and E093.
 [Reported result](../experiments/metrics/S011-venue-pair-comparison-v1/reported_test_result.json)
+
+E093 retained the existing venue decisions and scored 979/1,066, four
+below E077. The fixed DINO rule gained six fitting hits after the mask.
+No DINO export was promoted.
+
+## D-E094 - Retune the two strongest existing frozen-feature SVMs
+
+2026-12-05. The E052 ConvNeXt V2 Large and E060 MaxViT XL heads both used
+the same fixed C=1, with standardize-and-L2 scaling and local sigmoid
+calibration. Test C=0.25 and C=4 independently for each head while keeping
+the feature space, scaling, folds, and calibration unchanged. Replace at
+most one head and retain the existing E062 per-row weights and all E077
+venue decisions. Measure new probabilities only on fold-held rows during
+selection. Require at least three net fitting hits and gains in at least
+two folds. Break ties by fewer prediction changes and listed order.
+Evaluate one fixed replacement on shared validation, requiring at least
+two extra hits over E077 to export. This is a model-setting comparison
+on the shared split. Codex executes for Spencer.
+
+All four alternatives lost fitting hits versus C=1. ConvNeXt lost five
+and three at C=0.25 and C=4. MaxViT lost three and eight. No alternative
+qualified and validation reproduced E077 at 983/1,066.
+
+## D-E095 - Add spatial evidence to exact non-venue pair specialists
+
+2026-12-05. E081's global features did not resolve the six repeated non-venue
+confusions consistently. Reuse the E058 four-region ConvNeXt V2 Large
+features as one additional normalized block beside the original three
+global blocks. Verify E058's cached global slice against the pinned original
+cache and keep the E077 venue heads and routing fixed. Apply E081's same six
+exact top-two pair routes and fixed 75% conditional mixture. Require each
+new pair to gain two fitting examples in net with gains in at least two
+folds, and require the final composition to add at least two correct over
+E077 on shared validation before export. Codex runs the comparison for
+Spencer.
+
+No E095 pair qualified based on the fitting folds. Validation reproduced
+E077 at 983/1,066 with identical labels.
+
+## D-E096 - Adapt the final ConvNeXt block for recurring confusions
+
+2026-12-05. Spencer requested the best experiment feasible within one hour.
+New frozen sources and regularization changes have yielded no improvement.
+Starting from the verified unchanged E051 ConvNeXt V2 Large encoder, cache
+activations before its last block using the published 288-pixel transform.
+Restrict supervised adaptation to the 16 labels in the nine non-venue pairs
+with at least six recoverable E062 fitting misses and a miss in every fold.
+Use only the nine exact top-two routes on evaluation, and score every routed
+image even if its true label is outside those pairs. Keep the existing E077
+venue rule. Train a new head independently inside each fitting partition
+with 20 cached-feature warmup epochs. Compare the frozen head to the same
+head after five epochs updating only the last block and the head. Use 85%
+group-conditional cross-entropy and 15% full specialist cross-entropy;
+disconnected groups are determined by the fixed pair list. Use AdamW,
+1e-5 block and 2e-4 head learning rates, weight decay 0.01 and batch 12.
+Try conditional blends of 0.50 and 0.75. Require three net fitting gains
+and improvement in two folds, then score the selected recipe once against
+E077 with a two-hit validation gain required for export. Reserve final
+minutes for verification. The benchmark matched normal image logits and
+measured 0.36 seconds per batch for the training step at eight threads.
+Codex implements and runs the experiment for Spencer.
+
+E096 cached 1,030 fitting rows and trained on the 1,024 labeled specialist
+rows inside the existing folds. The best frozen control gained two fitting
+hits and the best adapted variant gained one. No rule qualified. The
+unchanged E077 validation control reproduced 983/1,066.
+
+## D-E097 - Add within-group mixup during the same block adaptation
+
+2026-12-05. If time remains after E096, reuse its aligned fitting cache and
+the same pair routes. Test one change to the fixed five-epoch recipe. Mix
+activations within the same confusion group using a beta(0.4, 0.4) coefficient
+per batch, and weight the two original specialist losses with that same
+coefficient. Leave the frozen head warmup unchanged. Compare the two fixed
+conditional blend weights on fitting folds and use the same promotion gate.
+This tests regularization of the image-adapted block, without new source data
+or image extraction. Codex runs this variant for Spencer within the hour.
+
+E097 selected the 50% mixup specialist blend with fitting gains of +5, +2,
+and -1. It scored 981/1,066 on shared validation, correcting four errors
+and introducing six. No export was promoted.
+
+## D-E098 - Try a broader last-block adaptation if the targeted runs fail
+
+2026-12-05. If neither targeted adaptation passes and at least 24 minutes
+remain, test a broader fixed ConvNeXt last-block update. Use 40 fitting
+rows per class with a fixed seed, reusing E096's cache for its labeled rows
+where available. Warm a 67-way head for 20 epochs on all E051 fitting
+features. Adapt its last block and head for three epochs on the stratified
+activation sample. Use beta(0.4, 0.4) mixup and a 25% frozen-head target
+contribution to limit drift. Keep the original preprocessing and E077 venue
+decisions. On non-venue validation gaps at most 0.25, combine half of the
+original ConvNeXt member weight with the adapted head and leave the other
+half with its original SVM. Use the matched frozen head only as a control.
+Score the fixed rule once, comparing against E077 and the matched frozen
+head. Require two extra validation hits over E077 and improvement over the
+matched frozen blend for export. No additional image training uses validation
+labels. Codex implements and executes this fallback within the hour.
+
+## D-S012 - Conditional export within the one-hour budget
+
+If a last-block candidate passes its locked validation criteria, select the
+highest validation count and use fewer paired regressions as the tie-break.
+Export only the selected checkpoint as a separate CSV, retaining both
+reported 91.71% submissions. Use the same trained fitting checkpoint for
+inference. Replay saved model scores on routed validation rows, infer only
+new test routes, and verify all 1,340 predictions against the sample order.
+The official score remains unknown until scored. Codex executes if qualified.

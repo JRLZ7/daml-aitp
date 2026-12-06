@@ -1,0 +1,47 @@
+{
+  "candidates": [
+    {
+      "blend": 0.5,
+      "changed": 29,
+      "correct_gain": 6,
+      "fixed": 16,
+      "fold_gains": [
+        5,
+        2,
+        -1
+      ],
+      "kind": "adapted",
+      "positive_folds": 2,
+      "regressed": 10
+    },
+    {
+      "blend": 0.75,
+      "changed": 45,
+      "correct_gain": 4,
+      "fixed": 23,
+      "fold_gains": [
+        4,
+        1,
+        -1
+      ],
+      "kind": "adapted",
+      "positive_folds": 2,
+      "regressed": 19
+    }
+  ],
+  "fitting_routed": 453,
+  "selected": {
+    "blend": 0.5,
+    "changed": 29,
+    "correct_gain": 6,
+    "fixed": 16,
+    "fold_gains": [
+      5,
+      2,
+      -1
+    ],
+    "kind": "adapted",
+    "positive_folds": 2,
+    "regressed": 10
+  }
+}

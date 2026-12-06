@@ -18,12 +18,13 @@ from .ensemble import load_prediction_arrays
 from .evaluate import save_validation
 from .final_refit import check_hashes
 from .finetune import reserve_run, result_row, snapshot_sources
-from .fusion import load_component, normalized_features
+from .fusion import align_batch, load_component, normalized_features
 from .kernel_fusion import RUN_ID as KERNEL_SOURCE, VIT_CONFIG
 from .member_pooling import RUN_ID as MEMBER_ARCHIVE, base_weights
 from .neighbor_vote import leading_pair
 from .regularization import paired_comparison
 from .seven_member_vote import read
+from .spatial_pooling import RUN_ID as SPATIAL_RUN
 from .train import append_result
 from .uncertainty_vote import MEMBERS, RUN_ID as REFERENCE
 
@@ -32,6 +33,7 @@ RUN_ID = 'E075-venue-specialist-v1'
 GROUP_RUN_ID = 'E076-disjoint-specialists-v1'
 PAIR_RUN_ID = 'E077-venue-pair-specialists-v1'
 EXPANSION_RUN_ID = 'E081-focused-pair-expansion-v1'
+SPATIAL_EXPANSION_RUN_ID = 'E095-spatial-pair-expansion-v1'
 LABELS = ('auditorium', 'concert_hall', 'movietheater')
 OTHER_GROUPS = (('bookstore', 'library'), ('bakery', 'deli', 'grocerystore'),
                 ('classroom', 'kindergarden'), ('bar', 'restaurant'))
@@ -140,7 +142,28 @@ def select_extra_pairs(control, train_values, targets, folds, classes, weight):
     return reports, selected
 
 
-def evaluate(output, extended=False, pairwise=False, expand=False):
+def spatial_blocks(fit, val, classes, metadata, original, hashes):
+    root = repo_path('outputs')/SPATIAL_RUN
+    checkpoint = repo_path(load_config(repo_path(MEMBERS[0][0]))['component']['checkpoint'])
+    result = []
+    for name, records, global_features in zip(('train', 'validation'), (fit, val), original, strict=True):
+        path = root/f'{name}_features.pt'
+        digest = sha256(path)
+        cached = torch.load(path, map_location='cpu', weights_only=True)
+        if (cached['classes'] != classes or cached['split_metadata'] != metadata or cached['grid'] != 2 or
+                cached['encoder_checkpoint_sha256'] != hashes[str(checkpoint)]):
+            raise ValueError('Spatial feature provenance differs from E058')
+        values = align_batch(cached['batch'], records, classes)
+        blocks = values.split(global_features.shape[1], dim=1)
+        if len(blocks) != 5 or any(block.shape != global_features.shape for block in blocks):
+            raise ValueError('Expected four local feature blocks and their global feature block')
+        torch.testing.assert_close(blocks[0], global_features, atol=0, rtol=0)
+        hashes[str(path)] = digest
+        result.append(normalized_features(list(blocks[1:])).numpy()/2)
+    return result
+
+
+def evaluate(output, extended=False, pairwise=False, expand=False, spatial=False):
     source = load_config(repo_path('configs/e047_final_refit.yaml'))
     fit, val, classes, metadata = load_training_records(repo_path(source['data_directory']), repo_path(source['split_directory']))
     label_ids = np.sort([classes.index(label) for label in LABELS])
@@ -155,6 +178,10 @@ def evaluate(output, extended=False, pairwise=False, expand=False):
         features.append(train)
         validation.append(valid)
     train_values = normalized_features(features).numpy()
+    extra_training = train_values
+    if spatial:
+        local_fit, local_val = spatial_blocks(fit, val, classes, metadata, (features[0], validation[0]), hashes)
+        extra_training = np.concatenate([train_values, local_fit], axis=1)
     base_dir = repo_path('outputs')/REFERENCE
     base_metrics = read(base_dir/'metrics.json')
     base_selection = read(base_dir/'selection.json')
@@ -193,7 +220,7 @@ def evaluate(output, extended=False, pairwise=False, expand=False):
             if fixed is None or selection['selected'] != fixed:
                 raise ValueError('Fixed venue-pair rule does not reproduce E077')
             hashes[str(fixed_path)] = sha256(fixed_path)
-            extra, extra_pairs = select_extra_pairs(control, train_values, targets, folds, classes, fixed['weight'])
+            extra, extra_pairs = select_extra_pairs(control, extra_training, targets, folds, classes, fixed['weight'])
             selection['expansion'] = extra
             selection['accepted_pairs'] = [[classes[index] for index in ids] for ids in extra_pairs]
     if extended:
@@ -239,7 +266,8 @@ def evaluate(output, extended=False, pairwise=False, expand=False):
             _, _, (expected_venue,) = load_prediction_arrays([venue_path], val, classes)
             np.testing.assert_allclose(scores, expected_venue, rtol=0, atol=1e-12)
             np.testing.assert_array_equal(scores.argmax(1), expected_venue.argmax(1))
-            pair_predictions = [(ids, train_specialist(train_values, targets, ids).predict_proba(val_values))
+            extra_values = np.concatenate([val_values, local_val], axis=1) if spatial else val_values
+            pair_predictions = [(ids, train_specialist(extra_training, targets, ids).predict_proba(extra_values))
                                 for ids in extra_pairs]
             scores = apply_pairs(scores, pair_predictions, selected['weight'])
             routed += sum(int(route(control, ids, None).sum()) for ids in extra_pairs)
@@ -262,6 +290,7 @@ def main():
     operations.add_argument('--groups', action='store_true')
     operations.add_argument('--pairs', action='store_true')
     operations.add_argument('--expand-pairs', action='store_true')
+    operations.add_argument('--spatial-pairs', action='store_true')
     args = parser.parse_args()
     if args.groups:
         run_id, architecture, decision = GROUP_RUN_ID, 'disjoint_venue_specialists', 'D-E076'
@@ -269,11 +298,14 @@ def main():
         run_id, architecture, decision = PAIR_RUN_ID, 'venue_pair_specialists', 'D-E077'
     elif args.expand_pairs:
         run_id, architecture, decision = EXPANSION_RUN_ID, 'focused_pair_expansion', 'D-E081'
+    elif args.spatial_pairs:
+        run_id, architecture, decision = SPATIAL_EXPANSION_RUN_ID, 'spatial_pair_expansion', 'D-E095'
     else:
         run_id, architecture, decision = RUN_ID, 'three_class_venue_specialist', 'D-E075'
     start = time.perf_counter()
     output, provenance = reserve_run(run_id)
-    reference = PAIR_RUN_ID if args.expand_pairs else REFERENCE
+    expanded = args.expand_pairs or args.spatial_pairs
+    reference = PAIR_RUN_ID if expanded else REFERENCE
     row = result_row(run_id, 'Codex', provenance, architecture, reference, decision)
     row.update(hypothesis='Specialist features resolve recurring class-group errors', reference_run=reference)
     completion = {'status': 'failed'}
@@ -282,11 +314,11 @@ def main():
         snapshot_sources(output)
         write_json(output/'config.json', {'reference': reference, 'labels': LABELS, 'C': C, 'margins': MARGINS,
                    'weights': WEIGHTS, 'fitting_source': MEMBER_ARCHIVE,
-                   'minimum_gain': EXTRA_MINIMUM_GAIN if args.expand_pairs else MINIMUM_GAIN,
+                   'minimum_gain': EXTRA_MINIMUM_GAIN if expanded else MINIMUM_GAIN,
                    'additional_groups': OTHER_GROUPS if args.groups else [], 'pairwise': args.pairs,
-                   'expansion_pairs': EXTRA_PAIRS if args.expand_pairs else []})
+                   'expansion_pairs': EXTRA_PAIRS if expanded else [], 'spatial_regions': args.spatial_pairs})
         with threadpool_limits(limits=2):
-            metrics = evaluate(output, args.groups, args.pairs, args.expand_pairs)
+            metrics = evaluate(output, args.groups, args.pairs, expanded, args.spatial_pairs)
         write_json(output/'metrics.json', metrics)
         row.update(status='completed', val_accuracy=metrics['val_accuracy'], val_examples=metrics['val_examples'])
         completion = {'status': 'completed', **metrics}

@@ -969,7 +969,8 @@ venue rule. It scored 983/1,066, up from 982/1,066 for E062. The runnable
 `python -m src.venue_submission` comparison export uses the verified E077,
 E062, S009 and S010 artifacts and the pinned feature caches. Use a fresh
 export ID and destination to reproduce it. S011 is a separate comparison
-with four labels changed from S010 and an unknown official score.
+with four labels changed from S010. Spencer reported that it tied S010
+at 91.71% on the official test.
 [Validation metrics](experiments/metrics/E077-venue-pair-specialists-v1/metrics.json)
 [Export verification](experiments/metrics/S011-venue-pair-comparison-v1/verification.json)
 
@@ -999,5 +1000,19 @@ run the E086 and E090 class-distribution comparisons. Use
 `python -m src.supervised_feature_vote` for E091 and
 `python -m src.venue_third_vote` for E092. Reserve fresh run IDs and notes
 for reproductions. None of these rules improved on E077.
+
+`scripts/run_dino_small_pipeline.ps1` benchmarks the pinned offline DINO
+feature source, then runs E087, E088, and E089 and records completion.
+`python -m src.dino_venue_overlay` measures the fixed DINO vote while
+preserving the venue rule. `python -m src.venue_specialist --spatial-pairs`
+reproduces E095 from the verified E058 region cache. These comparisons did
+not exceed E077. Use fresh IDs and notes for reproductions.
+[DINO overlay](experiments/metrics/E093-dino-venue-overlay-v1/metrics.json)
+[Spatial pairs](experiments/metrics/E095-spatial-pair-expansion-v1/metrics.json)
+
+`python -m src.large_svm_tuning` uses the verified E052 and E060 bundles and
+three existing fitting folds to compare alternatives to the fixed C=1.
+No E094 candidate qualified, and the run reproduced E077 at validation.
+[Fitting results](experiments/metrics/E094-large-svm-regularization-v1/selection.json)
 
 The MaxViT XL trial produced a verified [S009 submission](submissions/final/E047_plus_MaxViT_XL_S009.csv). The final model uses all 5,327 labeled images for each classifier. It changes 15 labels versus S008. See [verification](experiments/metrics/S009-maxvit-xl-seven-member-v1/verification.json).

@@ -1,0 +1,11 @@
+{
+  "checkpoint_sha256": "ecdda2f2565e73f0aaee091346cd0e17bae9a0a400d6b1b78b084752a2708d7f",
+  "rows": 1030,
+  "sha256": "b6f7feb68c84d22304e430c7ce3f5b95380ea1eb90fa601ccb00cea9c88d55b0",
+  "shape": [
+    1030,
+    1536,
+    9,
+    9
+  ]
+}
